@@ -11,6 +11,7 @@
   definePageMeta({ layout: false })
 
   const api = useAdminApi()
+  const { holder } = await useLegalHolder()
   const id = String(useRoute().query.id ?? '')
 
   type StoredDocument = LegalDocumentRecord & { payload: unknown }
@@ -66,7 +67,7 @@
         v-else
         class="rounded-2xl border border-brand-border bg-brand-white p-5 md:p-10 print:rounded-none print:border-0 print:p-0"
       >
-        <ProposalSheet :proposal="proposal" :document="data.document" />
+        <ProposalSheet :proposal="proposal" :document="data.document" :holder="holder" />
       </div>
     </div>
   </main>

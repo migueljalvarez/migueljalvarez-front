@@ -24,7 +24,8 @@ export const proposalView = (payload: unknown) => {
     risks: parsed.data.risksAndMitigations,
     weeks: timelineAndPricing.estimatedWeeks,
     total: timelineAndPricing.totalPrice,
-    milestones: timelineAndPricing.paymentMilestones
+    milestones: timelineAndPricing.paymentMilestones,
+    terms: parsed.data.terms ?? null
   }
 }
 export type ProposalView = NonNullable<ReturnType<typeof proposalView>>

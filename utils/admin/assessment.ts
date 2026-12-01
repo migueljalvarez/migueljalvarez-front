@@ -55,6 +55,19 @@ export const MILESTONE_PRESETS = [
   }
 ]
 
+/** Condiciones que se proponen por defecto. Se guardan dentro de cada propuesta y se pueden ajustar. */
+export const DEFAULT_TERMS = {
+  validityDays: 15,
+  warrantyDays: 30,
+  approvalDays: 5,
+  finalDeliverables: [
+    'Código fuente en un repositorio Git a nombre del cliente.',
+    'Documentación técnica básica de despliegue y variables de entorno.',
+    'Aplicación desplegada y funcionando en producción.'
+  ]
+}
+export const VAT_NOTE = 'No responsable de IVA.'
+
 export type ModuleForm = {
   name: string
   description: string
@@ -162,7 +175,19 @@ export type AssessmentForm = {
   requiresSubcontracting: boolean
   subcontractorRoles: string
   requiresLicenses: boolean
+  validityDays: string
+  warrantyDays: string
+  approvalDays: string
+  /** Uno por línea. */
+  finalDeliverables: string
 }
+
+const defaultTermFields = () => ({
+  validityDays: String(DEFAULT_TERMS.validityDays),
+  warrantyDays: String(DEFAULT_TERMS.warrantyDays),
+  approvalDays: String(DEFAULT_TERMS.approvalDays),
+  finalDeliverables: DEFAULT_TERMS.finalDeliverables.join('\n')
+})
 
 const presetMilestones = (value: string) =>
   (
@@ -193,7 +218,8 @@ export const emptyAssessment = (): AssessmentForm => ({
   trm: '',
   requiresSubcontracting: false,
   subcontractorRoles: '',
-  requiresLicenses: false
+  requiresLicenses: false,
+  ...defaultTermFields()
 })
 
 /** Acepta «1.500.000», «25,5» o «25.5». Vacío o no numérico = 0. */
@@ -283,6 +309,9 @@ export const stepErrors = (form: AssessmentForm, step: number): Record<string, s
     if (!parseAmount(form.price)) errors.price = 'Escribe el valor total de la propuesta.'
     if (!parseAmount(form.weeks)) errors.weeks = 'Escribe las semanas estimadas.'
     const total = form.milestones.reduce((sum, item) => sum + parseAmount(item.percentage), 0)
+    if (!parseAmount(form.validityDays)) {
+      errors.validityDays = 'Escribe cuántos días vale la propuesta.'
+    }
     if (total !== 100) errors.milestones = `Los hitos deben sumar 100 % (hoy suman ${total} %).`
   }
   return errors
@@ -334,6 +363,13 @@ export const buildPayload = (form: AssessmentForm) => {
         percentage: parseAmount(item.percentage),
         amount: amounts[index]!
       }))
+    },
+    terms: {
+      validityDays: parseAmount(form.validityDays),
+      warrantyDays: parseAmount(form.warrantyDays),
+      approvalDays: parseAmount(form.approvalDays),
+      finalDeliverables: linesFrom(form.finalDeliverables),
+      vatNote: VAT_NOTE
     },
     legalFlags: {
       requiresSubcontracting: form.requiresSubcontracting,
@@ -399,6 +435,16 @@ export const assessmentPayloadSchema = z.object({
         .default([])
     })
     .prefault({}),
+  // Opcional: las propuestas guardadas antes de las condiciones (o importadas) no lo traen.
+  terms: z
+    .object({
+      validityDays: amount,
+      warrantyDays: amount,
+      approvalDays: amount,
+      finalDeliverables: z.array(z.string().max(500)).max(20).default([]),
+      vatNote: text(200)
+    })
+    .optional(),
   legalFlags: z
     .object({
       requiresSubcontracting: z.boolean().default(false),
@@ -455,7 +501,15 @@ export const formFromPayload = (
     trm: optional(internalEstimation.trm),
     requiresSubcontracting: legalFlags.requiresSubcontracting,
     subcontractorRoles: legalFlags.suggestedSubcontractorRoles.join('\n'),
-    requiresLicenses: legalFlags.requiresThirdPartyLicenses
+    requiresLicenses: legalFlags.requiresThirdPartyLicenses,
+    ...(payload.terms
+      ? {
+          validityDays: optional(payload.terms.validityDays),
+          warrantyDays: optional(payload.terms.warrantyDays),
+          approvalDays: optional(payload.terms.approvalDays),
+          finalDeliverables: payload.terms.finalDeliverables.join('\n')
+        }
+      : defaultTermFields())
   }
 }
 

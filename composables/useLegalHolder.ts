@@ -7,7 +7,7 @@ import {
 } from '~/utils/legalHolder'
 
 /**
- * Titular del sitio (GET /api/legal). Solo lo usan Términos y Privacidad: no viaja en las demás páginas.
+ * Titular del sitio (GET /api/legal). Lo usan Términos, Privacidad y la propuesta imprimible del panel (sin el documento).
  * Cada dato se muestra solo si existe. Uso: `const { holder } = await useLegalHolder()`.
  */
 export const useLegalHolder = async () => {

@@ -39,3 +39,17 @@ test('nunca incluye datos internos', () => {
 test('un contenido que no es una propuesta no se muestra', () => {
   assert.equal(proposalView({}), null)
 })
+
+test('las condiciones por defecto quedan guardadas en la propuesta', () => {
+  const { terms } = proposalView(payload)
+  assert.equal(terms.validityDays, 15)
+  assert.equal(terms.warrantyDays, 30)
+  assert.equal(terms.approvalDays, 5)
+  assert.equal(terms.finalDeliverables.length, 3)
+})
+
+test('una propuesta guardada sin condiciones no las inventa', () => {
+  const old = { ...payload }
+  delete old.terms
+  assert.equal(proposalView(old).terms, null)
+})
