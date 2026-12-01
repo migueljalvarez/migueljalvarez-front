@@ -11,6 +11,12 @@ export type ServiceOfferView = {
   /** Solo mientras el interruptor de lanzamiento esté activo en el panel. */
   launchPriceFromUsd?: number
   launchNote?: string
+  /** Precio que se cobra, en pesos. Si existe, el de USD es solo una referencia calculada con `trmReference`. */
+  priceFromCop?: number
+  launchPriceFromCop?: number
+  trmReference?: number
+  /** YYYY-MM-DD */
+  trmReferenceDate?: string
 }
 
 /** Condición de cobro que acompaña a las ofertas (anticipo, moneda, cotización de proyectos). */

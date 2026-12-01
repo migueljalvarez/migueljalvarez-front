@@ -3,11 +3,12 @@
   import { SectionHeader } from '~/components/molecules'
   import { Section, ServiceOfferCard } from '~/components/organisms'
   import { WHATSAPP_URL } from '~/constants/common'
-  import { PRICING_COPY } from '~/data/pricing'
+  import { PRICING_COP_NOTICE, PRICING_COPY } from '~/data/pricing'
   import type { PricingContentProps } from '../template'
 
   /** Ofertas con su precio (API con respaldo sin precios); las condiciones de cobro son texto de marca. */
-  defineProps<PricingContentProps>()
+  const props = defineProps<PricingContentProps>()
+  const usesCop = computed(() => props.offers.some(offer => offer.priceFromCop !== undefined))
 </script>
 
 <template>
@@ -29,6 +30,9 @@
           <ServiceOfferCard :offer="offer" :unpriced-label="PRICING_COPY.unpriced" />
         </li>
       </ul>
+      <p v-if="usesCop" class="mt-4 max-w-3xl text-sm leading-6 text-brand-muted">
+        {{ PRICING_COP_NOTICE }}
+      </p>
     </div>
 
     <div class="mx-auto w-full max-w-7xl">

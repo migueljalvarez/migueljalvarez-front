@@ -25,7 +25,7 @@
     slugifyOfferTitle,
     type ServiceOfferRecord
   } from '~/utils/admin/serviceOffers'
-  import { formatUsd } from '~/utils/pricing'
+  import { formatCop, formatUsd } from '~/utils/pricing'
 
   definePageMeta({ layout: 'admin' })
   useSeoMeta({ title: 'Ofertas | Panel', robots: 'noindex, nofollow' })
@@ -89,8 +89,17 @@
   const editing = ref<ServiceOfferRecord | null>(null)
   const isSaving = ref(false)
   const formError = ref('')
+  // TRM vigente del panel (si hay): se ofrece como valor inicial de la TRM de referencia.
+  const currentTrm = ref<{ copPerUsd: number; rateDate: string } | null>(null)
+  onMounted(async () => {
+    try {
+      currentTrm.value = await api.get<{ copPerUsd: number; rateDate: string }>('trm')
+    } catch {
+      currentTrm.value = null
+    }
+  })
   const form = useAdminForm(offerFormSchema, () =>
-    offerFormDefaults(editing.value, nextOfferOrder(offers.value))
+    offerFormDefaults(editing.value, nextOfferOrder(offers.value), currentTrm.value)
   )
 
   // La dirección se sugiere desde el nombre solo al crear y mientras nadie la haya tocado a mano.
@@ -240,9 +249,19 @@
         </div>
 
         <p class="mt-3 text-sm text-brand-ink tabular-nums">
-          Desde {{ formatUsd(offer.priceFromUsd) }}
-          <template v-if="offer.launchPriceFromUsd !== null">
-            · lanzamiento {{ formatUsd(offer.launchPriceFromUsd) }}
+          <template v-if="offer.priceFromCop !== null">
+            Desde {{ formatCop(offer.priceFromCop) }}
+            <template v-if="offer.launchPriceFromCop !== null">
+              · lanzamiento {{ formatCop(offer.launchPriceFromCop) }}
+            </template>
+            · referencia ≈ {{ formatUsd(offer.priceFromUsd) }} (TRM {{ offer.trmReference }} del
+            {{ offer.trmReferenceDate }})
+          </template>
+          <template v-else>
+            Desde {{ formatUsd(offer.priceFromUsd) }}
+            <template v-if="offer.launchPriceFromUsd !== null">
+              · lanzamiento {{ formatUsd(offer.launchPriceFromUsd) }}
+            </template>
           </template>
         </p>
         <p class="mt-2 line-clamp-2 text-sm leading-6 text-brand-muted">{{ offer.summary }}</p>
@@ -337,9 +356,46 @@
             :error="form.errors.value.duration"
           />
           <AdminInput
+            id="offer-price-cop"
+            v-model="form.values.priceFromCop"
+            label="Precio desde (COP)"
+            inputmode="numeric"
+            autocomplete="off"
+            :maxlength="12"
+            hint="El que se cobra y se publica, en pesos enteros y sin puntos. Si lo escribes, el dólar se calcula solo."
+            :error="form.errors.value.priceFromCop"
+          />
+          <AdminInput
+            id="offer-launch-price-cop"
+            v-model="form.values.launchPriceFromCop"
+            label="Precio de lanzamiento (COP)"
+            inputmode="numeric"
+            autocomplete="off"
+            :maxlength="12"
+            hint="Opcional. Debe ser menor que el precio normal."
+            :error="form.errors.value.launchPriceFromCop"
+          />
+          <AdminInput
+            id="offer-trm"
+            v-model="form.values.trmReference"
+            label="TRM de referencia (COP por USD)"
+            inputmode="decimal"
+            autocomplete="off"
+            :maxlength="9"
+            hint="Con ella se calcula el equivalente en dólares que se muestra. Actualiza los precios cuando la TRM varíe cerca de ±5 %."
+            :error="form.errors.value.trmReference"
+          />
+          <AdminInput
+            id="offer-trm-date"
+            v-model="form.values.trmReferenceDate"
+            label="Fecha de esa TRM"
+            type="date"
+            :error="form.errors.value.trmReferenceDate"
+          />
+          <AdminInput
             id="offer-price"
             v-model="form.values.priceFromUsd"
-            label="Precio desde (USD)"
+            label="Precio desde (USD), solo si no usas pesos"
             inputmode="numeric"
             autocomplete="off"
             required
