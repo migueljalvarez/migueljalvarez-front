@@ -160,7 +160,8 @@ paths:
         API de contenido (`GET /api/service-offers`, solo las publicadas) con respaldo en `data/pricing.ts`:
         las mismas ofertas SIN precio, para no mostrar un monto que ya no sea el vigente. El precio de
         lanzamiento (`launchPriceFromUsd`, `launchNote`) solo llega mientras esté activo en el panel y se
-        descarta si no es menor que el normal. Montos en USD. Caché corta (60 s).
+        descarta si no es menor que el normal. Con precio en pesos (`priceFromCop`), ese es el que se cobra y el de
+        USD es solo una referencia calculada con `trmReference` (fecha en `trmReferenceDate`). Caché corta (60 s).
       operationId: listServiceOffers
       responses:
         '200':
@@ -835,6 +836,18 @@ components:
           description: Solo con el interruptor de lanzamiento activo; siempre menor que `priceFromUsd`.
         launchNote:
           type: string
+        priceFromCop:
+          type: integer
+          description: Precio que se cobra, en pesos. Si viene, `priceFromUsd` es solo una referencia.
+        launchPriceFromCop:
+          type: integer
+          description: Solo con el lanzamiento activo; menor que `priceFromCop`.
+        trmReference:
+          type: number
+          description: TRM (COP por USD) con la que se calculó la referencia en dólares.
+        trmReferenceDate:
+          type: string
+          description: Fecha de esa TRM, YYYY-MM-DD.
     PortfolioProject:
       type: object
       description: Guia de contenido e imagenes en docs/portfolio-guide.md

@@ -108,6 +108,10 @@ export type ApiServiceOffer = {
   priceFromUsd: number
   launchPriceFromUsd?: number
   launchNote?: string
+  priceFromCop?: number
+  launchPriceFromCop?: number
+  trmReference?: number
+  trmReferenceDate?: string
 }
 
 const isPositiveInt = (value: unknown): value is number =>
@@ -134,6 +138,19 @@ export const mapApiServiceOffers = (raw: unknown): ServiceOfferView[] => {
       isPositiveInt(offer.launchPriceFromUsd) && offer.launchPriceFromUsd < offer.priceFromUsd
         ? offer.launchPriceFromUsd
         : undefined
+    // El precio en pesos solo se acepta completo: con su TRM de referencia y su fecha.
+    const hasCop =
+      isPositiveInt(offer.priceFromCop) &&
+      typeof offer.trmReference === 'number' &&
+      offer.trmReference > 0 &&
+      typeof offer.trmReferenceDate === 'string' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(offer.trmReferenceDate)
+    const launchCop =
+      hasCop &&
+      isPositiveInt(offer.launchPriceFromCop) &&
+      offer.launchPriceFromCop < (offer.priceFromCop as number)
+        ? offer.launchPriceFromCop
+        : undefined
     return [
       {
         id: offer.slug,
@@ -146,7 +163,18 @@ export const mapApiServiceOffers = (raw: unknown): ServiceOfferView[] => {
         duration: offer.duration || undefined,
         priceFromUsd: offer.priceFromUsd,
         launchPriceFromUsd: launch,
-        launchNote: launch !== undefined && offer.launchNote ? offer.launchNote : undefined
+        launchNote:
+          (launch !== undefined || launchCop !== undefined) && offer.launchNote
+            ? offer.launchNote
+            : undefined,
+        ...(hasCop
+          ? {
+              priceFromCop: offer.priceFromCop,
+              launchPriceFromCop: launchCop,
+              trmReference: offer.trmReference,
+              trmReferenceDate: offer.trmReferenceDate
+            }
+          : {})
       }
     ]
   })

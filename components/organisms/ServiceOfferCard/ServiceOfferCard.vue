@@ -9,6 +9,11 @@
   const props = defineProps<ServiceOfferCardProps>()
 
   const price = computed(() => describeOfferPrice(props.offer))
+  // Equivalente en dólares, solo de referencia, con la fecha de su TRM.
+  const reference = computed(() => {
+    const ref = price.value.launch ? price.value.launchRef : price.value.regularRef
+    return ref ? `${ref} de referencia · TRM del ${price.value.refDate}` : ''
+  })
 </script>
 
 <template>
@@ -41,6 +46,9 @@
           </p>
         </template>
         <p v-else class="text-base font-medium text-brand-ink">{{ unpricedLabel }}</p>
+        <p v-if="reference" class="mt-1 text-xs text-brand-muted tabular-nums">
+          {{ reference }}
+        </p>
       </div>
     </div>
   </Card>

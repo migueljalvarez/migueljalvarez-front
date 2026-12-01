@@ -22,10 +22,14 @@ const values = (overrides = {}) => ({
   isPublished: false,
   ...overrides
 })
-const errorKeys = result => (result.success ? [] : result.error.issues.map(issue => String(issue.path[0])))
+const errorKeys = result =>
+  result.success ? [] : result.error.issues.map(issue => String(issue.path[0]))
 
 test('slugifyOfferTitle quita tildes y símbolos y respeta el máximo', () => {
-  assert.equal(slugifyOfferTitle('Diagnóstico «¿Rehacer o mejorar?»'), 'diagnostico-rehacer-o-mejorar')
+  assert.equal(
+    slugifyOfferTitle('Diagnóstico «¿Rehacer o mejorar?»'),
+    'diagnostico-rehacer-o-mejorar'
+  )
   assert.equal(slugifyOfferTitle('  Sesión  de consultoría '), 'sesion-de-consultoria')
   assert.ok(slugifyOfferTitle('a'.repeat(100)).length <= 60)
 })
@@ -45,8 +49,11 @@ test('el formulario válido sale con números, arreglo y null', () => {
 })
 
 test('el precio debe ser un entero positivo de dólares', () => {
-  for (const bad of ['', '0', '12,5', '1.200', '-3', 'USD 5', '99999999']) {
-    assert.ok(errorKeys(offerFormSchema.safeParse(values({ priceFromUsd: bad }))).includes('priceFromUsd'), bad)
+  for (const bad of ['0', '12,5', '1.200', '-3', 'USD 5', '99999999']) {
+    assert.ok(
+      errorKeys(offerFormSchema.safeParse(values({ priceFromUsd: bad }))).includes('priceFromUsd'),
+      bad
+    )
   }
   assert.ok(offerFormSchema.safeParse(values({ priceFromUsd: '1000000' })).success)
   assert.ok(!offerFormSchema.safeParse(values({ priceFromUsd: '1000001' })).success)
@@ -64,23 +71,37 @@ test('el precio de lanzamiento debe ser menor que el normal', () => {
 test('activar el lanzamiento exige su precio', () => {
   const result = offerFormSchema.safeParse(values({ launchEnabled: true }))
   assert.deepEqual(errorKeys(result), ['launchPriceFromUsd'])
-  assert.ok(offerFormSchema.safeParse(values({ launchEnabled: true, launchPriceFromUsd: '160' })).success)
+  assert.ok(
+    offerFormSchema.safeParse(values({ launchEnabled: true, launchPriceFromUsd: '160' })).success
+  )
 })
 
 test('valida la dirección, los límites de texto y las líneas de «qué incluye»', () => {
-  assert.ok(errorKeys(offerFormSchema.safeParse(values({ slug: 'Mala Dirección' }))).includes('slug'))
+  assert.ok(
+    errorKeys(offerFormSchema.safeParse(values({ slug: 'Mala Dirección' }))).includes('slug')
+  )
   assert.ok(errorKeys(offerFormSchema.safeParse(values({ title: '' }))).includes('title'))
-  assert.ok(errorKeys(offerFormSchema.safeParse(values({ summary: 'x'.repeat(301) }))).includes('summary'))
-  assert.ok(errorKeys(offerFormSchema.safeParse(values({ launchNote: 'x'.repeat(81) }))).includes('launchNote'))
+  assert.ok(
+    errorKeys(offerFormSchema.safeParse(values({ summary: 'x'.repeat(301) }))).includes('summary')
+  )
+  assert.ok(
+    errorKeys(offerFormSchema.safeParse(values({ launchNote: 'x'.repeat(81) }))).includes(
+      'launchNote'
+    )
+  )
   const nine = Array.from({ length: 9 }, (_, i) => `Punto ${i}`).join('\n')
   assert.ok(errorKeys(offerFormSchema.safeParse(values({ includes: nine }))).includes('includes'))
-  assert.ok(errorKeys(offerFormSchema.safeParse(values({ includes: 'x'.repeat(161) }))).includes('includes'))
+  assert.ok(
+    errorKeys(offerFormSchema.safeParse(values({ includes: 'x'.repeat(161) }))).includes('includes')
+  )
   assert.ok(offerFormSchema.safeParse(values({ includes: '' })).success)
 })
 
 test('el orden es un entero de 0 a 9999 y el siguiente va de 10 en 10', () => {
   assert.ok(errorKeys(offerFormSchema.safeParse(values({ sortOrder: '-1' }))).includes('sortOrder'))
-  assert.ok(errorKeys(offerFormSchema.safeParse(values({ sortOrder: '12345' }))).includes('sortOrder'))
+  assert.ok(
+    errorKeys(offerFormSchema.safeParse(values({ sortOrder: '12345' }))).includes('sortOrder')
+  )
   assert.equal(nextOfferOrder([]), 0)
   assert.equal(nextOfferOrder([{ sortOrder: 0 }, { sortOrder: 30 }]), 40)
   assert.equal(nextOfferOrder([{ sortOrder: 9995 }]), 9999)
@@ -113,4 +134,54 @@ test('offerFormDefaults prepara el formulario para crear y para editar', () => {
   assert.equal(edit.launchPriceFromUsd, '160')
   assert.equal(edit.sortOrder, '20')
   assert.ok(offerFormSchema.safeParse(edit).success)
+})
+
+test('sin precio en pesos ni en dólares se pide el precio en pesos', () => {
+  const result = offerFormSchema.safeParse(values({ priceFromUsd: '' }))
+  assert.deepEqual(errorKeys(result), ['priceFromCop'])
+})
+
+test('con precio en pesos se pide la TRM y el dólar no se envía', () => {
+  const base = values({ priceFromUsd: '', priceFromCop: '380000' })
+  assert.deepEqual(errorKeys(offerFormSchema.safeParse(base)).sort(), [
+    'trmReference',
+    'trmReferenceDate'
+  ])
+  const ok = offerFormSchema.parse({
+    ...base,
+    trmReference: '4000,5',
+    trmReferenceDate: '2026-12-01'
+  })
+  assert.equal(ok.priceFromCop, 380000)
+  assert.equal(ok.trmReference, 4000.5)
+  assert.equal('priceFromUsd' in ok, false)
+  assert.equal('launchPriceFromUsd' in ok, false)
+})
+
+test('el lanzamiento en pesos debe ser menor que el precio y se exige al activarlo', () => {
+  const base = values({
+    priceFromUsd: '',
+    priceFromCop: '380000',
+    trmReference: '4000',
+    trmReferenceDate: '2026-12-01'
+  })
+  assert.deepEqual(
+    errorKeys(offerFormSchema.safeParse({ ...base, launchPriceFromCop: '380000' })),
+    ['launchPriceFromCop']
+  )
+  assert.deepEqual(errorKeys(offerFormSchema.safeParse({ ...base, launchEnabled: true })), [
+    'launchPriceFromCop'
+  ])
+  assert.equal(
+    offerFormSchema.safeParse({ ...base, launchPriceFromCop: '240000', launchEnabled: true })
+      .success,
+    true
+  )
+})
+
+test('en dólares se limpian los campos de pesos al guardar', () => {
+  const ok = offerFormSchema.parse(values())
+  assert.equal(ok.priceFromCop, null)
+  assert.equal(ok.trmReference, null)
+  assert.equal(ok.priceFromUsd, 250)
 })
