@@ -42,6 +42,8 @@ export type LegalDocumentRecord = {
   title: string
   clientId: string | null
   projectId: string | null
+  /** Documento emitido del que nace este (p. ej. la propuesta de un contrato). */
+  parentId: string | null
   consecutive: string | null
   contentSha256: string | null
   issuedAt: string | null
@@ -50,6 +52,12 @@ export type LegalDocumentRecord = {
   createdAt: string
   updatedAt: string
 }
+
+/** Opciones de «documento de origen»: solo los emitidos, sin el propio documento. */
+export const parentOptions = (documents: LegalDocumentRecord[], selfId?: string) =>
+  documents
+    .filter(item => item.status === 'issued' && item.id !== selfId)
+    .map(item => ({ value: item.id, label: `${item.consecutive} · ${item.title}` }))
 
 export const documentTypeLabel = (type: DocumentType) =>
   DOCUMENT_TYPES.find(item => item.value === type)?.label ?? type
@@ -79,14 +87,16 @@ export const documentFormSchema = z.object({
     .min(1, 'Escribe un nombre para reconocer el documento.')
     .max(DOCUMENT_TITLE_MAX, `Máximo ${DOCUMENT_TITLE_MAX} caracteres.`),
   clientId: link,
-  projectId: link
+  projectId: link,
+  parentId: link
 })
 
 export const documentFormDefaults = (document: LegalDocumentRecord | null) => ({
   docType: (document?.docType ?? '') as string,
   title: document?.title ?? '',
   clientId: document?.clientId ?? NO_LINK,
-  projectId: document?.projectId ?? NO_LINK
+  projectId: document?.projectId ?? NO_LINK,
+  parentId: document?.parentId ?? NO_LINK
 })
 
 export const voidReasonSchema = z.object({

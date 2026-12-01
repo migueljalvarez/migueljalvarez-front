@@ -13,11 +13,17 @@
     document: LegalDocumentRecord
     clientName?: string
     projectName?: string
+    /** Consecutivo del documento de origen. */
+    originLabel?: string
   }>()
   defineEmits<{ edit: []; issue: []; remove: []; void: [] }>()
 
   const status = computed(() => DOCUMENT_STATUS_META[props.document.status])
-  const links = computed(() => [props.clientName, props.projectName].filter(Boolean).join(' · '))
+  const links = computed(() =>
+    [props.clientName, props.projectName, props.originLabel && `Origen: ${props.originLabel}`]
+      .filter(Boolean)
+      .join(' · ')
+  )
   const name = computed(() => props.document.consecutive ?? props.document.title)
 </script>
 

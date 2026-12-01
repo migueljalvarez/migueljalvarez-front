@@ -6,6 +6,7 @@ import {
   documentFormSchema,
   filterDocuments,
   formatDocumentDate,
+  parentOptions,
   voidReasonSchema
 } from '../utils/admin/legalDocuments.ts'
 
@@ -14,13 +15,15 @@ test('el formulario convierte «sin vínculo» en null y recorta el nombre', () 
     docType: 'invoice',
     title: '  Anticipo  ',
     clientId: NO_LINK,
-    projectId: 'abc'
+    projectId: 'abc',
+    parentId: NO_LINK
   })
   assert.deepEqual(parsed, {
     docType: 'invoice',
     title: 'Anticipo',
     clientId: null,
-    projectId: 'abc'
+    projectId: 'abc',
+    parentId: null
   })
 })
 
@@ -47,4 +50,27 @@ test('filtra por estado', () => {
 
 test('la fecha usa la hora de Colombia', () => {
   assert.match(formatDocumentDate('2026-01-01T02:00:00.000Z'), /31.*dic.*2025/)
+})
+
+test('el documento de origen sale de los emitidos y no incluye al propio', () => {
+  const documents = [
+    { id: 'a', status: 'issued', consecutive: 'ASM-2026-0001', title: 'Propuesta' },
+    { id: 'b', status: 'draft', consecutive: null, title: 'Borrador' },
+    { id: 'c', status: 'voided', consecutive: 'ASM-2026-0002', title: 'Anulada' },
+    { id: 'd', status: 'issued', consecutive: 'CTR-2026-0001', title: 'Contrato' }
+  ]
+  assert.deepEqual(parentOptions(documents, 'd'), [
+    { value: 'a', label: 'ASM-2026-0001 · Propuesta' }
+  ])
+})
+
+test('el formulario convierte «sin origen» en null', () => {
+  const parsed = documentFormSchema.parse({
+    docType: 'invoice',
+    title: 'Cobro',
+    clientId: NO_LINK,
+    projectId: NO_LINK,
+    parentId: NO_LINK
+  })
+  assert.equal(parsed.parentId, null)
 })

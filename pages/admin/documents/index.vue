@@ -54,6 +54,9 @@
 
   const clientNames = computed(() => new Map(clients.value.map(item => [item.id, item.name])))
   const projectNames = computed(() => new Map(projects.value.map(item => [item.id, item.name])))
+  const consecutives = computed(
+    () => new Map(documents.value.map(item => [item.id, item.consecutive ?? item.title]))
+  )
 
   // --- Filtro por estado
   const selected = ref<DocumentFilter>('all')
@@ -181,6 +184,7 @@
             :document="document"
             :client-name="clientNames.get(document.clientId ?? '')"
             :project-name="projectNames.get(document.projectId ?? '')"
+            :origin-label="consecutives.get(document.parentId ?? '')"
             @edit="openForm(document)"
             @issue="ask('issue', document)"
             @remove="ask('remove', document)"
@@ -195,6 +199,7 @@
       :document="editing"
       :clients="clients"
       :projects="projects"
+      :documents="documents"
       @close="formOpen = false"
       @saved="onSaved"
     />
