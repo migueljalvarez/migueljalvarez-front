@@ -1,9 +1,15 @@
+import { resolveMx, resolve4, resolve6 } from 'node:dns/promises'
 import { Resend } from 'resend'
 import { PRIVACY_UPDATED_AT } from '~/data/privacy'
 import { processContact } from '../../utils/contactFlow'
 import { consentRecord, contactSchema, SUBJECT_LABELS } from '../../utils/contactSchema'
+import { checkEmailPolicy, countLinks, emailDomain, MAX_LINKS } from '../../utils/contactValidation'
+import { checkMailDomain } from '../../utils/emailDomain'
+import { deriveFormKey, verifyFormToken } from '../../utils/formToken'
 import { saveLead } from '../../utils/leadIntake'
 import { createPublicApiClient } from '../../utils/publicApiClient'
+import { createRateLimiter } from '../../utils/rateLimit'
+import { isAllowedOrigin } from '../../utils/sameOrigin'
 
 const escapeHtml = (value: string) =>
   value
@@ -41,31 +47,88 @@ const isRateLimited = (key: string) => {
   return false
 }
 
+// Además del límite por IP: tres mensajes por correo y hora, y un tope global para absorber ráfagas.
+const emailLimiter = createRateLimiter({ max: 3, windowMs: 60 * 60 * 1000 })
+const globalLimiter = createRateLimiter({ max: 40, windowMs: RATE_LIMIT_WINDOW_MS, maxKeys: 1 })
+const MAX_BODY_BYTES = 20_000
+
+/** Error con un código estable que el formulario traduce a un mensaje claro (nunca el detalle interno). */
+const refuse = (statusCode: number, code: string, statusMessage: string, extra = {}) =>
+  createError({ statusCode, statusMessage, data: { code, ...extra } })
+
 export default defineEventHandler(async event => {
   const ip = getClientIp(event)
 
-  if (isRateLimited(ip)) {
-    throw createError({
-      statusCode: 429,
-      statusMessage: 'Demasiados intentos. Inténtalo de nuevo más tarde.'
-    })
+  if (isRateLimited(ip) || globalLimiter.isLimited('all')) {
+    throw refuse(429, 'rate_limited', 'Demasiados intentos. Inténtalo de nuevo más tarde.')
   }
 
-  const body = await readBody(event)
+  // Solo desde nuestro propio sitio y solo JSON de tamaño razonable.
+  const requestOrigin = getRequestURL(event, { xForwardedHost: true, xForwardedProto: true }).origin
+  const allowedOrigins = [requestOrigin, String(useRuntimeConfig(event).public.baseUrl || '')]
+  if (
+    !isAllowedOrigin(
+      getRequestHeader(event, 'origin'),
+      getRequestHeader(event, 'referer'),
+      allowedOrigins
+    )
+  ) {
+    throw refuse(403, 'forbidden_origin', 'Origen no permitido')
+  }
+  if (!String(getRequestHeader(event, 'content-type') ?? '').includes('application/json')) {
+    throw refuse(415, 'invalid_data', 'Tipo de contenido no permitido')
+  }
+  const raw = (await readRawBody(event, 'utf8')) ?? ''
+  if (Buffer.byteLength(raw) > MAX_BODY_BYTES) {
+    throw refuse(413, 'invalid_data', 'Cuerpo demasiado grande')
+  }
+  let body: unknown
+  try {
+    body = JSON.parse(raw)
+  } catch {
+    throw refuse(400, 'invalid_data', 'Datos inválidos')
+  }
+
   const parsed = contactSchema.safeParse(body)
-
   if (!parsed.success) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Datos inválidos'
-    })
+    throw refuse(400, 'invalid_data', 'Datos inválidos')
   }
 
-  const { name, email, subject, message, website } = parsed.data
+  const { name, email, subject, message, website, formToken } = parsed.data
 
   // Bot detectado: respondemos igual que en un envío correcto para no dar pistas.
   if (website) {
     return { success: true }
+  }
+
+  // Token firmado: sin él (o vencido) hay que recargar la página; demasiado rápido = no es una persona.
+  const tokenSecret = getServerSecret('intakeApiKey', event)
+  if (tokenSecret) {
+    const check = verifyFormToken(deriveFormKey(tokenSecret), formToken)
+    if (check === 'too-fast') return { success: true }
+    if (check !== 'ok') throw refuse(400, 'form_expired', 'Formulario vencido')
+  }
+
+  // Correo: formato estricto, sin desechables ni errores de escritura, y un dominio que reciba correo.
+  const issue = checkEmailPolicy(email)
+  if (issue) {
+    throw refuse(
+      400,
+      issue.code,
+      'Correo no válido',
+      issue.suggestion ? { suggestion: issue.suggestion } : {}
+    )
+  }
+  if (
+    (await checkMailDomain(emailDomain(email), { resolveMx, resolve4, resolve6 })) === 'no-mail'
+  ) {
+    throw refuse(400, 'email_domain', 'El dominio del correo no recibe mensajes')
+  }
+  if (countLinks(message) > MAX_LINKS) {
+    throw refuse(400, 'too_many_links', 'Demasiados enlaces')
+  }
+  if (emailLimiter.isLimited(email)) {
+    throw refuse(429, 'rate_limited', 'Demasiados intentos. Inténtalo de nuevo más tarde.')
   }
 
   const sendEmail = async () => {

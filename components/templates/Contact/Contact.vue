@@ -28,7 +28,8 @@
     consent: false, // autorización previa, expresa e informada (Ley 1581)
     website: '' // honeypot: oculto para personas
   })
-  const { sendEmail } = useEmail()
+  const { sendEmail, loadToken } = useEmail()
+  onMounted(loadToken)
   const { track } = useTrack()
   const isSubmitting = ref(false)
   const disabledButton = computed(() => {
@@ -64,7 +65,14 @@
       cleanForm()
     } catch (error) {
       console.error('Error sending email:', error)
-      errorMessage.value = HOME_COPY.contact.sendError
+      const code = error instanceof ContactError ? error.code : ''
+      const known = HOME_COPY.contact.errors[code]
+      errorMessage.value = known
+        ? known.replace(
+            '{suggestion}',
+            error instanceof ContactError ? (error.suggestion ?? '') : ''
+          )
+        : HOME_COPY.contact.sendError
     } finally {
       isSubmitting.value = false
     }
