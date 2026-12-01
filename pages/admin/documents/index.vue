@@ -8,6 +8,8 @@
   import DocumentCard from '~/components/admin/documents/DocumentCard.vue'
   import DocumentFormDialog from '~/components/admin/documents/DocumentFormDialog.vue'
   import DocumentVoidDialog from '~/components/admin/documents/DocumentVoidDialog.vue'
+  import ProjectFormDialog from '~/components/admin/projects/ProjectFormDialog.vue'
+  import { projectPrefill } from '~/utils/admin/assessment'
   import { toAdminApiError } from '~/utils/adminApiError'
   import {
     DOCUMENT_FILTERS,
@@ -77,6 +79,26 @@
     await refresh()
     formOpen.value = false
     announce(created ? 'Borrador creado.' : 'Borrador actualizado.')
+  }
+
+  // --- Crear un proyecto desde una propuesta emitida (el formulario se abre con los datos precargados)
+  const projectSource = ref<LegalDocumentRecord | null>(null)
+  const projectInitial = computed(() => {
+    const source = projectSource.value
+    if (!source) return null
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' })
+    return { ...projectPrefill(source.payload, today), clientId: source.clientId ?? '' }
+  })
+  /** Un proyecto del mismo cliente y con el nombre de la propuesta se toma como ya creado. */
+  const existingProject = (source: LegalDocumentRecord) => {
+    const name = projectPrefill(source.payload, '2000-01-01')?.name
+    return projects.value.find(item => item.clientId === source.clientId && item.name === name)
+      ?.name
+  }
+  const onProjectSaved = async () => {
+    projectSource.value = null
+    await refresh()
+    announce('Proyecto creado.')
   }
 
   // --- Anular
@@ -185,6 +207,8 @@
             :client-name="clientNames.get(document.clientId ?? '')"
             :project-name="projectNames.get(document.projectId ?? '')"
             :origin-label="consecutives.get(document.parentId ?? '')"
+            :project-label="existingProject(document)"
+            @project="projectSource = document"
             @edit="openForm(document)"
             @issue="ask('issue', document)"
             @remove="ask('remove', document)"
@@ -202,6 +226,13 @@
       :documents="documents"
       @close="formOpen = false"
       @saved="onSaved"
+    />
+    <ProjectFormDialog
+      :open="!!projectSource"
+      :clients="clients"
+      :initial="projectInitial"
+      @close="projectSource = null"
+      @saved="onProjectSaved"
     />
     <DocumentVoidDialog :document="toVoid" @close="toVoid = null" @voided="onVoided" />
 

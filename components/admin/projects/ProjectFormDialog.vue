@@ -20,6 +20,8 @@
   const props = defineProps<{
     open: boolean
     project?: ProjectRecord | null
+    /** Valores iniciales de un proyecto nuevo (p. ej. desde una propuesta). */
+    initial?: Partial<ProjectFormValues> | null
     clients: ClientRecord[]
   }>()
   const emit = defineEmits<{ close: []; saved: [project: ProjectRecord, created: boolean] }>()
@@ -42,7 +44,9 @@
       if (!open) return
       Object.assign(
         values,
-        props.project ? projectFormFromRecord(props.project) : emptyProjectForm(today())
+        props.project
+          ? projectFormFromRecord(props.project)
+          : { ...emptyProjectForm(today()), ...props.initial }
       )
       errors.value = {}
       saveError.value = ''

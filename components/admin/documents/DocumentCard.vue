@@ -15,12 +15,19 @@
     projectName?: string
     /** Consecutivo del documento de origen. */
     originLabel?: string
+    /** Nombre del proyecto que ya nació de esta propuesta, si existe. */
+    projectLabel?: string
   }>()
-  defineEmits<{ edit: []; issue: []; remove: []; void: [] }>()
+  defineEmits<{ edit: []; issue: []; remove: []; void: []; project: [] }>()
 
   const status = computed(() => DOCUMENT_STATUS_META[props.document.status])
   const links = computed(() =>
-    [props.clientName, props.projectName, props.originLabel && `Origen: ${props.originLabel}`]
+    [
+      props.clientName,
+      props.projectName,
+      props.originLabel && `Origen: ${props.originLabel}`,
+      props.projectLabel && `Proyecto: ${props.projectLabel}`
+    ]
       .filter(Boolean)
       .join(' · ')
   )
@@ -55,6 +62,18 @@
       v-if="document.status !== 'voided' || document.docType === 'assessment'"
       class="mt-4 flex flex-wrap justify-end gap-2"
     >
+      <AdminButton
+        v-if="
+          document.docType === 'assessment' &&
+          document.status === 'issued' &&
+          document.clientId &&
+          !projectLabel
+        "
+        :aria-label="`Crear proyecto desde ${name}`"
+        @click="$emit('project')"
+      >
+        Crear proyecto
+      </AdminButton>
       <AdminButton
         v-if="document.docType === 'assessment'"
         :to="`/admin/documents/proposal?id=${document.id}`"
