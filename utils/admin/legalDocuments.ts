@@ -44,6 +44,8 @@ export type LegalDocumentRecord = {
   projectId: string | null
   /** Documento emitido del que nace este (p. ej. la propuesta de un contrato). */
   parentId: string | null
+  /** La lista de la API también lo trae; el panel lo lee solo donde lo necesita. */
+  payload?: unknown
   consecutive: string | null
   contentSha256: string | null
   issuedAt: string | null
