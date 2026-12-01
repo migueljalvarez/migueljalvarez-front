@@ -57,7 +57,7 @@
         v-model="form.email"
         label="Correo"
         type="email"
-        :maxlength="150"
+        :maxlength="254"
         autocomplete="off"
         :error="errors.email"
       />

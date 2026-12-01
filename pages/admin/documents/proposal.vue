@@ -17,6 +17,7 @@
   type StoredDocument = LegalDocumentRecord & { payload: unknown }
   type Loaded = { document: StoredDocument | null; error: string }
   const { data, refresh } = await useLazyAsyncData<Loaded>(`admin-proposal-${id}`, async () => {
+    if (!id) return { document: null, error: 'Falta indicar qué documento mostrar.' }
     try {
       return { document: await api.get<StoredDocument>(`legal-documents/${id}`), error: '' }
     } catch (error) {
@@ -39,6 +40,17 @@
   })
 
   const print = () => window.print()
+
+  // Las reglas de impresión solo viven mientras esta página está abierta.
+  const PRINT_CSS =
+    '@page { size: A4; margin: 16mm } @media print { html, body { background: var(--color-brand-white) !important } }'
+  let printStyle: HTMLStyleElement | null = null
+  onMounted(() => {
+    printStyle = document.createElement('style')
+    printStyle.textContent = PRINT_CSS
+    document.head.append(printStyle)
+  })
+  onBeforeUnmount(() => printStyle?.remove())
 </script>
 
 <template>
@@ -72,16 +84,3 @@
     </div>
   </main>
 </template>
-
-<style>
-  @media print {
-    html,
-    body {
-      background: var(--color-brand-white) !important;
-    }
-  }
-  @page {
-    size: A4;
-    margin: 16mm;
-  }
-</style>

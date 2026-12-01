@@ -10,6 +10,8 @@ import {
   importAssessment,
   milestoneAmounts,
   parseAmount,
+  parseNumber,
+  payloadLimitError,
   stepErrors
 } from '../utils/admin/assessment.ts'
 
@@ -105,4 +107,37 @@ test('el catálogo no trae horas', () => {
     assert.equal(module.supportHours, '')
     assert.equal(module.qaHours, '')
   }
+})
+
+test('parseNumber lee decimales con punto o coma y parseAmount no los multiplica por mil', () => {
+  assert.equal(parseNumber('0.125'), 0.125)
+  assert.equal(parseNumber('33.333'), 33.333)
+  assert.equal(parseNumber('2,5'), 2.5)
+  assert.equal(parseAmount('0.125'), 0.125)
+  assert.equal(parseAmount('4.123,45'), 4123.45)
+  assert.equal(parseAmount('2.500'), 2500)
+})
+
+test('hitos con decimales que suman 100 son válidos', () => {
+  const milestones = ['33.3', '33.3', '33.4'].map((percentage, i) => ({
+    label: 'Hito ' + i,
+    percentage
+  }))
+  assert.equal(stepErrors(form({ milestones }), 2).milestones, undefined)
+})
+
+test('un correo largo del cliente se guarda y se vuelve a abrir', () => {
+  const email = 'a'.repeat(200) + '@example.com'
+  const payload = buildPayload(form({ email }))
+  assert.equal(assessmentPayloadSchema.safeParse(payload).success, true)
+})
+
+test('al guardar se avisa de textos que luego no se podrían leer', () => {
+  assert.equal(payloadLimitError(form()), '')
+  const long = form({ modules: [{ ...MODULE_CATALOG[0], deliverables: 'x'.repeat(600) }] })
+  assert.match(payloadLimitError(long), /modules/)
+  const manyMilestones = form({
+    milestones: Array.from({ length: 11 }, () => ({ label: 'h', percentage: '9' }))
+  })
+  assert.match(payloadLimitError(manyMilestones), /paymentMilestones/)
 })
