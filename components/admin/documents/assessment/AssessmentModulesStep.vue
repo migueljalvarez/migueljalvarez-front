@@ -41,7 +41,7 @@
         </AdminButton>
       </div>
       <p class="mt-2 text-xs text-brand-muted">
-        Las horas del catálogo son un punto de partida: ajústalas en cada propuesta.
+        El catálogo no trae horas: escribe las tuyas en cada módulo.
       </p>
     </fieldset>
 

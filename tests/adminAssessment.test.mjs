@@ -18,7 +18,7 @@ const form = (overrides = {}) => ({
   clientName: 'Cliente de ejemplo',
   email: 'ejemplo@example.com',
   title: 'Proyecto de ejemplo',
-  modules: [{ ...MODULE_CATALOG[0], supportHours: '4' }],
+  modules: [{ ...MODULE_CATALOG[0], leadHours: '16', qaHours: '4', supportHours: '4' }],
   weeks: '4',
   price: '2.500.000',
   hourlyRateUsd: '25',
@@ -96,4 +96,13 @@ test('importa la estructura del prompt, aun entre comillas de código', () => {
 test('rechaza texto que no es JSON o no tiene la forma', () => {
   assert.equal(importAssessment('hola').ok, false)
   assert.match(importAssessment('{"modules": []}').error, /clientInfo/)
+})
+
+test('el catálogo no trae horas', () => {
+  for (const module of MODULE_CATALOG) {
+    assert.equal(module.leadHours, '')
+    assert.equal(module.designHours, '')
+    assert.equal(module.supportHours, '')
+    assert.equal(module.qaHours, '')
+  }
 })

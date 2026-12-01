@@ -53,3 +53,14 @@ test('una propuesta guardada sin condiciones no las inventa', () => {
   delete old.terms
   assert.equal(proposalView(old).terms, null)
 })
+
+test('«No responsable de IVA» solo aparece si se marca', () => {
+  assert.equal(proposalView(payload).terms.vatNote, '')
+  const marked = buildPayload({
+    ...emptyAssessment(),
+    clientName: 'Cliente',
+    title: 'Proyecto',
+    showVatNote: true
+  })
+  assert.equal(proposalView(marked).terms.vatNote, 'No responsable de IVA.')
+})
