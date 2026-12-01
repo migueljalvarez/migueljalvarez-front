@@ -186,6 +186,12 @@
       description="Arma la propuesta por pasos y guárdala como borrador. Se emite desde Documentos."
     >
       <template #actions>
+        <AdminButton
+          v-if="documentId && !isDirty"
+          :to="`/admin/documents/proposal?id=${documentId}`"
+        >
+          Ver propuesta
+        </AdminButton>
         <AdminButton v-if="data?.ready && !isLocked" @click="importOpen = true">
           Importar JSON
         </AdminButton>
