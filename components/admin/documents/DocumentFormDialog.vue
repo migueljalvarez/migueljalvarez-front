@@ -40,7 +40,11 @@
     { immediate: true }
   )
 
-  const typeOptions = DOCUMENT_TYPES.map(type => ({ value: type.value, label: type.label }))
+  // El diagnóstico se crea desde su asistente.
+  const typeOptions = DOCUMENT_TYPES.filter(type => type.value !== 'assessment').map(type => ({
+    value: type.value,
+    label: type.label
+  }))
   const clientOptions = computed(() => [
     { value: NO_LINK, label: 'Sin cliente' },
     ...props.clients.map(client => ({ value: client.id, label: client.name }))
