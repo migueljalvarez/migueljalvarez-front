@@ -67,3 +67,9 @@ test('nunca imprime undefined, null ni marcadores', () => {
     assert.doesNotMatch(text, /undefined|null|\[|\]/)
   }
 })
+
+test('acepta la cédula de extranjería', () => {
+  const holder = normalizeLegalHolder({ ...full, idType: 'c.e.', idNumber: '000000' })
+  assert.equal(holder.idType, 'CE')
+  assert.match(legalHolderSentence(holder), /identificado con C\.E\. 000000\./)
+})

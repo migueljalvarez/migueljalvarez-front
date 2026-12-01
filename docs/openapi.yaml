@@ -96,7 +96,7 @@ paths:
                 type: object
                 properties:
                   name: { type: string }
-                  idType: { type: string, enum: ['', CC, NIT] }
+                  idType: { type: string, enum: ['', CC, CE, NIT] }
                   idNumber: { type: string }
                   email: { type: string }
                   city: { type: string }
