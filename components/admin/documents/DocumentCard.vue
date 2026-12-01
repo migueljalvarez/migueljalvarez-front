@@ -45,7 +45,17 @@
       <template v-else>Creado el {{ formatDocumentDate(document.createdAt) }}</template>
     </p>
 
-    <div v-if="document.status !== 'voided'" class="mt-4 flex flex-wrap justify-end gap-2">
+    <div
+      v-if="document.status !== 'voided' || document.docType === 'assessment'"
+      class="mt-4 flex flex-wrap justify-end gap-2"
+    >
+      <AdminButton
+        v-if="document.docType === 'assessment'"
+        :to="`/admin/documents/proposal?id=${document.id}`"
+        :aria-label="`Ver la propuesta ${name}`"
+      >
+        Ver propuesta
+      </AdminButton>
       <template v-if="document.status === 'draft'">
         <AdminButton variant="danger" :aria-label="`Eliminar ${name}`" @click="$emit('remove')">
           Eliminar
@@ -53,7 +63,12 @@
         <AdminButton :aria-label="`Editar ${name}`" @click="$emit('edit')">Editar</AdminButton>
         <AdminButton :aria-label="`Emitir ${name}`" @click="$emit('issue')">Emitir</AdminButton>
       </template>
-      <AdminButton v-else variant="danger" :aria-label="`Anular ${name}`" @click="$emit('void')">
+      <AdminButton
+        v-else-if="document.status === 'issued'"
+        variant="danger"
+        :aria-label="`Anular ${name}`"
+        @click="$emit('void')"
+      >
         Anular
       </AdminButton>
     </div>
