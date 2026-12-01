@@ -328,3 +328,9 @@ test('una inyección típica se rechaza o llega al correo ya inofensiva', () => 
   assert.ok(!parsed.name.includes(ch(10)) && !parsed.name.includes(ch(13)))
   assert.equal(parsed.name, 'Ana Bcc: alguien')
 })
+
+test('la limpieza común es la misma que usa el formulario público de testimonios', async () => {
+  const shared = await import('../utils/textSanitize.ts')
+  assert.equal(shared.sanitizeLine, sanitizeLine)
+  assert.equal(shared.sanitizeBlock, sanitizeBlock)
+})

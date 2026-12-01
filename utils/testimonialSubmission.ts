@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { sanitizeBlock, sanitizeLine } from './textSanitize.ts'
 
 /**
  * Reglas del testimonio que escribe el cliente desde el enlace único. Puro (sin Nuxt ni Nitro): lo usan
@@ -8,13 +9,25 @@ import { z } from 'zod'
 export const TESTIMONIAL_ANSWER_MIN = 10
 export const TESTIMONIAL_ANSWER_MAX = 3000
 
-/** Texto plano: la API también rechaza `<` y `>` para que nunca se guarde HTML. */
-const plain = (max: number) =>
-  z
+/**
+ * Texto plano: se limpia (Unicode, invisibles, caracteres de dirección de texto) ANTES de validar el largo, y la API
+ * también rechaza `<` y `>` para que nunca se guarde HTML. `block` conserva los saltos de línea.
+ */
+const plain = (
+  max: number,
+  options: { min?: number; minMessage?: string; block?: boolean } = {}
+) => {
+  let checked = z
     .string()
-    .trim()
     .max(max, `Máximo ${max} caracteres`)
     .regex(/^[^<>]*$/, 'No se permiten los caracteres < ni >')
+  if (options.min) checked = checked.min(options.min, options.minMessage)
+  return z
+    .string()
+    .max(max * 2, `Máximo ${max} caracteres`)
+    .transform(options.block ? sanitizeBlock : sanitizeLine)
+    .pipe(checked)
+}
 
 /** Campo opcional: la cadena vacía equivale a no enviarlo. */
 const optionalPlain = (max: number) =>
@@ -23,10 +36,11 @@ const optionalPlain = (max: number) =>
     .transform(value => (value ? value : undefined))
 
 export const testimonialSubmissionSchema = z.object({
-  answer: plain(TESTIMONIAL_ANSWER_MAX).min(
-    TESTIMONIAL_ANSWER_MIN,
-    `Cuéntame un poco más: escribe al menos ${TESTIMONIAL_ANSWER_MIN} caracteres`
-  ),
+  answer: plain(TESTIMONIAL_ANSWER_MAX, {
+    min: TESTIMONIAL_ANSWER_MIN,
+    minMessage: `Cuéntame un poco más: escribe al menos ${TESTIMONIAL_ANSWER_MIN} caracteres`,
+    block: true
+  }),
   authorName: optionalPlain(100),
   authorRole: optionalPlain(120),
   authorCompany: optionalPlain(120),
