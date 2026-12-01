@@ -106,6 +106,19 @@ export const HOME_COPY = {
     privacyLink: 'Política de privacidad',
     serviceDescription: 'Servicios de consultoría y desarrollo de software',
     sendError: 'Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde.',
+    // Mensajes por código de error del servidor. `{suggestion}` se reemplaza por el dominio sugerido.
+    errors: {
+      invalid_data:
+        'Revisa los datos: el nombre y el correo deben ser válidos y el mensaje tener al menos 10 caracteres.',
+      email_invalid: 'Ese correo no parece válido. Revisa que esté bien escrito.',
+      email_typo: 'Revisa el correo: ¿quisiste decir @{suggestion}?',
+      email_disposable:
+        'Usa un correo que revises con frecuencia: los correos temporales no me sirven para responderte.',
+      email_domain: 'No puedo escribirle a ese dominio de correo. Revisa que esté bien escrito.',
+      too_many_links: 'Quita algunos enlaces del mensaje y vuelve a enviarlo.',
+      rate_limited: 'Has enviado varios mensajes seguidos. Inténtalo de nuevo en un rato.',
+      form_expired: 'El formulario se renovó. Vuelve a pulsar Enviar.'
+    } as Record<string, string>,
     form: {
       success: 'Mensaje enviado exitosamente',
       submit: 'Enviar',
