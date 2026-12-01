@@ -63,6 +63,10 @@
   const formOpen = ref(false)
   const editing = ref<LegalDocumentRecord | null>(null)
   const openForm = (document: LegalDocumentRecord | null) => {
+    // Un diagnóstico tiene su propio asistente.
+    if (document?.docType === 'assessment') {
+      return navigateTo({ path: '/admin/documents/assessment', query: { id: document.id } })
+    }
     editing.value = document
     formOpen.value = true
   }
@@ -123,6 +127,7 @@
       description="Tu expediente privado de contratos, cobros y actas. Un borrador se puede cambiar; al emitirlo recibe un consecutivo y ya solo se puede anular."
     >
       <template #actions>
+        <AdminButton to="/admin/documents/assessment">Nuevo diagnóstico</AdminButton>
         <AdminButton v-if="documents.length" variant="primary" @click="openForm(null)">
           <Icon name="mdi:plus" size="20" aria-hidden="true" />
           Nuevo documento
