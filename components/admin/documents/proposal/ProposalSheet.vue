@@ -5,7 +5,12 @@
   import type { ProposalView } from '~/utils/admin/proposal'
 
   // Hoja de la propuesta tal como la recibe el cliente. Solo lee `ProposalView`, sin datos internos.
-  const props = defineProps<{ proposal: ProposalView; document: LegalDocumentRecord }>()
+  const props = defineProps<{
+    proposal: ProposalView
+    document: LegalDocumentRecord
+    /** Contacto del titular, de la configuración en ejecución. Nunca el documento de identidad. */
+    holder: { name?: string; email?: string }
+  }>()
 
   const clientDetails = computed(() =>
     [props.proposal.client.company, props.proposal.client.email]
@@ -44,7 +49,11 @@
     >
       <div>
         <AppLogo :height="40" />
-        <p class="mt-2 text-xs text-brand-muted">migueljalvarez.com · Medellín, Colombia</p>
+        <p class="mt-2 text-xs text-brand-ink">{{ holder.name || 'Miguel Álvarez' }}</p>
+        <p class="text-xs break-all text-brand-muted">
+          <template v-if="holder.email">{{ holder.email }} ·</template>
+          migueljalvarez.com · Medellín, Colombia
+        </p>
       </div>
       <div class="text-right text-xs text-brand-muted">
         <p class="text-sm font-semibold text-brand-ink">Diagnóstico y propuesta</p>
@@ -82,6 +91,13 @@
           <li v-for="(item, position) in module.deliverables" :key="position">{{ item }}</li>
         </ul>
       </div>
+    </section>
+
+    <section v-if="proposal.terms?.finalDeliverables.length" class="mt-6 break-inside-avoid">
+      <h2 class="text-lg font-semibold">Al terminar te entrego</h2>
+      <ul class="mt-1 list-disc pl-5">
+        <li v-for="(item, index) in proposal.terms.finalDeliverables" :key="index">{{ item }}</li>
+      </ul>
     </section>
 
     <section v-if="proposal.exclusions.length" class="mt-6 break-inside-avoid">
@@ -129,6 +145,24 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section v-if="proposal.terms" class="mt-6 break-inside-avoid">
+      <h2 class="text-lg font-semibold">Condiciones</h2>
+      <ul class="mt-1 list-disc pl-5">
+        <li>
+          Esta propuesta es válida por {{ proposal.terms.validityDays }} días calendario desde su
+          fecha de emisión.
+        </li>
+        <li v-if="proposal.terms.approvalDays">
+          Tienes {{ proposal.terms.approvalDays }} días hábiles para revisar y aprobar cada entrega.
+        </li>
+        <li v-if="proposal.terms.warrantyDays">
+          Garantía de {{ proposal.terms.warrantyDays }} días calendario desde la entrega final para
+          corregir, sin costo, defectos de lo entregado dentro del alcance acordado.
+        </li>
+        <li v-if="proposal.terms.vatNote">{{ proposal.terms.vatNote }}</li>
+      </ul>
     </section>
 
     <footer

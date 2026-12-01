@@ -196,6 +196,40 @@
       </AdminButton>
     </fieldset>
 
+    <fieldset class="space-y-4">
+      <legend class="mb-2 text-lg font-semibold text-brand-ink">Condiciones</legend>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <AdminInput
+          id="assessment-validity"
+          v-model="form.validityDays"
+          label="Vigencia (días)"
+          inputmode="numeric"
+          required
+          :error="errors.validityDays"
+        />
+        <AdminInput
+          id="assessment-warranty"
+          v-model="form.warrantyDays"
+          label="Garantía (días)"
+          inputmode="numeric"
+        />
+        <AdminInput
+          id="assessment-approval"
+          v-model="form.approvalDays"
+          label="Aprobación (días hábiles)"
+          inputmode="numeric"
+        />
+      </div>
+      <AdminInput
+        id="assessment-final-deliverables"
+        v-model="form.finalDeliverables"
+        label="Entregables finales"
+        type="textarea"
+        :rows="4"
+        hint="Uno por línea. Quita los que no apliquen, p. ej. en una consultoría."
+      />
+    </fieldset>
+
     <fieldset class="space-y-2">
       <legend class="mb-2 text-lg font-semibold text-brand-ink">Para el contrato</legend>
       <AdminInput
