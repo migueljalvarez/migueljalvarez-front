@@ -122,6 +122,14 @@ export const ADMIN_NAV: AdminNavItem[] = [
     ]
   },
   {
+    label: 'Documentos',
+    to: '/admin/documents',
+    icon: 'mdi:file-sign',
+    group: 'management',
+    summary: 'Contratos, cuentas de cobro y actas, con su consecutivo.',
+    planned: []
+  },
+  {
     label: 'Equipo y pagos',
     to: '/admin/team',
     icon: 'mdi:account-group-outline',
