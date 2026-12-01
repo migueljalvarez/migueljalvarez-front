@@ -66,6 +66,7 @@ export const DEFAULT_TERMS = {
     'Aplicación desplegada y funcionando en producción.'
   ]
 }
+/** Solo se imprime si se marca en la propuesta, cuando ya está confirmado. */
 export const VAT_NOTE = 'No responsable de IVA.'
 
 export type ModuleForm = {
@@ -95,61 +96,43 @@ const block = (
   name: string,
   description: string,
   complexity: Complexity,
-  deliverables: string[],
-  leadHours: number,
-  qaHours: number
+  deliverables: string[]
 ): ModuleForm => ({
   ...emptyModule(),
   name,
   description,
   complexity,
-  deliverables: deliverables.join('\n'),
-  leadHours: String(leadHours),
-  qaHours: String(qaHours)
+  deliverables: deliverables.join('\n')
 })
 
-/** Bloques preconfigurados. Las horas son un punto de partida: se ajustan en cada propuesta. */
+/** Bloques preconfigurados. No traen horas: eso es una estimación tuya y se escribe en cada propuesta. */
 export const MODULE_CATALOG: ModuleForm[] = [
   block(
     'Acceso y roles',
     'Inicio de sesión, recuperación de contraseña y permisos por rol.',
     'MEDIUM',
-    ['Inicio y cierre de sesión', 'Recuperación de contraseña', 'Permisos por rol'],
-    16,
-    4
+    ['Inicio y cierre de sesión', 'Recuperación de contraseña', 'Permisos por rol']
   ),
   block(
     'Panel administrativo',
     'Pantallas internas para consultar y gestionar la información.',
     'MEDIUM',
-    ['Listados con búsqueda y filtros', 'Formularios para crear, editar y eliminar'],
-    24,
-    6
+    ['Listados con búsqueda y filtros', 'Formularios para crear, editar y eliminar']
   ),
-  block(
-    'Pasarela de pagos',
-    'Cobro en línea con un proveedor de pagos.',
-    'HIGH',
-    ['Pago en línea en entorno de pruebas y producción', 'Registro del estado de cada pago'],
-    20,
-    6
-  ),
+  block('Pasarela de pagos', 'Cobro en línea con un proveedor de pagos.', 'HIGH', [
+    'Pago en línea en entorno de pruebas y producción',
+    'Registro del estado de cada pago'
+  ]),
   block(
     'API e integraciones',
     'Servicios para conectar el producto con otros sistemas.',
     'MEDIUM',
-    ['Endpoints documentados', 'Integración con el sistema acordado'],
-    16,
-    4
+    ['Endpoints documentados', 'Integración con el sistema acordado']
   ),
-  block(
-    'Despliegue',
-    'Puesta en producción con dominio, certificado y respaldos.',
-    'LOW',
-    ['Aplicación publicada en producción', 'Guía de despliegue y variables de entorno'],
-    8,
-    2
-  )
+  block('Despliegue', 'Puesta en producción con dominio, certificado y respaldos.', 'LOW', [
+    'Aplicación publicada en producción',
+    'Guía de despliegue y variables de entorno'
+  ])
 ]
 
 export type AssessmentForm = {
@@ -175,6 +158,7 @@ export type AssessmentForm = {
   requiresSubcontracting: boolean
   subcontractorRoles: string
   requiresLicenses: boolean
+  showVatNote: boolean
   validityDays: string
   warrantyDays: string
   approvalDays: string
@@ -219,6 +203,7 @@ export const emptyAssessment = (): AssessmentForm => ({
   requiresSubcontracting: false,
   subcontractorRoles: '',
   requiresLicenses: false,
+  showVatNote: false,
   ...defaultTermFields()
 })
 
@@ -369,7 +354,7 @@ export const buildPayload = (form: AssessmentForm) => {
       warrantyDays: parseAmount(form.warrantyDays),
       approvalDays: parseAmount(form.approvalDays),
       finalDeliverables: linesFrom(form.finalDeliverables),
-      vatNote: VAT_NOTE
+      vatNote: form.showVatNote ? VAT_NOTE : ''
     },
     legalFlags: {
       requiresSubcontracting: form.requiresSubcontracting,
@@ -502,6 +487,7 @@ export const formFromPayload = (
     requiresSubcontracting: legalFlags.requiresSubcontracting,
     subcontractorRoles: legalFlags.suggestedSubcontractorRoles.join('\n'),
     requiresLicenses: legalFlags.requiresThirdPartyLicenses,
+    showVatNote: Boolean(payload.terms?.vatNote),
     ...(payload.terms
       ? {
           validityDays: optional(payload.terms.validityDays),

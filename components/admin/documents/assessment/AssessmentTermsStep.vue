@@ -221,6 +221,13 @@
         />
       </div>
       <AdminInput
+        id="assessment-vat-note"
+        v-model="form.showVatNote"
+        type="checkbox"
+        label="Indicar «No responsable de IVA»"
+        hint="Actívalo solo cuando lo hayas confirmado con tu contador o la DIAN."
+      />
+      <AdminInput
         id="assessment-final-deliverables"
         v-model="form.finalDeliverables"
         label="Entregables finales"
