@@ -3,7 +3,10 @@
  * (runtimeConfig.public.legal, variables NUXT_PUBLIC_LEGAL_*). Funciones puras, sin Nuxt, para poder probarlas.
  */
 
-export type LegalIdType = 'CC' | 'NIT'
+export type LegalIdType = 'CC' | 'CE' | 'NIT'
+
+/** Tipos de documento aceptados y cómo se escriben. */
+const ID_LABELS: Record<LegalIdType, string> = { CC: 'C.C.', CE: 'C.E.', NIT: 'NIT' }
 
 export type LegalHolder = {
   name: string
@@ -28,7 +31,7 @@ export const normalizeLegalHolder = (raw?: Partial<Record<keyof LegalHolder, unk
   const idType = clean(raw?.idType).toUpperCase().replace(/\./g, '')
   return {
     name: clean(raw?.name),
-    idType: idType === 'CC' || idType === 'NIT' ? idType : '',
+    idType: Object.hasOwn(ID_LABELS, idType) ? idType : '',
     idNumber: clean(raw?.idNumber),
     email: clean(raw?.email),
     city: clean(raw?.city)
@@ -39,10 +42,10 @@ export const normalizeLegalHolder = (raw?: Partial<Record<keyof LegalHolder, unk
 export const isLegalHolderComplete = (holder: LegalHolder) =>
   Boolean(holder.name && holder.idType && holder.idNumber && holder.email && holder.city)
 
-/** "C.C. 123" o "NIT 123"; vacío si falta el tipo o el número. */
+/** "C.C. 123", "C.E. 123" o "NIT 123"; vacío si falta el tipo o el número. */
 export const legalIdText = (holder: LegalHolder) => {
   if (!holder.idType || !holder.idNumber) return ''
-  return `${holder.idType === 'CC' ? 'C.C.' : 'NIT'} ${holder.idNumber}`
+  return `${ID_LABELS[holder.idType]} ${holder.idNumber}`
 }
 
 /**
