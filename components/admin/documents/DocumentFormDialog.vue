@@ -11,6 +11,7 @@
     NO_LINK,
     documentFormDefaults,
     documentFormSchema,
+    parentOptions,
     documentTypeLabel,
     type LegalDocumentRecord
   } from '~/utils/admin/legalDocuments'
@@ -22,6 +23,8 @@
     document?: LegalDocumentRecord | null
     clients: ClientRecord[]
     projects: ProjectRecord[]
+    /** Todos los documentos, para elegir el de origen entre los emitidos. */
+    documents: LegalDocumentRecord[]
   }>()
   const emit = defineEmits<{ close: []; saved: [created: boolean] }>()
 
@@ -48,6 +51,10 @@
   const clientOptions = computed(() => [
     { value: NO_LINK, label: 'Sin cliente' },
     ...props.clients.map(client => ({ value: client.id, label: client.name }))
+  ])
+  const originOptions = computed(() => [
+    { value: NO_LINK, label: 'Sin origen' },
+    ...parentOptions(props.documents, props.document?.id)
   ])
   const projectOptions = computed(() => [
     { value: NO_LINK, label: 'Sin proyecto' },
@@ -140,6 +147,15 @@
         type="select"
         :options="projectOptions"
         :error="form.errors.value.projectId"
+      />
+      <AdminInput
+        id="document-origin"
+        v-model="form.values.parentId"
+        label="Documento de origen"
+        type="select"
+        :options="originOptions"
+        hint="Solo los emitidos. Para un contrato, la propuesta; para un cobro, el contrato."
+        :error="form.errors.value.parentId"
       />
       <AdminNotice tone="error" :message="saveError" gap="top" />
       <AdminDialogActions>
