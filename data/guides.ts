@@ -104,7 +104,7 @@ export const GUIDE_REWRITE_OR_IMPROVE: Guide = {
     {
       question: '¿Tengo que contratarte después para ejecutar lo que recomiendes?',
       answer:
-        'No. La recomendación te sirve para decidir con quien prefieras. Si quieres que lo haga yo, lo acordamos aparte, con alcance y plazos por escrito.'
+        'No. La primera conversación es gratis y no te compromete a nada. Si seguimos con un análisis más a fondo, una estrategia o una propuesta, eso es consultoría y se paga, aunque después decidas no avanzar o hacerlo con otra persona. Lo acordamos por escrito antes de empezar.'
     }
   ],
   cta: {
