@@ -19,6 +19,7 @@
   }>()
   const { socials } = useSocialMedia()
   const { settings } = useSiteSettings()
+  const contactEmail = useContactEmail()
   // Contact Form
   const subjectOptions = HOME_COPY.contact.form.subjects
 
@@ -124,6 +125,15 @@
             >
               {{ WHATSAPP_CTA_LABEL }}
             </Button>
+            <p v-if="contactEmail" class="-mt-2 text-sm text-brand-text-subtle">
+              O escríbeme a
+              <a
+                :href="`mailto:${contactEmail}`"
+                class="rounded-sm underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-white"
+              >
+                {{ contactEmail }}
+              </a>
+            </p>
 
             <CheckList :items="contactBenefits(settings)" tone="dark" class="py-4" />
 
