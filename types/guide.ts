@@ -21,5 +21,7 @@ export type Guide = {
   updatedAt: string
   intro: string[]
   sections: GuideSection[]
+  /** Preguntas frecuentes al final del artículo (opcional). */
+  faq?: { question: string; answer: string }[]
   cta: { heading: string; text: string; label: string }
 }

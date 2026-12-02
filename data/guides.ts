@@ -10,7 +10,7 @@ export const GUIDE_REWRITE_OR_IMPROVE: Guide = {
   description:
     'Te cuento cómo decido si un sistema se mejora o se rehace: señales, preguntas clave y un proceso ordenado antes de invertir tiempo y presupuesto.',
   publishedAt: '2026-11-20',
-  updatedAt: '2026-11-20',
+  updatedAt: '2026-12-02',
   intro: [
     'Un día alguien te dice: «este sistema ya no da más, hay que rehacerlo todo». Otro día, que basta con arreglar un par de cosas. Las dos opciones suenan razonables y las dos cuestan tiempo y dinero, así que conviene decidir con criterio y no por cansancio.',
     'Esto es lo que reviso yo antes de recomendar una u otra.'
@@ -78,6 +78,33 @@ export const GUIDE_REWRITE_OR_IMPROVE: Guide = {
         'Comparar opciones: te muestro mejorar, rehacer por partes o rehacer, cada una con su costo, su riesgo y lo que dejarías de hacer.',
         'Recomendar: te digo cuál elegir y por qué.'
       ]
+    }
+  ],
+  faq: [
+    {
+      question: '¿Qué necesito para empezar?',
+      answer:
+        'Una conversación y, si existe, acceso de lectura al código. También ayuda que haya una persona que conozca cómo funciona el negocio y pueda responder dudas.'
+    },
+    {
+      question: '¿Tengo que detener la operación mientras revisas?',
+      answer:
+        'No. Reviso el sistema sin tocar lo que está en marcha, y si después decides mejorar por partes, también se puede avanzar sin parar.'
+    },
+    {
+      question: '¿Y si la recomendación es no hacer nada todavía?',
+      answer:
+        'Te lo digo. A veces lo más barato es esperar o construir menos, y esa opción también va comparada con las demás.'
+    },
+    {
+      question: '¿Cuánto cuesta y cuánto tarda?',
+      answer:
+        'El diagnóstico tiene un precio «desde» que ves en Cómo cobro. El plazo depende del tamaño del sistema, y te lo confirmo por escrito antes de empezar.'
+    },
+    {
+      question: '¿Tengo que contratarte después para ejecutar lo que recomiendes?',
+      answer:
+        'No. La recomendación te sirve para decidir con quien prefieras. Si quieres que lo haga yo, lo acordamos aparte, con alcance y plazos por escrito.'
     }
   ],
   cta: {
