@@ -54,7 +54,7 @@ export const HOME_COPY = {
     description: 'Tecnología aplicada a necesidades concretas, para construir herramientas útiles.',
     allLabel: 'Portafolio completo',
     allHeading: '¿Buscas algo más?',
-    allDescription: 'Explora más proyectos y conoce el contexto detrás de cada proyecto.',
+    allDescription: 'Explora más proyectos y conoce el contexto detrás de cada uno.',
     allCta: 'Ver todos los proyectos'
   },
   about: {

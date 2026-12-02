@@ -82,7 +82,7 @@ export const GUIDE_REWRITE_OR_IMPROVE: Guide = {
   ],
   cta: {
     heading: '¿Te pasa algo de esto?',
-    text: 'Si tienes un sistema que se volvió difícil de cambiar, o te proponen rehacerlo todo y no sabes si vale la pena, cuéntame tu caso. Empezamos por entender tu caso; después decidimos cómo construirlo.',
+    text: 'Si tienes un sistema que se volvió difícil de cambiar, o te proponen rehacerlo todo y no sabes si vale la pena, cuéntame tu caso. Empezamos por entender el problema; después decidimos cómo construirlo.',
     label: 'Contarme tu caso'
   }
 }
