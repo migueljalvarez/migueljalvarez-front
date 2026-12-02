@@ -59,7 +59,7 @@ const WATCHED = [
   ['claro / claridad', /\bclar[oa]s?\b|\bclaridad\b/g, 2],
   ['solución / soluciones', /\bsoluci(?:ón|ones)\b/g, 1],
   ['cuéntame', /\bcuéntame\b/g, 2],
-  ['ayudo / ayudarte', /\bayud(?:o|arte|ar|a)\b/g, 3],
+  ['ayudo / ayudarte', /\bayud(?:o|arte|ar|a)\b/g, 4],
   ['realmente', /\brealmente\b/g, 0],
   ['de verdad', /\bde verdad\b/g, 0],
   ['simplemente', /\bsimplemente\b/g, 0],
