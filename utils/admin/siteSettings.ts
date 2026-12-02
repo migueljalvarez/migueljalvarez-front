@@ -38,6 +38,11 @@ export const SETTING_GROUPS: { title: string; description: string; keys: string[
     keys: ['queryDays', 'queryExtensionDays', 'claimDays', 'claimExtensionDays']
   },
   {
+    title: 'Trayectoria',
+    description: 'De aquí salen los «años haciendo software» que muestra el sitio.',
+    keys: ['careerStartYear']
+  },
+  {
     title: 'Estado del negocio',
     description: 'Interruptores que cambian avisos y textos del sitio.',
     keys: ['availableForProjects', 'sellsOnline']

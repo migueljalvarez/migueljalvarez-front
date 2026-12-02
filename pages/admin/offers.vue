@@ -176,6 +176,13 @@
       isDeleting.value = false
     }
   }
+
+  // Sin ofertas publicadas, Cómo cobro muestra los servicios de respaldo del código, sin precio.
+  const noPublishedWarning = computed(() =>
+    isReady.value && !offers.value.some(offer => offer.isPublished)
+      ? 'Ninguna oferta está publicada: Cómo cobro muestra servicios de respaldo sin precio. Publica al menos una con su precio.'
+      : ''
+  )
 </script>
 
 <template>
@@ -194,6 +201,7 @@
 
     <AdminNotice tone="success" :message="status" />
     <AdminNotice tone="error" :message="quickError" />
+    <AdminNotice tone="warning" :message="noPublishedWarning" />
 
     <AdminSkeleton
       v-if="isLoading"
