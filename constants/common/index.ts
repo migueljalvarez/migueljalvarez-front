@@ -78,7 +78,7 @@ export const HOME_COPY = {
     location: 'Medellín, Colombia',
     remote: 'Trabajo en remoto',
     intro:
-      'Soy Miguel y llevo más de 10 años haciendo software. Hoy trabajo con emprendedores y negocios para convertir una necesidad en una herramienta que sí se use. Te explico cada decisión en palabras sencillas y te digo cuando algo no te conviene.',
+      'Soy Miguel y llevo más de {años} años haciendo software. Hoy trabajo con emprendedores y negocios para convertir una necesidad en una herramienta que sí se use. Te explico cada decisión en palabras sencillas y te digo cuando algo no te conviene.',
     quote:
       'Un proyecto que no se piensa a futuro termina en reprocesos y en módulos que nadie entiende por separado. Por eso dimensiono antes de construir.',
     howIWorkTitle: 'Cómo pienso mi trabajo',
@@ -90,7 +90,7 @@ export const HOME_COPY = {
     toolsTitle: 'Herramientas',
     imageAlt: 'Miguel Álvarez, desarrollador de software, trabajando en remoto',
     highlights: [
-      { value: '10+', label: 'años haciendo software' },
+      { value: '{años}+', label: 'años haciendo software' },
       { value: '4', label: 'sectores, de IoT a LegalTech' },
       { value: '2', label: 'productos propios en beta' }
     ]

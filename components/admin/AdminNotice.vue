@@ -4,7 +4,11 @@
   // ocupa espacio: el margen (`gap`: arriba o abajo) solo se aplica mientras hay mensaje. Las acciones
   // (p. ej. "Reintentar") van en el slot.
   withDefaults(
-    defineProps<{ tone?: 'success' | 'error'; message?: string; gap?: 'top' | 'bottom' }>(),
+    defineProps<{
+      tone?: 'success' | 'error' | 'warning'
+      message?: string
+      gap?: 'top' | 'bottom'
+    }>(),
     { tone: 'success', gap: 'bottom' }
   )
 </script>
@@ -21,11 +25,19 @@
       :class="
         tone === 'error'
           ? 'border-brand-error-border bg-brand-error-bg text-brand-error-text'
-          : 'border-brand-success-border bg-brand-success-bg text-brand-success-text'
+          : tone === 'warning'
+            ? 'border-brand-warning-border bg-brand-warning-bg text-brand-warning-text'
+            : 'border-brand-success-border bg-brand-success-bg text-brand-success-text'
       "
     >
       <Icon
-        :name="tone === 'error' ? 'mdi:alert-circle-outline' : 'mdi:check-circle-outline'"
+        :name="
+          tone === 'error'
+            ? 'mdi:alert-circle-outline'
+            : tone === 'warning'
+              ? 'mdi:alert-outline'
+              : 'mdi:check-circle-outline'
+        "
         size="20"
         class="shrink-0"
         aria-hidden="true"

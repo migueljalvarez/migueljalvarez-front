@@ -203,6 +203,7 @@ paths:
                   availableForProjects: { type: boolean }
                   sellsOnline: { type: boolean }
                   freeFirstConsultation: { type: boolean }
+                  careerStartYear: { type: integer, minimum: 1990, maximum: 2100 }
   /api/legal-versions:
     get:
       tags: [Público]

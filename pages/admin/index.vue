@@ -125,6 +125,12 @@
         to: '/admin/documents',
         icon: 'mdi:file-document-edit-outline'
       })
+    if (current && current.publishedOffers === 0)
+      items.push({
+        text: 'Publicar una oferta: Cómo cobro muestra servicios de respaldo sin precio',
+        to: '/admin/offers',
+        icon: 'mdi:tag-text-outline'
+      })
     const deadlines = Number(upcomingDeadlines.data.value?.value)
     if (deadlines > 0)
       items.push({
