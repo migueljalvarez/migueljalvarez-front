@@ -59,6 +59,10 @@
 
   const formEl = ref<HTMLFormElement | null>(null)
 
+  /** Una sección con un error se abre sola, aunque esté plegada. */
+  const hasSectionError = (id: string) =>
+    sections.value.some(section => section.id === id && section.status === 'error')
+
   const TOUCH_BY_ID: [string, string][] = [
     ['about-eyebrow', 'eyebrow'],
     ['about-heading', 'heading'],
@@ -191,6 +195,8 @@
 
       <PortfolioFormSection
         id="about-intro-section"
+        collapsible
+        :force-open="hasSectionError('about-intro-section')"
         title="Presentación"
         description="Lo primero que lee quien llega a la sección: quién eres y qué te mueve."
       >
@@ -267,6 +273,9 @@
 
       <PortfolioFormSection
         id="about-stats-section"
+        collapsible
+        :start-open="false"
+        :force-open="hasSectionError('about-stats-section')"
         title="Cifras"
         description="Hasta 4 cifras que puedas comprobar. Si no tienes ninguna, déjalo vacío: es mejor no mostrar nada que inventarla."
       >
@@ -287,6 +296,9 @@
 
       <PortfolioFormSection
         id="about-how-section"
+        collapsible
+        :start-open="false"
+        :force-open="hasSectionError('about-how-section')"
         :wide="false"
         title="Cómo pienso mi trabajo"
         description="Una tarjeta corta. Si la dejas vacía, no se muestra."
@@ -305,6 +317,9 @@
 
       <PortfolioFormSection
         id="about-beyond-section"
+        collapsible
+        :start-open="false"
+        :force-open="hasSectionError('about-beyond-section')"
         :wide="false"
         title="Fuera del trabajo"
         description="Una tarjeta corta con tus intereses como etiquetas. Si dejas ambos vacíos, no se muestra."
@@ -335,6 +350,8 @@
 
       <PortfolioFormSection
         id="about-photo-section"
+        collapsible
+        :force-open="hasSectionError('about-photo-section')"
         title="Foto y datos"
         description="De 1 a 4 imágenes forman el carrusel; la primera se ve al cargar. Proporción 4:3, webp de hasta 150 KB."
       >
@@ -390,6 +407,9 @@
 
       <PortfolioFormSection
         id="about-tools-section"
+        collapsible
+        :start-open="false"
+        :force-open="hasSectionError('about-tools-section')"
         :wide="false"
         title="Herramientas"
         description="Etiquetas cortas de lo que usas a diario. Hasta 12; si no hay, el bloque no se muestra."
@@ -407,6 +427,9 @@
 
       <PortfolioFormSection
         id="about-cta-section"
+        collapsible
+        :start-open="false"
+        :force-open="hasSectionError('about-cta-section')"
         :wide="false"
         title="Llamada a la acción"
         description="Opcional. Con enlace a WhatsApp (https://wa.me/…) muestra su icono; con una ruta del sitio (/#contacto) navega dentro de la página."
@@ -438,25 +461,13 @@
 
       <PortfolioFormSection
         id="about-preview"
+        collapsible
+        :start-open="false"
+        :force-open="hasSectionError('about-preview')"
         title="Vista previa"
         description="Así se verá la sección en la home con lo que hay ahora en el formulario (aunque no esté guardado ni publicado)."
       >
-        <details class="group">
-          <summary
-            class="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg text-sm font-medium text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
-            <Icon
-              name="mdi:chevron-right"
-              size="18"
-              aria-hidden="true"
-              class="transition group-open:rotate-90"
-            />
-            Mostrar la vista previa
-          </summary>
-          <div class="mt-3">
-            <AboutPreview :values="values" />
-          </div>
-        </details>
+        <AboutPreview :values="values" />
       </PortfolioFormSection>
     </AdminEditorLayout>
 

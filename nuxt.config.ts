@@ -193,10 +193,8 @@ export default defineNuxtConfig({
     // Enlaces antiguos del panel viejo.
     '/dashboard/**': { redirect: '/admin' },
     // Pantallas del panel que se unieron a otra (los marcadores llevan a la sección dentro de la pantalla nueva).
-    '/admin/rates': { redirect: '/admin/offers#tarifas' },
     '/admin/social-links': { redirect: '/admin/settings#redes-sociales' },
-    '/admin/policies': { redirect: '/admin/settings#politicas' },
-    '/admin/payment': { redirect: '/admin/documents#datos-de-cobro' },
+    '/admin/payment': { redirect: '/admin/documents' },
     '/login': {
       headers: {
         'Cache-Control': 'no-store',

@@ -38,7 +38,10 @@
   })
   onBeforeUnmount(() => observer?.disconnect())
 
-  const go = (id: string) => {
+  const go = async (id: string) => {
+    // Si la sección está plegada, se abre antes de llevar hasta ella.
+    window.dispatchEvent(new CustomEvent('admin-section-open', { detail: id }))
+    await nextTick()
     const element = document.getElementById(id)
     if (!element) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches

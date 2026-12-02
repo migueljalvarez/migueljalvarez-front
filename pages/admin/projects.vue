@@ -130,7 +130,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Panel privado"
       title="Proyectos"
       description="Clientes y proyectos con presupuesto de horas, tarifa en USD y fecha límite aproximada."
     >

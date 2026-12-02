@@ -128,7 +128,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Panel privado"
       title="Testimonios"
       description="Solicita testimonios a clientes reales y apruébalos antes de que aparezcan en la web."
     >

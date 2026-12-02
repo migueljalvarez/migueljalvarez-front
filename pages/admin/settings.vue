@@ -4,7 +4,6 @@
   import AdminNotice from '~/components/admin/AdminNotice.vue'
   import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
-  import PoliciesSection from '~/components/admin/policies/PoliciesSection.vue'
   import SocialLinksSection from '~/components/admin/social/SocialLinksSection.vue'
   import { toAdminApiError } from '~/utils/adminApiError'
   import {
@@ -49,8 +48,12 @@
   }
   watch(records, loadForm, { immediate: true })
 
+  /** El valor de por defecto con la forma que tiene en el formulario (texto en los enteros). */
+  const defaultFormValue = (record: SiteSettingRecord) =>
+    record.type === 'boolean' ? Boolean(record.default) : String(record.default)
+
   const restore = (record: SiteSettingRecord) => {
-    form[record.key] = record.type === 'boolean' ? Boolean(record.default) : String(record.default)
+    form[record.key] = defaultFormValue(record)
     delete errors.value[record.key]
   }
 
@@ -82,9 +85,8 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Contenido del sitio"
       title="Ajustes del sitio"
-      description="Plazos, anticipo e interruptores que el sitio muestra en sus textos, sus redes sociales y tus acuerdos de trabajo. Se cambian aquí una sola vez."
+      description="Plazos, anticipo e interruptores que el sitio muestra en sus textos, y sus redes sociales. Se cambian aquí una sola vez."
     />
 
     <AdminNotice :message="status" />
@@ -93,46 +95,63 @@
       <AdminButton @click="refresh()">Reintentar</AdminButton>
     </AdminNotice>
 
-    <form v-else class="space-y-6" novalidate @submit.prevent="save">
+    <form v-else class="space-y-4" novalidate @submit.prevent="save">
       <section
         v-for="group in groups"
         :key="group.title"
         :aria-labelledby="`settings-${group.title}`"
-        class="rounded-2xl border border-brand-border bg-brand-surface-card p-4 md:p-5"
+        class="rounded-2xl border border-brand-border bg-brand-surface-card"
       >
-        <h2 :id="`settings-${group.title}`" class="text-lg font-semibold text-brand-ink">
-          {{ group.title }}
-        </h2>
-        <p v-if="group.description" class="mt-1 text-sm leading-6 text-brand-muted">
-          {{ group.description }}
-        </p>
-        <div class="mt-4 grid gap-4 md:grid-cols-2">
-          <div v-for="record in group.items" :key="record.key" class="min-w-0">
-            <AdminInput
-              :id="`setting-${record.key}`"
-              v-model="form[record.key]"
-              :label="record.label"
-              :type="record.type === 'boolean' ? 'checkbox' : 'text'"
-              :inputmode="record.type === 'integer' ? 'numeric' : undefined"
-              :maxlength="record.type === 'integer' ? 3 : undefined"
-              autocomplete="off"
-              :hint="`${record.hint} Por defecto: ${defaultText(record)}.`"
-              :error="errors[record.key]"
-            />
-            <button
-              v-if="
-                form[record.key] !==
-                settingsFormFrom([{ ...record, value: record.default }])[record.key]
-              "
-              type="button"
-              class="mt-1 min-h-11 rounded-lg px-1 text-sm font-medium text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-              :aria-label="`Restablecer ${record.label} a su valor por defecto`"
-              @click="restore(record)"
-            >
-              Restablecer
-            </button>
-          </div>
-        </div>
+        <header class="border-b border-brand-border px-4 py-3 md:px-5">
+          <h2 :id="`settings-${group.title}`" class="text-base font-semibold text-brand-ink">
+            {{ group.title }}
+          </h2>
+          <p v-if="group.description" class="mt-0.5 text-xs leading-5 text-brand-muted">
+            {{ group.description }}
+          </p>
+        </header>
+        <ul class="divide-y divide-brand-border">
+          <li
+            v-for="record in group.items"
+            :key="record.key"
+            class="grid gap-2 px-4 py-3 md:grid-cols-[minmax(0,1fr)_13rem] md:items-start md:gap-6 md:px-5"
+          >
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-brand-ink">{{ record.label }}</p>
+              <p class="mt-0.5 text-xs leading-5 text-brand-muted">
+                {{ record.hint }} Por defecto: {{ defaultText(record) }}.
+              </p>
+            </div>
+            <div class="min-w-0">
+              <AdminInput
+                :id="`setting-${record.key}`"
+                v-model="form[record.key]"
+                :label="
+                  record.type === 'boolean'
+                    ? form[record.key]
+                      ? 'Activado'
+                      : 'Desactivado'
+                    : record.label
+                "
+                :label-hidden="record.type !== 'boolean'"
+                :type="record.type === 'boolean' ? 'checkbox' : 'text'"
+                :inputmode="record.type === 'integer' ? 'numeric' : undefined"
+                :maxlength="record.type === 'integer' ? 3 : undefined"
+                autocomplete="off"
+                :error="errors[record.key]"
+              />
+              <button
+                v-if="form[record.key] !== defaultFormValue(record)"
+                type="button"
+                class="mt-1 min-h-8 rounded px-1 text-xs font-medium text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                :aria-label="`Restablecer ${record.label} a su valor por defecto`"
+                @click="restore(record)"
+              >
+                Restablecer
+              </button>
+            </div>
+          </li>
+        </ul>
       </section>
 
       <AdminNotice tone="error" :message="formError" />
@@ -144,6 +163,5 @@
     </form>
 
     <SocialLinksSection />
-    <PoliciesSection />
   </div>
 </template>

@@ -35,7 +35,9 @@
 </script>
 
 <template>
-  <article class="flex flex-col rounded-2xl border border-brand-border bg-brand-surface-card p-4">
+  <article
+    class="flex w-full min-w-0 flex-col rounded-2xl border border-brand-border bg-brand-surface-card p-4"
+  >
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0">
         <h2 class="text-base font-semibold break-words text-brand-ink">{{ document.title }}</h2>

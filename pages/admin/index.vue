@@ -4,7 +4,6 @@
   import AdminNotice from '~/components/admin/AdminNotice.vue'
   import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
-  import { ADMIN_NAV } from '~/constants/admin'
   import { toAdminApiError } from '~/utils/adminApiError'
   import { listAllAdminPages } from '~/utils/admin/pagination'
   import { totalDue, formatUsd, type TeamMemberRecord } from '~/utils/admin/team'
@@ -100,13 +99,50 @@
       refresh: dueToTeam.refresh
     }
   ])
-  const modules = ADMIN_NAV.filter(item => item.to !== '/admin')
+
+  // «Requiere tu atención»: solo lo que tiene algo pendiente; si no hay nada, un mensaje de que todo está al día.
+  const { attention, refresh: refreshAttention } = useAdminAttention()
+  onMounted(() => void refreshAttention(true))
+  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+  const toDo = computed(() => {
+    const items: { text: string; to: string; icon: string }[] = []
+    const current = attention.value
+    if (current?.newLeads)
+      items.push({
+        text: `Responder ${plural(current.newLeads, 'lead nuevo', 'leads nuevos')}`,
+        to: '/admin/leads',
+        icon: 'mdi:account-search-outline'
+      })
+    if (current?.pendingTestimonials)
+      items.push({
+        text: `Aprobar ${plural(current.pendingTestimonials, 'testimonio', 'testimonios')}`,
+        to: '/admin/testimonials',
+        icon: 'mdi:message-star-outline'
+      })
+    if (current?.draftDocuments)
+      items.push({
+        text: `Revisar ${plural(current.draftDocuments, 'documento en borrador', 'documentos en borrador')}`,
+        to: '/admin/documents',
+        icon: 'mdi:file-document-edit-outline'
+      })
+    const deadlines = Number(upcomingDeadlines.data.value?.value)
+    if (deadlines > 0)
+      items.push({
+        text: `${plural(deadlines, 'proyecto con deadline', 'proyectos con deadline')} en 14 días`,
+        to: '/admin/projects',
+        icon: 'mdi:calendar-clock-outline'
+      })
+    const due = dueToTeam.data.value?.value
+    if (due && due !== '—' && !/^(US)?\$?\s*0([.,]0+)?$/.test(due.trim()))
+      items.push({ text: `Pagar al equipo: ${due}`, to: '/admin/team', icon: 'mdi:cash-clock' })
+    return items
+  })
+  const attentionReady = computed(() => attention.value !== null)
 </script>
 
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Panel privado"
       title="Resumen"
       description="Indicadores actuales para que veas de un vistazo qué requiere tu atención. Cada dato se carga por separado."
     />
@@ -142,31 +178,40 @@
       </li>
     </ul>
 
-    <ClicksCard />
-
-    <section class="mt-8" aria-labelledby="modules-heading">
-      <h2 id="modules-heading" class="text-lg font-semibold text-brand-ink">Módulos</h2>
-      <ul class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-        <li v-for="item in modules" :key="item.to">
+    <section class="mt-6" aria-labelledby="attention-heading">
+      <h2 id="attention-heading" class="text-lg font-semibold text-brand-ink">
+        Requiere tu atención
+      </h2>
+      <AdminSkeleton
+        v-if="!attentionReady"
+        class="mt-4"
+        :rows="2"
+        height-class="h-12"
+        label="Cargando lo pendiente…"
+      />
+      <p
+        v-else-if="!toDo.length"
+        class="mt-4 rounded-2xl border border-brand-border bg-brand-surface-card px-4 py-3 text-sm text-brand-muted"
+      >
+        Todo al día: no hay nada esperando una acción tuya.
+      </p>
+      <ul
+        v-else
+        class="mt-4 divide-y divide-brand-border rounded-2xl border border-brand-border bg-brand-surface-card"
+      >
+        <li v-for="item in toDo" :key="item.text">
           <NuxtLink
             :to="item.to"
-            class="flex h-full gap-3 rounded-2xl border border-brand-border bg-brand-surface-card p-4 transition hover:border-brand-border-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+            class="flex min-h-11 items-center gap-3 px-4 py-2 text-sm font-medium text-brand-ink transition hover:bg-brand-surface-soft focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-blue"
           >
-            <Icon
-              :name="item.icon"
-              size="24"
-              class="mt-0.5 shrink-0 text-brand-blue"
-              aria-hidden="true"
-            />
-            <span>
-              <span class="block font-semibold text-brand-ink">{{ item.label }}</span>
-              <span class="mt-1 line-clamp-2 block text-sm leading-6 text-brand-muted">
-                {{ item.summary }}
-              </span>
-            </span>
+            <Icon :name="item.icon" size="20" class="shrink-0 text-brand-blue" aria-hidden="true" />
+            <span class="min-w-0 flex-1">{{ item.text }}</span>
+            <Icon name="mdi:chevron-right" size="20" class="text-brand-muted" aria-hidden="true" />
           </NuxtLink>
         </li>
       </ul>
     </section>
+
+    <ClicksCard />
   </div>
 </template>

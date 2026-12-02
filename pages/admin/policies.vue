@@ -7,9 +7,10 @@
   import AdminEmptyState from '~/components/admin/AdminEmptyState.vue'
   import AdminInput from '~/components/admin/AdminInput.vue'
   import AdminNotice from '~/components/admin/AdminNotice.vue'
-  import AdminSectionHeader from '~/components/admin/AdminSectionHeader.vue'
+  import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
   import { toAdminApiError } from '~/utils/adminApiError'
+
   import {
     POLICY_BODY_MAX,
     POLICY_ORDER_MAX,
@@ -18,6 +19,9 @@
     policyFormSchema,
     type PolicyRecord
   } from '~/utils/admin/siteContent'
+
+  definePageMeta({ layout: 'admin' })
+  useSeoMeta({ title: 'Acuerdos de trabajo | Panel', robots: 'noindex, nofollow' })
 
   const api = useAdminApi()
   const { status, announce } = useAdminStatus()
@@ -116,9 +120,9 @@
 </script>
 
 <template>
-  <section id="politicas" class="mt-10 scroll-mt-6">
-    <AdminSectionHeader
-      title="Políticas"
+  <div>
+    <AdminPageHeader
+      title="Acuerdos de trabajo"
       description="Tus acuerdos de trabajo: cómo cobras, entregas y te comunicas. Las públicas se muestran en la página Cómo trabajo del sitio (/como-trabajo); las privadas solo las ves tú aquí."
     >
       <template #actions>
@@ -127,7 +131,7 @@
           Nueva política
         </AdminButton>
       </template>
-    </AdminSectionHeader>
+    </AdminPageHeader>
 
     <AdminNotice tone="success" :message="status" />
 
@@ -271,5 +275,5 @@
         .
       </p>
     </AdminConfirmDialog>
-  </section>
+  </div>
 </template>
