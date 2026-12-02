@@ -1,6 +1,7 @@
 ---
 name: seo-legal-auditor
 description: Audita el SEO técnico (metadatos, H1-H3, Schema.org) y el cumplimiento legal en Colombia (Ley 1581, privacidad, términos, propiedad intelectual). Solo revisa; no modifica código.
+model: haiku
 skills:
   - seo-tech-co
   - legal-habeas-data-co
