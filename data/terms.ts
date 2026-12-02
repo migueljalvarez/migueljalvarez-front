@@ -2,15 +2,21 @@
 // BORRADOR: debe ser revisado por una persona con conocimiento legal antes de depender de él.
 import { PRIVACY_CONTACT_EMAIL } from '~/data/privacy'
 import type { LegalSection } from '~/types/legal'
-import { cityWithCountry, legalHolderSentence, type LegalHolder } from '~/utils/legalHolder'
+import {
+  cityWithCountry,
+  legalContactSentence,
+  legalHolderSentence,
+  type LegalHolder
+} from '~/utils/legalHolder'
 
-export const TERMS_UPDATED_AT = '2026-11-25'
+export const TERMS_UPDATED_AT = '2026-12-02'
 
 export type TermsSection = LegalSection
 
 export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
   const contactEmail = holder.email || PRIVACY_CONTACT_EMAIL
   const holderSentence = legalHolderSentence(holder)
+  const contactDetails = legalContactSentence(holder)
   const where = holder.city ? cityWithCountry(holder.city) : 'Colombia'
 
   return [
@@ -28,7 +34,7 @@ export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
       title: 'Para qué sirve el sitio',
       paragraphs: [
         'Este sitio presenta quién soy, cómo trabajo y los servicios que ofrezco, y te permite escribirme para contarme tu proyecto. Hoy el sitio no vende productos ni cobra pagos en línea: es una vía de contacto y de información.',
-        'La información publicada es orientativa. No constituye una oferta vinculante ni una promesa de resultados.'
+        'La información publicada es orientativa. Los precios publicados son de referencia: el valor final consta en la propuesta. Nada de lo publicado es una promesa de resultados.'
       ]
     },
     {
@@ -111,7 +117,10 @@ export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
     {
       id: 'contacto',
       title: 'Contacto',
-      paragraphs: [`Para cualquier duda sobre estos términos puedes escribir a ${contactEmail}.`]
+      paragraphs: [
+        `Para cualquier duda sobre estos términos puedes escribir a ${contactEmail}.`,
+        ...(contactDetails ? [contactDetails] : [])
+      ]
     }
   ]
 }

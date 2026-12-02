@@ -4,8 +4,10 @@ import {
   EMPTY_LEGAL_HOLDER,
   isLegalHolderComplete,
   legalHolderSentence,
+  legalContactSentence,
   legalIdText,
-  normalizeLegalHolder
+  normalizeLegalHolder,
+  toPublicLegalHolder
 } from '../utils/legalHolder.ts'
 
 // Datos ficticios solo para la prueba.
@@ -72,4 +74,44 @@ test('acepta la cédula de extranjería', () => {
   const holder = normalizeLegalHolder({ ...full, idType: 'c.e.', idNumber: '000000' })
   assert.equal(holder.idType, 'CE')
   assert.match(legalHolderSentence(holder), /identificado con C\.E\. 000000\./)
+})
+
+test('en público solo sale el NIT: el número de una cédula (C.C. o C.E.) nunca', () => {
+  const nit = toPublicLegalHolder(
+    normalizeLegalHolder({ ...full, idType: 'NIT', idNumber: '900000000-0' })
+  )
+  assert.equal(nit.idNumber, '900000000-0')
+  for (const idType of ['CC', 'CE']) {
+    const holder = toPublicLegalHolder(
+      normalizeLegalHolder({ ...full, idType, idNumber: '123456' })
+    )
+    assert.equal(holder.idType, '')
+    assert.equal(holder.idNumber, '')
+    assert.equal(JSON.stringify(holder).includes('123456'), false)
+    assert.equal(holder.name, full.name) // el resto de los datos se conserva
+    assert.equal(legalHolderSentence(holder), `Este sitio web es operado por ${full.name}.`)
+  }
+})
+
+test('dirección y teléfono se muestran solo si están cargados', () => {
+  assert.equal(legalContactSentence(normalizeLegalHolder(full)), '')
+  const both = normalizeLegalHolder({
+    ...full,
+    address: ' Calle 1 # 2-3, Ciudad ',
+    phone: '+57 300 000 0000'
+  })
+  assert.equal(
+    legalContactSentence(both),
+    'Dirección de notificación judicial: Calle 1 # 2-3, Ciudad. Teléfono: +57 300 000 0000.'
+  )
+  assert.equal(
+    legalContactSentence(normalizeLegalHolder({ ...full, phone: '123' })),
+    'Teléfono: 123.'
+  )
+  // La cédula no se publica, pero dirección y teléfono sí se conservan.
+  const pub = toPublicLegalHolder(
+    normalizeLegalHolder({ ...full, idType: 'CE', idNumber: '999', phone: '123' })
+  )
+  assert.equal(pub.idNumber, '')
+  assert.equal(pub.phone, '123')
 })

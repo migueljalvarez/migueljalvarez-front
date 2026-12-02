@@ -69,7 +69,7 @@ test('los títulos usan el átomo Heading (escala única) y no quedan h1 a mano 
 
 test('las promesas del sitio coinciden con los Términos (24 horas hábiles, consulta sin costo ni compromiso)', () => {
   const copy = read('constants/common/index.ts')
-  assert.ok(copy.includes("'Te respondo en menos de 24 horas hábiles'"))
+  assert.ok(copy.includes("'Procuro responder en menos de 24 horas hábiles'"))
   assert.ok(copy.includes("'Primera consulta sin costo ni compromiso'"))
   assert.equal(/menos de 24 horas['.]/.test(copy), false) // ninguna promesa de «24 horas» sin «hábiles»
   assert.ok(read('data/terms.ts').includes('24 horas hábiles'))
