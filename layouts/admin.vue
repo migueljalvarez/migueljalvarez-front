@@ -5,6 +5,12 @@
   useSeoMeta({ title: 'Panel', robots: 'noindex, nofollow' })
 
   const route = useRoute()
+  const { attention, refresh: refreshAttention } = useAdminAttention()
+  onMounted(() => void refreshAttention())
+  watch(
+    () => route.path,
+    () => void refreshAttention()
+  )
   const { session, logout } = useAdminSession()
   const email = computed(() => session.value?.email ?? 'Admin')
 
@@ -128,6 +134,13 @@
             >
               <Icon :name="item.icon" size="20" aria-hidden="true" />
               {{ item.label }}
+              <span
+                v-if="attentionBadge(item.to, attention)"
+                class="ml-auto inline-flex min-w-6 items-center justify-center rounded-full bg-brand-warm px-1.5 text-xs font-semibold leading-5 text-brand-navy"
+              >
+                {{ attentionBadge(item.to, attention) }}
+                <span class="sr-only">pendientes</span>
+              </span>
             </NuxtLink>
           </div>
         </div>

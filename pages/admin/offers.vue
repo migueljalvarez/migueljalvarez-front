@@ -5,6 +5,7 @@
   import AdminDialog from '~/components/admin/AdminDialog.vue'
   import AdminDialogActions from '~/components/admin/AdminDialogActions.vue'
   import AdminEmptyState from '~/components/admin/AdminEmptyState.vue'
+  import AdminIconButton from '~/components/admin/AdminIconButton.vue'
   import AdminInput from '~/components/admin/AdminInput.vue'
   import AdminNotice from '~/components/admin/AdminNotice.vue'
   import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
@@ -223,27 +224,53 @@
         :key="offer.id"
         class="flex flex-col rounded-2xl border border-brand-border bg-brand-surface-card p-4"
       >
-        <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
             <h2 class="text-base font-semibold text-brand-ink">{{ offer.title }}</h2>
             <p class="mt-1 text-xs tabular-nums text-brand-muted">
               /{{ offer.slug }} · Orden {{ offer.sortOrder }}
             </p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <AdminBadge
+                :tone="offer.isPublished ? 'success' : 'neutral'"
+                :icon="offer.isPublished ? 'mdi:earth' : 'mdi:lock-outline'"
+              >
+                {{ offer.isPublished ? 'Publicada' : 'Sin publicar' }}
+              </AdminBadge>
+              <AdminBadge
+                v-if="offer.launchPriceFromUsd !== null"
+                :tone="offer.launchEnabled ? 'success' : 'neutral'"
+                icon="mdi:tag-outline"
+              >
+                {{ offer.launchEnabled ? 'Lanzamiento encendido' : 'Lanzamiento apagado' }}
+              </AdminBadge>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <AdminBadge
-              :tone="offer.isPublished ? 'success' : 'neutral'"
-              :icon="offer.isPublished ? 'mdi:earth' : 'mdi:lock-outline'"
-            >
-              {{ offer.isPublished ? 'Publicada' : 'Sin publicar' }}
-            </AdminBadge>
-            <AdminBadge
+          <div class="flex shrink-0 gap-1">
+            <AdminIconButton
+              :icon="offer.isPublished ? 'mdi:eye-off-outline' : 'mdi:eye-outline'"
+              :label="`${offer.isPublished ? 'Ocultar' : 'Publicar'} ${offer.title}`"
+              :disabled="busyId === offer.id"
+              @click="togglePublished(offer)"
+            />
+            <AdminIconButton
               v-if="offer.launchPriceFromUsd !== null"
-              :tone="offer.launchEnabled ? 'success' : 'neutral'"
-              icon="mdi:tag-outline"
-            >
-              {{ offer.launchEnabled ? 'Lanzamiento encendido' : 'Lanzamiento apagado' }}
-            </AdminBadge>
+              :icon="offer.launchEnabled ? 'mdi:tag-off-outline' : 'mdi:tag-plus-outline'"
+              :label="`${offer.launchEnabled ? 'Apagar' : 'Encender'} el lanzamiento de ${offer.title}`"
+              :disabled="busyId === offer.id"
+              @click="toggleLaunch(offer)"
+            />
+            <AdminIconButton
+              icon="mdi:pencil-outline"
+              :label="`Editar ${offer.title}`"
+              @click="openForm(offer)"
+            />
+            <AdminIconButton
+              icon="mdi:trash-can-outline"
+              tone="danger"
+              :label="`Eliminar ${offer.title}`"
+              @click="askDelete(offer)"
+            />
           </div>
         </div>
 
@@ -264,34 +291,6 @@
           </template>
         </p>
         <p class="mt-2 line-clamp-2 text-sm leading-6 text-brand-muted">{{ offer.summary }}</p>
-
-        <div class="mt-auto flex flex-wrap justify-end gap-2 pt-3">
-          <AdminButton
-            :disabled="busyId === offer.id"
-            :aria-label="`${offer.isPublished ? 'Ocultar' : 'Publicar'} ${offer.title}`"
-            @click="togglePublished(offer)"
-          >
-            {{ offer.isPublished ? 'Ocultar' : 'Publicar' }}
-          </AdminButton>
-          <AdminButton
-            v-if="offer.launchPriceFromUsd !== null"
-            :disabled="busyId === offer.id"
-            :aria-label="`${offer.launchEnabled ? 'Apagar' : 'Encender'} el lanzamiento de ${offer.title}`"
-            @click="toggleLaunch(offer)"
-          >
-            {{ offer.launchEnabled ? 'Apagar lanzamiento' : 'Encender lanzamiento' }}
-          </AdminButton>
-          <AdminButton :aria-label="`Editar ${offer.title}`" @click="openForm(offer)">
-            Editar
-          </AdminButton>
-          <AdminButton
-            variant="danger"
-            :aria-label="`Eliminar ${offer.title}`"
-            @click="askDelete(offer)"
-          >
-            Eliminar
-          </AdminButton>
-        </div>
       </li>
     </ul>
 
