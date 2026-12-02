@@ -1,6 +1,7 @@
 import { buildBreadcrumbList, type BreadcrumbItem } from '~/utils/seo'
 
-const DEFAULT_OG_IMAGE = '/og-image.jpg'
+// El nombre lleva versión: LinkedIn, WhatsApp y Facebook guardan la imagen por dirección. Al cambiarla, se cambia el nombre.
+const DEFAULT_OG_IMAGE = '/og-image-v2.jpg'
 
 /** URL base del sitio sin barra final. Viene de NUXT_PUBLIC_BASE_URL (igual en servidor y cliente). */
 export const useSiteUrl = () => {
