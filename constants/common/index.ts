@@ -194,7 +194,7 @@ export const META = {
   /** Título de la portada (el sitio le añade « | Miguel Álvarez»). */
   HOME_TITLE: 'Consultoría y desarrollo de software',
   DESCRIPTION:
-    'Consultoría y desarrollo de software a la medida, en remoto desde Medellín, para emprendedores y empresas de Colombia y LATAM. Primera conversación gratis.'
+    'Defino contigo qué software construir y lo desarrollo a tu medida, en remoto desde Medellín para Colombia y Latinoamérica. Primera conversación gratis.'
 }
 
 /**
