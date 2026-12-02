@@ -4,7 +4,7 @@ import { PRIVACY_CONTACT_EMAIL } from '~/data/privacy'
 import type { LegalSection } from '~/types/legal'
 import { cityWithCountry, legalHolderSentence, type LegalHolder } from '~/utils/legalHolder'
 
-export const TERMS_UPDATED_AT = '2026-11-25'
+export const TERMS_UPDATED_AT = '2026-12-02'
 
 export type TermsSection = LegalSection
 
@@ -28,7 +28,7 @@ export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
       title: 'Para qué sirve el sitio',
       paragraphs: [
         'Este sitio presenta quién soy, cómo trabajo y los servicios que ofrezco, y te permite escribirme para contarme tu proyecto. Hoy el sitio no vende productos ni cobra pagos en línea: es una vía de contacto y de información.',
-        'La información publicada es orientativa. No constituye una oferta vinculante ni una promesa de resultados.'
+        'La información publicada es orientativa. Los precios publicados son de referencia: el valor final consta en la propuesta. Nada de lo publicado es una promesa de resultados.'
       ]
     },
     {
