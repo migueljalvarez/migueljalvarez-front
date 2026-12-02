@@ -1,5 +1,5 @@
 // Política de tratamiento de datos personales (Ley 1581 de 2012 y Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015).
-// BORRADOR: debe ser revisado por una persona con conocimiento legal antes de publicarse.
+// Versión vigente. Pendiente de validación por un abogado colombiano; no es asesoría legal.
 import type { LegalSection } from '~/types/legal'
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '~/utils/siteSettings'
 import {
@@ -87,6 +87,25 @@ export const getPrivacySections = (
       ]
     },
     {
+      id: 'clientes',
+      title: 'Si trabajamos juntos',
+      paragraphs: [
+        'Si aceptas una propuesta, para firmar el acuerdo y cobrar el servicio necesito algunos datos más, que me entregas tú. Los uso solo para el acuerdo, el cobro y mis obligaciones contables y tributarias:'
+      ],
+      items: [
+        'Tu nombre completo o razón social y tu documento de identidad o NIT.',
+        'Una dirección y un teléfono de contacto.',
+        'Los datos necesarios para cobrar: el correo de facturación y, si aplica, tus datos tributarios.'
+      ]
+    },
+    {
+      id: 'clientes-uso',
+      title: 'Datos de tus clientes o de tu equipo',
+      paragraphs: [
+        'Si para el trabajo accedo a datos personales de tus clientes o de tu equipo, tú sigues siendo el responsable de esos datos y yo los trato solo según tus instrucciones y para prestar el servicio, como lo acordamos por escrito.'
+      ]
+    },
+    {
       id: 'testimonios',
       title: 'Testimonios de clientes',
       paragraphs: [
@@ -104,14 +123,15 @@ export const getPrivacySections = (
       title: 'Publicación y retiro de un testimonio',
       paragraphs: [
         'Uso tu testimonio para valorar mi trabajo y, solo si lo autorizas de forma expresa al enviarlo, para publicarlo en este sitio con el nombre, el cargo y la empresa que hayas indicado. Nada se publica sin esa autorización, y antes de hacerlo lo reviso y lo apruebo yo.',
-        `Puedes pedirme en cualquier momento que retire tu testimonio ${channel.writing}; lo quitaré del sitio. Conservo la solicitud y tu respuesta el tiempo necesario para estas finalidades.`
+        `Puedes pedirme en cualquier momento que retire tu testimonio ${channel.writing}; lo quitaré del sitio. Conservo la solicitud y tu respuesta según los plazos de la sección «Cuánto tiempo conservo tus datos».`
       ]
     },
     {
       id: 'terceros',
       title: 'Proveedores que intervienen',
       paragraphs: [
-        'Para prestar el servicio utilizo proveedores tecnológicos que pueden tratar datos en mi nombre, por ejemplo para el alojamiento del sitio, el envío de correos y el almacenamiento de la información del panel de gestión. Algunos pueden estar ubicados fuera de Colombia, por lo que tus datos podrían ser transferidos o transmitidos a otros países. Procuro elegir proveedores con medidas de seguridad adecuadas.',
+        'Para prestar el servicio utilizo proveedores tecnológicos que tratan datos en mi nombre, solo para lo que les encargo: Netlify (alojamiento del sitio), Resend (correos del formulario y de las solicitudes de testimonio) y Cloudflare (almacenamiento de imágenes y protección del acceso a mi servidor). Los mensajes del formulario y la información del panel de gestión los guardo en un servidor propio, en Colombia.',
+        'Netlify, Resend y Cloudflare operan fuera de Colombia, por lo que tus datos pueden ser transmitidos o transferidos a otros países, entre ellos Estados Unidos. Procuro elegir proveedores con medidas de seguridad adecuadas.',
         'Si me escribes por WhatsApp, esa conversación se rige además por los términos y la política de privacidad de WhatsApp (Meta). Yo solo trato lo que me compartas por ese medio para las mismas finalidades descritas en esta política.'
       ]
     },
@@ -119,7 +139,21 @@ export const getPrivacySections = (
       id: 'conservacion',
       title: 'Cuánto tiempo conservo tus datos',
       paragraphs: [
-        'Conservo tus datos el tiempo necesario para cumplir las finalidades anteriores y las obligaciones legales aplicables. Cuando dejen de ser necesarios, los eliminaré o anonimizaré.'
+        'Conservo tus datos solo el tiempo que los necesito. Cuando se cumple el plazo, los elimino o los dejo anonimizados:'
+      ],
+      items: [
+        'Si me escribiste y no llegamos a trabajar juntos: 24 meses desde nuestro último contacto.',
+        'Si te envié una propuesta que no se contrató: 24 meses desde que la envié.',
+        'Si fuiste mi cliente: 10 años desde que termina el trabajo, para cumplir obligaciones contables y tributarias.',
+        'Si recibiste una solicitud de testimonio: 12 meses, o mientras tu testimonio siga publicado, hasta que pidas retirarlo.',
+        'El conteo anónimo de clics: 13 meses, como expliqué arriba.'
+      ]
+    },
+    {
+      id: 'vigencia',
+      title: 'Vigencia de la base de datos',
+      paragraphs: [
+        'Las bases de datos que describe esta política estarán vigentes mientras desarrolle mi actividad como profesional independiente. Si dejo de hacerlo, eliminaré los datos, salvo los que deba conservar por una obligación legal. Si me pides suprimir tus datos antes de que se cumpla un plazo, lo hago, salvo que deba conservarlos por una obligación legal o por un contrato vigente.'
       ]
     },
     {
@@ -154,7 +188,7 @@ export const getPrivacySections = (
       id: 'cambios',
       title: 'Cambios en esta política',
       paragraphs: [
-        'Si actualizo esta política, publicaré la nueva versión en esta misma página con su fecha de actualización.'
+        'Si actualizo esta política, publicaré la nueva versión en esta misma página con su fecha de actualización. Si el cambio es importante, además te lo avisaré por el correo con el que me escribiste.'
       ]
     }
   ]

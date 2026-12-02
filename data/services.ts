@@ -39,7 +39,11 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       'Reviso el estado actual, identifico riesgos y oportunidades, y priorizo cambios que mejoren la estabilidad y el uso del producto.',
     deliverables:
       'Hallazgos priorizados, decisiones técnicas explicadas y mejoras implementadas con pruebas acordes al alcance.',
-    phases: [1, 2, 4, 5]
+    phases: [1, 2, 4, 5],
+    guide: {
+      label: '¿Rehacer o mejorar tu software? Cómo decido antes de invertir',
+      to: GUIDE_REWRITE_OR_IMPROVE.path
+    }
   },
   {
     id: 'decidir-antes-de-invertir',

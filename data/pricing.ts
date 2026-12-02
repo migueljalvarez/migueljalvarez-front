@@ -22,7 +22,11 @@ export const PRICING_COPY = {
 export const pricingTerms = (settings: SiteSettings = DEFAULT_SITE_SETTINGS): PricingTerm[] => [
   {
     title: 'Precio «desde»',
-    text: 'Es un punto de partida: el valor final depende del tamaño y la complejidad de lo que necesites, y te lo confirmo por escrito antes de empezar.'
+    text: 'Cubre lo que describe cada tarjeta: una sesión, un diagnóstico, un repositorio revisado o el descubrimiento de un proyecto. Si lo que necesitas es más grande, te lo digo antes y te confirmo el valor por escrito antes de empezar.'
+  },
+  {
+    title: 'Primera conversación y consultoría',
+    text: 'La primera conversación es gratis, dura entre 15 y 30 minutos y no incluye análisis ni documentos. Después, un análisis a fondo, una estrategia o una propuesta es consultoría y se paga aunque decidas no avanzar. Empiezo cuando aceptas el valor por escrito y entrego el resultado una vez pagado.'
   },
   {
     title: 'El dólar es la referencia',
@@ -39,8 +43,8 @@ export const pricingTerms = (settings: SiteSettings = DEFAULT_SITE_SETTINGS): Pr
 ]
 
 /**
- * Con precios en pesos el dólar es solo una referencia. Texto en borrador, pendiente de revisión legal; va
- * junto a los precios.
+ * Con precios en pesos el dólar es solo una referencia. Texto vigente, pendiente de validación por un abogado
+ * colombiano; va junto a los precios.
  */
 export const PRICING_COP_NOTICE =
   'Precios en pesos colombianos (COP). El equivalente en dólares (USD) es solo de referencia, calculado con la TRM de la fecha indicada en cada precio según la Superintendencia Financiera; el cobro se hace en pesos al precio en COP de la propuesta aceptada. El valor definitivo consta en la propuesta.'

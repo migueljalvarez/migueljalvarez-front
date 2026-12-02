@@ -1,5 +1,5 @@
 // Términos y condiciones de uso del sitio y de los servicios (Colombia).
-// BORRADOR: debe ser revisado por una persona con conocimiento legal antes de depender de él.
+// Versión vigente. Pendiente de validación por un abogado colombiano; no es asesoría legal.
 import type { LegalSection } from '~/types/legal'
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '~/utils/siteSettings'
 import {
@@ -55,9 +55,10 @@ export const getTermsSections = (
       items: [
         ...(settings.freeFirstConsultation
           ? [
-              'La primera consulta es sin costo y no genera ninguna obligación para ninguna de las partes.'
+              'La primera consulta es sin costo, dura entre 15 y 30 minutos, no incluye análisis ni documentos y no genera ninguna obligación para ninguna de las partes.'
             ]
           : []),
+        'Si después de esa primera conversación necesitas un análisis más a fondo, una estrategia o una propuesta, ese trabajo es consultoría y se paga, aunque decidas no avanzar con el proyecto o hacerlo con otra persona. Empiezo cuando aceptes por escrito el valor, el alcance y la fecha de entrega, y entrego el resultado una vez pagado. No cobro nada que no hayas aceptado.',
         `Procuro responder en menos de ${settings.responseHours} horas hábiles, sin que esto sea una garantía.`,
         'Los cambios de alcance se acuerdan por escrito antes de ejecutarse.'
       ]
