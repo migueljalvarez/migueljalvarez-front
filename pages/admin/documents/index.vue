@@ -200,8 +200,8 @@
       </div>
 
       <p v-if="!rows.length" class="text-sm text-brand-muted">No hay documentos con este estado.</p>
-      <ul v-else class="space-y-3" aria-label="Documentos">
-        <li v-for="document in rows" :key="document.id">
+      <ul v-else class="grid gap-4 xl:grid-cols-2" aria-label="Documentos">
+        <li v-for="document in rows" :key="document.id" class="flex">
           <DocumentCard
             :document="document"
             :client-name="clientNames.get(document.clientId ?? '')"

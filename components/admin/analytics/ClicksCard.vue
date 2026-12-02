@@ -29,7 +29,7 @@
 
 <template>
   <section
-    class="mt-10 rounded-2xl border border-brand-border bg-brand-surface-card p-5 shadow-card md:p-6"
+    class="mt-8 rounded-2xl border border-brand-border bg-brand-surface-card p-4 shadow-card md:p-5"
     aria-labelledby="clicks-heading"
     :aria-busy="pending"
   >
@@ -76,7 +76,7 @@
           description="Cuando alguien pulse un botón de contacto del sitio, aquí verás cuál se usa más. Si pruebas el sitio, activa «No contar mis visitas» en este navegador."
         />
 
-        <div v-else-if="summary" class="space-y-8">
+        <div v-else-if="summary" class="space-y-6">
           <ClicksTable
             caption="Clics por botón, de mayor a menor"
             label-header="Botón"
@@ -88,7 +88,7 @@
               note: 'Mensajes enviados con éxito; no es un clic, se muestra para comparar.'
             }"
           />
-          <div class="grid gap-8 lg:grid-cols-2">
+          <div class="grid gap-6 lg:grid-cols-2">
             <ClicksTable
               v-if="sources.length"
               caption="Clics por origen (utm_source)"

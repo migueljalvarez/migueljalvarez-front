@@ -1,6 +1,12 @@
 <script setup lang="ts">
   // Diálogo modal con el elemento nativo <dialog>: foco atrapado, Esc para cerrar y lector de pantalla.
-  const props = defineProps<{ open: boolean; title: string; description?: string }>()
+  const props = defineProps<{
+    open: boolean
+    title: string
+    description?: string
+    /** `lg` (hasta 52 rem) para formularios largos que se reparten en dos columnas. */
+    size?: 'md' | 'lg'
+  }>()
   const emit = defineEmits<{ close: [] }>()
 
   const dialog = ref<HTMLDialogElement | null>(null)
@@ -42,7 +48,10 @@
 <template>
   <dialog
     ref="dialog"
-    class="m-auto w-[min(40rem,calc(100vw-2rem))] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-brand-border bg-brand-surface-card p-0 text-brand-ink shadow-[0_24px_60px_var(--color-brand-shadow-card)] backdrop:bg-brand-navy/60"
+    :class="
+      props.size === 'lg' ? 'w-[min(52rem,calc(100vw-2rem))]' : 'w-[min(40rem,calc(100vw-2rem))]'
+    "
+    class="m-auto max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-brand-border bg-brand-surface-card p-0 text-brand-ink shadow-[0_24px_60px_var(--color-brand-shadow-card)] backdrop:bg-brand-navy/60"
     :aria-labelledby="`${uid}-title`"
     @close="emit('close')"
     @cancel.prevent="emit('close')"

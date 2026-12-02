@@ -218,15 +218,15 @@
       </AdminButton>
     </AdminEmptyState>
 
-    <ul v-else class="space-y-3" aria-label="Ofertas">
+    <ul v-else class="grid gap-4 xl:grid-cols-2" aria-label="Ofertas">
       <li
         v-for="offer in offers"
         :key="offer.id"
-        class="rounded-2xl border border-brand-border bg-brand-surface-card p-5 md:p-6"
+        class="flex flex-col rounded-2xl border border-brand-border bg-brand-surface-card p-4"
       >
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0">
-            <h2 class="text-lg font-semibold text-brand-ink">{{ offer.title }}</h2>
+            <h2 class="text-base font-semibold text-brand-ink">{{ offer.title }}</h2>
             <p class="mt-1 text-xs tabular-nums text-brand-muted">
               /{{ offer.slug }} · Orden {{ offer.sortOrder }}
             </p>
@@ -266,7 +266,7 @@
         </p>
         <p class="mt-2 line-clamp-2 text-sm leading-6 text-brand-muted">{{ offer.summary }}</p>
 
-        <div class="mt-4 flex flex-wrap justify-end gap-2">
+        <div class="mt-auto flex flex-wrap justify-end gap-2 pt-3">
           <AdminButton
             :disabled="busyId === offer.id"
             :aria-label="`${offer.isPublished ? 'Ocultar' : 'Publicar'} ${offer.title}`"
@@ -300,11 +300,12 @@
     <AdminDialog
       :open="formOpen"
       :title="editing ? 'Editar oferta' : 'Nueva oferta'"
+      size="lg"
       description="Los campos con * son obligatorios. Los precios son en dólares, sin puntos ni símbolos."
       @close="closeForm"
     >
       <form novalidate @submit.prevent="submitForm">
-        <div class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
           <AdminInput
             id="offer-title"
             v-model="form.values.title"
@@ -329,6 +330,7 @@
           <AdminInput
             id="offer-summary"
             v-model="form.values.summary"
+            class="sm:col-span-2"
             label="Qué es"
             type="textarea"
             :rows="3"
@@ -340,6 +342,7 @@
           <AdminInput
             id="offer-includes"
             v-model="form.values.includes"
+            class="sm:col-span-2"
             label="Qué incluye"
             type="textarea"
             :rows="5"
@@ -415,6 +418,7 @@
           <AdminInput
             id="offer-launch-note"
             v-model="form.values.launchNote"
+            class="sm:col-span-2"
             label="Nota del lanzamiento"
             :maxlength="OFFER_NOTE_MAX"
             autocomplete="off"
