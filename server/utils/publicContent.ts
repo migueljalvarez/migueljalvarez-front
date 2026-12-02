@@ -16,6 +16,7 @@ import {
   type ApiSocialLink,
   type PolicyBlock
 } from '~/utils/publicContent'
+import { normalizeLegalVersions, type LegalVersions } from '~/utils/legalVersions'
 import { normalizeSiteSettings, type SiteSettings } from '~/utils/siteSettings'
 import { createPublicApiClient } from './publicApiClient'
 
@@ -76,3 +77,7 @@ export const getAbout = async (): Promise<AboutContent> => {
 /** Parámetros del sitio (plazos, anticipo, interruptores) de la API; si falla o es inválido, los valores por defecto. */
 export const getSiteSettings = async (): Promise<SiteSettings> =>
   normalizeSiteSettings(await apiClient().get<unknown>('/api/site-settings'))
+
+/** Historial de versiones de Privacidad y Términos de la API; si falla o es inválido, listas vacías (rige la fecha fija). */
+export const getLegalVersions = async (): Promise<LegalVersions> =>
+  normalizeLegalVersions(await apiClient().get<unknown>('/api/legal-versions'))

@@ -203,6 +203,38 @@ paths:
                   availableForProjects: { type: boolean }
                   sellsOnline: { type: boolean }
                   freeFirstConsultation: { type: boolean }
+  /api/legal-versions:
+    get:
+      tags: [Público]
+      summary: Historial de versiones de Privacidad y Términos
+      description: |
+        Lo que el panel anota en Ajustes del sitio: por cada página (`privacy` y `terms`), una lista de
+        `{ date, note }` de la más reciente a la más antigua. Lee `GET /api/legal-versions` de la API y limpia lo
+        inválido (fechas imposibles, notas vacías o repetidas). La fecha de la primera es la «Última actualización»;
+        sin versiones, rige la fecha fija del código. Caché corta (60 s).
+      operationId: getLegalVersions
+      responses:
+        '200':
+          description: Versiones por página, posiblemente vacías
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  privacy:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        date: { type: string, format: date }
+                        note: { type: string, maxLength: 300 }
+                  terms:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        date: { type: string, format: date }
+                        note: { type: string, maxLength: 300 }
   /api/contact-token:
     get:
       tags: [Contacto]
