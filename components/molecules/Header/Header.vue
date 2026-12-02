@@ -189,9 +189,19 @@
           >
             {{ item.name }}
           </span>
+          <!-- Todos los elementos del menú comparten la misma estructura (texto + línea): en «Hablemos» la
+               línea no se ve, pero ocupa el mismo alto, así el botón queda alineado con el resto. -->
           <span
-            v-if="!isContactNavLink(item.name)"
-            class="nav-indicator h-0.5 w-full origin-center rounded-full bg-brand-blue transition-[transform,opacity] duration-300 motion-reduce:transition-none"
+            :class="
+              isContactNavLink(item.name)
+                ? ''
+                : [
+                    'nav-indicator origin-center rounded-full transition-[transform,opacity,background-color] duration-300 motion-reduce:transition-none',
+                    // Mismo color que el botón «Hablemos»: ámbar sobre fondo oscuro y azul sobre el blanco.
+                    isHeroTop ? 'bg-brand-warm' : 'bg-brand-accent'
+                  ]
+            "
+            class="h-0.5 w-full"
             aria-hidden="true"
           />
         </nuxt-link>
@@ -296,7 +306,7 @@
           <span
             v-if="!isContactNavLink(item.name)"
             :class="[
-              'nav-indicator h-0.5 w-full origin-left rounded-full bg-brand-blue transition-[transform,opacity] duration-300 motion-reduce:transition-none'
+              'nav-indicator h-0.5 w-full origin-left rounded-full bg-brand-accent transition-[transform,opacity] duration-300 motion-reduce:transition-none'
             ]"
             aria-hidden="true"
           />
