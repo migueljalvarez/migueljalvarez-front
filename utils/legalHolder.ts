@@ -38,6 +38,14 @@ export const normalizeLegalHolder = (raw?: Partial<Record<keyof LegalHolder, unk
   } as LegalHolder
 }
 
+/**
+ * Lo que puede salir en una página abierta o en `GET /api/legal`. Solo el NIT (identificador tributario del
+ * proveedor) se publica; la cédula de ciudadanía y la de extranjería son documentos de identidad personal y su
+ * número nunca sale (minimización de datos, Ley 1581). Con otro tipo se omiten tipo y número y el resto sigue.
+ */
+export const toPublicLegalHolder = (holder: LegalHolder): LegalHolder =>
+  holder.idType === 'NIT' ? holder : { ...holder, idType: '', idNumber: '' }
+
 /** Hay nombre, documento (tipo y número), correo y ciudad. */
 export const isLegalHolderComplete = (holder: LegalHolder) =>
   Boolean(holder.name && holder.idType && holder.idNumber && holder.email && holder.city)

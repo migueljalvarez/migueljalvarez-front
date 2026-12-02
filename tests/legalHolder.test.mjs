@@ -5,7 +5,8 @@ import {
   isLegalHolderComplete,
   legalHolderSentence,
   legalIdText,
-  normalizeLegalHolder
+  normalizeLegalHolder,
+  toPublicLegalHolder
 } from '../utils/legalHolder.ts'
 
 // Datos ficticios solo para la prueba.
@@ -72,4 +73,21 @@ test('acepta la cédula de extranjería', () => {
   const holder = normalizeLegalHolder({ ...full, idType: 'c.e.', idNumber: '000000' })
   assert.equal(holder.idType, 'CE')
   assert.match(legalHolderSentence(holder), /identificado con C\.E\. 000000\./)
+})
+
+test('en público solo sale el NIT: el número de una cédula (C.C. o C.E.) nunca', () => {
+  const nit = toPublicLegalHolder(
+    normalizeLegalHolder({ ...full, idType: 'NIT', idNumber: '900000000-0' })
+  )
+  assert.equal(nit.idNumber, '900000000-0')
+  for (const idType of ['CC', 'CE']) {
+    const holder = toPublicLegalHolder(
+      normalizeLegalHolder({ ...full, idType, idNumber: '123456' })
+    )
+    assert.equal(holder.idType, '')
+    assert.equal(holder.idNumber, '')
+    assert.equal(JSON.stringify(holder).includes('123456'), false)
+    assert.equal(holder.name, full.name) // el resto de los datos se conserva
+    assert.equal(legalHolderSentence(holder), `Este sitio web es operado por ${full.name}.`)
+  }
 })
