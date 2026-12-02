@@ -4,6 +4,7 @@
   import AdminNotice from '~/components/admin/AdminNotice.vue'
   import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
+  import LegalVersionsSection from '~/components/admin/site/LegalVersionsSection.vue'
   import SocialLinksSection from '~/components/admin/social/SocialLinksSection.vue'
   import { toAdminApiError } from '~/utils/adminApiError'
   import {
@@ -86,7 +87,7 @@
   <div>
     <AdminPageHeader
       title="Ajustes del sitio"
-      description="Plazos, anticipo e interruptores que el sitio muestra en sus textos, y sus redes sociales. Se cambian aquí una sola vez."
+      description="Plazos, anticipo e interruptores que el sitio muestra en sus textos, sus redes sociales y las versiones de Privacidad y Términos. Se cambian aquí una sola vez."
     />
 
     <AdminNotice :message="status" />
@@ -163,5 +164,6 @@
     </form>
 
     <SocialLinksSection />
+    <LegalVersionsSection />
   </div>
 </template>

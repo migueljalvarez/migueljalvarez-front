@@ -39,6 +39,8 @@ export type LegalDocumentProps = {
   navLabel: string
   /** Fecha ISO (AAAA-MM-DD) de la última actualización. */
   updatedAt: string
+  /** Historial de cambios, de la más reciente a la más antigua (puede estar vacío). */
+  history?: { date: string; note: string }[]
   sections: LegalSection[]
 }
 

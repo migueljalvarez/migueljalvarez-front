@@ -14,6 +14,7 @@
 
   const { holder } = await useLegalHolder()
   const { settings } = useSiteSettings()
+  const { updatedAt, history } = await useLegalVersions('privacy', PRIVACY_UPDATED_AT)
   const sections = computed(() => getPrivacySections(holder.value, settings.value))
 </script>
 
@@ -22,7 +23,8 @@
     eyebrow="Privacidad"
     title="Política de tratamiento de datos personales"
     nav-label="Contenido de la política"
-    :updated-at="PRIVACY_UPDATED_AT"
+    :updated-at="updatedAt"
+    :history="history"
     :sections="sections"
   />
 </template>
