@@ -82,6 +82,14 @@ export const ADMIN_NAV: AdminNavItem[] = [
     planned: []
   },
   {
+    label: 'Parámetros',
+    to: '/admin/settings',
+    icon: 'mdi:tune-variant',
+    group: 'content',
+    summary: 'Plazos, anticipo e interruptores que el sitio muestra en sus textos.',
+    planned: []
+  },
+  {
     label: 'Testimonios',
     to: '/admin/testimonials',
     icon: 'mdi:message-star-outline',
