@@ -76,7 +76,8 @@ test('el sitemap solo pone lastmod con una fecha real', () => {
 test('título de la home ≤ 60 caracteres y descripción de Términos ≤ 160', () => {
   const constants = readFileSync('constants/common/index.ts', 'utf8')
   const homeTitle = /HOME_TITLE: '([^']+)'/.exec(constants)[1]
-  assert.match(homeTitle, /software a la medida en Medellín/i)
+  assert.match(homeTitle, /consultoría y desarrollo de software/i)
+  assert.ok(!/medell/i.test(homeTitle), 'el título no encasilla la ubicación')
   assert.ok((homeTitle + ' | Miguel Álvarez').length <= 60, homeTitle)
   assert.ok(readFileSync('pages/index.vue', 'utf8').includes('title: META.HOME_TITLE'))
   const homeDescription = /DESCRIPTION:\s*'([^']+)'/.exec(constants)[1]
