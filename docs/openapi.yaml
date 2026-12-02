@@ -102,6 +102,8 @@ paths:
                   idNumber: { type: string }
                   email: { type: string }
                   city: { type: string }
+                  address: { type: string, description: Dirección de notificación judicial (opcional) }
+                  phone: { type: string, description: Teléfono (opcional) }
   /api/social-links:
     get:
       tags: [Público]

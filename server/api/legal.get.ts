@@ -14,7 +14,9 @@ export default defineEventHandler(event => {
       idType: pick('ID_TYPE'),
       idNumber: pick('ID_NUMBER'),
       email: pick('EMAIL'),
-      city: pick('CITY')
+      city: pick('CITY'),
+      address: pick('ADDRESS'),
+      phone: pick('PHONE')
     })
   )
 })

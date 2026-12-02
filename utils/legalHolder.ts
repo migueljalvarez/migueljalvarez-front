@@ -14,6 +14,9 @@ export type LegalHolder = {
   idNumber: string
   email: string
   city: string
+  /** Dirección de notificación judicial (art. 50 de la Ley 1480). Opcional. */
+  address: string
+  phone: string
 }
 
 export const EMPTY_LEGAL_HOLDER: LegalHolder = {
@@ -21,7 +24,9 @@ export const EMPTY_LEGAL_HOLDER: LegalHolder = {
   idType: '',
   idNumber: '',
   email: '',
-  city: ''
+  city: '',
+  address: '',
+  phone: ''
 }
 
 const clean = (value: unknown) => (typeof value === 'string' ? value.trim() : '')
@@ -34,7 +39,9 @@ export const normalizeLegalHolder = (raw?: Partial<Record<keyof LegalHolder, unk
     idType: Object.hasOwn(ID_LABELS, idType) ? idType : '',
     idNumber: clean(raw?.idNumber),
     email: clean(raw?.email),
-    city: clean(raw?.city)
+    city: clean(raw?.city),
+    address: clean(raw?.address),
+    phone: clean(raw?.phone)
   } as LegalHolder
 }
 
@@ -66,6 +73,18 @@ export const legalHolderSentence = (holder: LegalHolder) => {
   return id
     ? `Este sitio web es operado por ${holder.name}, identificado con ${id}.`
     : `Este sitio web es operado por ${holder.name}.`
+}
+
+/**
+ * Dirección de notificación judicial y teléfono, para identificar al proveedor (Ley 1480, art. 50, literal a).
+ * Cada dato se incluye solo si está cargado; sin ninguno devuelve cadena vacía.
+ */
+export const legalContactSentence = (holder: LegalHolder) => {
+  const parts = [
+    holder.address && `Dirección de notificación judicial: ${holder.address}.`,
+    holder.phone && `Teléfono: ${holder.phone}.`
+  ].filter(Boolean)
+  return parts.join(' ')
 }
 
 /** Ciudad con el país al final, sin duplicarlo si la variable ya lo incluye ("Medellín, Colombia"). */
