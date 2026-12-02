@@ -4,5 +4,53 @@
     "package": "tar",
     "reason": "Solo se usa al compilar (nitropack > @vercel/nft > @mapbox/node-pre-gyp) y no en el servidor; node-pre-gyp exige tar ^7 y el parche existe solo en tar 8. Revisar cuando node-pre-gyp lo actualice.",
     "expires": "2026-12-15"
+  },
+  {
+    "id": "GHSA-3wwj-8j6r-q339",
+    "package": "tar",
+    "reason": "Solo se usa al compilar (nitropack > @vercel/nft > @mapbox/node-pre-gyp) y no en el servidor; node-pre-gyp exige tar ^7 y el parche existe solo en tar 8. Revisar cuando node-pre-gyp lo actualice.",
+    "expires": "2026-12-15"
+  },
+  {
+    "id": "GHSA-4pf9-5fpx-xmr6",
+    "package": "tar",
+    "reason": "Solo se usa al compilar (nitropack > @vercel/nft > @mapbox/node-pre-gyp) y no en el servidor; node-pre-gyp exige tar ^7 y el parche existe solo en tar 8. Revisar cuando node-pre-gyp lo actualice.",
+    "expires": "2026-12-15"
+  },
+  {
+    "id": "GHSA-6wwr-g865-f46r",
+    "package": "tar",
+    "reason": "Solo se usa al compilar (nitropack > @vercel/nft > @mapbox/node-pre-gyp) y no en el servidor; node-pre-gyp exige tar ^7 y el parche existe solo en tar 8. Revisar cuando node-pre-gyp lo actualice.",
+    "expires": "2026-12-15"
+  },
+  {
+    "id": "GHSA-98v3-7xjr-fg83",
+    "package": "tar",
+    "reason": "Solo se usa al compilar (nitropack > @vercel/nft > @mapbox/node-pre-gyp) y no en el servidor; node-pre-gyp exige tar ^7 y el parche existe solo en tar 8. Revisar cuando node-pre-gyp lo actualice.",
+    "expires": "2026-12-15"
+  },
+  {
+    "id": "GHSA-gvrf-jx37-rjv5",
+    "package": "tar",
+    "reason": "Solo se usa al compilar (nitropack > @vercel/nft > @mapbox/node-pre-gyp) y no en el servidor; node-pre-gyp exige tar ^7 y el parche existe solo en tar 8. Revisar cuando node-pre-gyp lo actualice.",
+    "expires": "2026-12-15"
+  },
+  {
+    "id": "GHSA-hqgx-p3r3-2cfg",
+    "package": "tar",
+    "reason": "Solo se usa al compilar (nitropack > @vercel/nft > @mapbox/node-pre-gyp) y no en el servidor; node-pre-gyp exige tar ^7 y el parche existe solo en tar 8. Revisar cuando node-pre-gyp lo actualice.",
+    "expires": "2026-12-15"
+  },
+  {
+    "id": "GHSA-jmj2-9c5q-vw73",
+    "package": "tar",
+    "reason": "Solo se usa al compilar (nitropack > @vercel/nft > @mapbox/node-pre-gyp) y no en el servidor; node-pre-gyp exige tar ^7 y el parche existe solo en tar 8. Revisar cuando node-pre-gyp lo actualice.",
+    "expires": "2026-12-15"
+  },
+  {
+    "id": "GHSA-mhqm-9wj8-w7r4",
+    "package": "tar",
+    "reason": "Solo se usa al compilar (nitropack > @vercel/nft > @mapbox/node-pre-gyp) y no en el servidor; node-pre-gyp exige tar ^7 y el parche existe solo en tar 8. Revisar cuando node-pre-gyp lo actualice.",
+    "expires": "2026-12-15"
   }
 ]
