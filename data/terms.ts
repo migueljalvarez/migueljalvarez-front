@@ -1,5 +1,5 @@
 // Términos y condiciones de uso del sitio y de los servicios (Colombia).
-// BORRADOR: debe ser revisado por una persona con conocimiento legal antes de depender de él.
+// Versión vigente. Pendiente de validación por un abogado colombiano; no es asesoría legal.
 import type { LegalSection } from '~/types/legal'
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '~/utils/siteSettings'
 import {
