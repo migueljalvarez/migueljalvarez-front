@@ -1,6 +1,7 @@
 // Términos y condiciones de uso del sitio y de los servicios (Colombia).
 // BORRADOR: debe ser revisado por una persona con conocimiento legal antes de depender de él.
 import type { LegalSection } from '~/types/legal'
+import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '~/utils/siteSettings'
 import {
   cityWithCountry,
   contactChannel,
@@ -13,7 +14,10 @@ export const TERMS_UPDATED_AT = '2026-12-02'
 
 export type TermsSection = LegalSection
 
-export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
+export const getTermsSections = (
+  holder: LegalHolder,
+  settings: SiteSettings = DEFAULT_SITE_SETTINGS
+): TermsSection[] => {
   const channel = contactChannel(holder)
   const holderSentence = legalHolderSentence(holder)
   const contactDetails = legalContactSentence(holder)
@@ -33,7 +37,11 @@ export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
       id: 'objeto',
       title: 'Para qué sirve el sitio',
       paragraphs: [
-        'Este sitio presenta quién soy, cómo trabajo y los servicios que ofrezco, y te permite escribirme para contarme tu proyecto. Hoy el sitio no vende productos ni cobra pagos en línea: es una vía de contacto y de información.',
+        `Este sitio presenta quién soy, cómo trabajo y los servicios que ofrezco, y te permite escribirme para contarme tu proyecto. ${
+          settings.sellsOnline
+            ? 'Además, puede ofrecer ventas o pagos en línea, sujetos a las condiciones que se publican en cada caso.'
+            : 'Hoy el sitio no vende productos ni cobra pagos en línea: es una vía de contacto y de información.'
+        }`,
         'La información publicada es orientativa. Los precios publicados son de referencia: el valor final consta en la propuesta. Nada de lo publicado es una promesa de resultados.'
       ]
     },
@@ -45,8 +53,12 @@ export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
         'Ese acuerdo define el alcance, los entregables, los tiempos, el valor y la forma de pago, la propiedad del trabajo y la confidencialidad. Si algo de una propuesta o contrato contradice estos términos, prevalece lo pactado por escrito para ese servicio.'
       ],
       items: [
-        'La primera consulta es sin costo y no genera ninguna obligación para ninguna de las partes.',
-        'Procuro responder en menos de 24 horas hábiles, sin que esto sea una garantía.',
+        ...(settings.freeFirstConsultation
+          ? [
+              'La primera consulta es sin costo y no genera ninguna obligación para ninguna de las partes.'
+            ]
+          : []),
+        `Procuro responder en menos de ${settings.responseHours} horas hábiles, sin que esto sea una garantía.`,
         'Los cambios de alcance se acuerdan por escrito antes de ejecutarse.'
       ]
     },
@@ -97,7 +109,9 @@ export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
       id: 'productos',
       title: 'Si más adelante ofrezco productos',
       paragraphs: [
-        'Hoy no vendo productos ni servicios directamente en el sitio. Si algún día lo hago, publicaré aquí las condiciones de esa venta (precio, forma de pago, entrega y derecho de retracto cuando aplique, conforme al Estatuto del Consumidor) antes de ofrecerla.'
+        settings.sellsOnline
+          ? 'Las condiciones de cada venta (precio, forma de pago, entrega y derecho de retracto cuando aplique, conforme al Estatuto del Consumidor) se publican junto a la oferta correspondiente.'
+          : 'Hoy no vendo productos ni servicios directamente en el sitio. Si algún día lo hago, publicaré aquí las condiciones de esa venta (precio, forma de pago, entrega y derecho de retracto cuando aplique, conforme al Estatuto del Consumidor) antes de ofrecerla.'
       ]
     },
     {

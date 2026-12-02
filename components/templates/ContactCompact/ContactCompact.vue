@@ -1,7 +1,14 @@
 <script lang="ts" setup>
   import { Button, Eyebrow } from '~/components/atoms'
   import { LegalFooter } from '~/components/organisms'
-  import { HOME_COPY, WHATSAPP_CTA_LABEL, WHATSAPP_URL } from '~/constants/common'
+  import {
+    contactCompactDescription,
+    HOME_COPY,
+    WHATSAPP_CTA_LABEL,
+    WHATSAPP_URL
+  } from '~/constants/common'
+
+  const { settings } = useSiteSettings()
 </script>
 
 <template>
@@ -19,7 +26,7 @@
         {{ HOME_COPY.contact.compact.heading }}
       </h2>
       <p class="mt-3 max-w-2xl text-sm leading-6 text-brand-text-subtle md:text-base md:leading-7">
-        {{ HOME_COPY.contact.compact.description }}
+        {{ contactCompactDescription(settings) }}
       </p>
       <div class="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
         <Button to="/#contact" theme="primary" size="md" on-dark class="whitespace-nowrap">

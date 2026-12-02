@@ -13,7 +13,8 @@
   })
 
   const { holder } = await useLegalHolder()
-  const sections = computed(() => getPrivacySections(holder.value))
+  const { settings } = useSiteSettings()
+  const sections = computed(() => getPrivacySections(holder.value, settings.value))
 </script>
 
 <template>

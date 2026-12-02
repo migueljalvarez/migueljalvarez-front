@@ -1,9 +1,19 @@
 import type { AboutContent } from '~/types/about'
 import type { SocialMediaType } from '~/types/common'
+import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '../../utils/siteSettings.ts'
 
 export const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export const REGEX_COMMON = /^[A-Za-zÁÉÍÓÚáéíóúÑñ]+(?: [A-Za-zÁÉÍÓÚáéíóúÑñ]+)*$/
 export const REGEX_LARGE_TEXT = /^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9,.\-+¿¡?"'()!\s]+$/
+
+/** Textos del contacto que llevan parámetros del sitio (el panel los cambia en Parámetros). */
+export const contactBenefits = (settings: SiteSettings = DEFAULT_SITE_SETTINGS) => [
+  `Procuro responder en menos de ${settings.responseHours} horas hábiles`,
+  ...(settings.freeFirstConsultation ? ['Primera consulta sin costo ni compromiso'] : [])
+]
+
+export const contactCompactDescription = (settings: SiteSettings = DEFAULT_SITE_SETTINGS) =>
+  `Escríbeme; procuro responder en menos de ${settings.responseHours} horas hábiles.`
 
 export const HOME_HERO_COPY = {
   /** Quién soy. */
@@ -91,13 +101,10 @@ export const HOME_COPY = {
     heading: '¿Tienes algo en mente?',
     description:
       'No necesitas tener un documento técnico ni todos los requisitos definidos. Cuéntame qué quieres hacer, qué problema tienes o qué quieres mejorar. Primero hablamos; después vemos si puedo ayudarte.',
-    benefits: [
-      'Procuro responder en menos de 24 horas hábiles',
-      'Primera consulta sin costo ni compromiso'
-    ],
+    benefits: contactBenefits(),
     compact: {
       heading: '¿Tienes dudas sobre este documento?',
-      description: 'Escríbeme; procuro responder en menos de 24 horas hábiles.',
+      description: contactCompactDescription(),
       cta: 'Escríbeme'
     },
     privacy:

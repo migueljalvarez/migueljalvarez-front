@@ -5,6 +5,7 @@
   import HeroBriefCard from '~/components/organisms/HeroBriefCard/HeroBriefCard.vue'
   import {
     ABOUT_FALLBACK,
+    contactBenefits,
     HOME_COPY,
     HOME_HERO_COPY,
     PRIMARY_CTA_LABEL,
@@ -16,6 +17,8 @@
   const props = withDefaults(defineProps<{ content?: AboutContent }>(), {
     content: () => ABOUT_FALLBACK
   })
+
+  const { settings } = useSiteSettings()
 
   const proofLine = computed(() => {
     const [firstStat] = props.content.stats
@@ -36,6 +39,7 @@
       class="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center"
     >
       <p
+        v-if="settings.availableForProjects"
         class="hero-rise inline-flex w-fit items-center gap-2 rounded-2xl border border-brand-border-strong bg-brand-surface-contrast/90 px-4 py-2 text-xs font-semibold text-brand-text-soft sm:rounded-full lg:col-start-1"
         style="--hero-delay: 50ms"
       >
@@ -111,7 +115,7 @@
       </div>
 
       <div class="hero-rise mt-1 lg:col-start-1" style="--hero-delay: 750ms">
-        <CheckList :items="HOME_COPY.contact.benefits" tone="dark" inline />
+        <CheckList :items="contactBenefits(settings)" tone="dark" inline />
       </div>
     </div>
   </section>

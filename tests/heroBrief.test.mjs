@@ -69,10 +69,13 @@ test('los títulos usan el átomo Heading (escala única) y no quedan h1 a mano 
 
 test('las promesas del sitio coinciden con los Términos (24 horas hábiles, consulta sin costo ni compromiso)', () => {
   const copy = read('constants/common/index.ts')
-  assert.ok(copy.includes("'Procuro responder en menos de 24 horas hábiles'"))
+  // El plazo y la consulta gratuita vienen de los parámetros del sitio; el contacto y los Términos los comparten.
+  assert.ok(copy.includes('Procuro responder en menos de ${settings.responseHours} horas hábiles'))
   assert.ok(copy.includes("'Primera consulta sin costo ni compromiso'"))
-  assert.equal(/menos de 24 horas['.]/.test(copy), false) // ninguna promesa de «24 horas» sin «hábiles»
-  assert.ok(read('data/terms.ts').includes('24 horas hábiles'))
+  assert.equal(/menos de (24|\$\{settings\.responseHours\}) horas['.`]/.test(copy), false) // siempre «horas hábiles»
+  const terms = read('data/terms.ts')
+  assert.ok(terms.includes('${settings.responseHours} horas hábiles'))
+  assert.ok(terms.includes('settings.freeFirstConsultation'))
 })
 
 test('la política de privacidad cubre el flujo de testimonios', () => {
@@ -83,7 +86,8 @@ test('la política de privacidad cubre el flujo de testimonios', () => {
 
 test('la política explica las prórrogas de los plazos y la conversación por WhatsApp', () => {
   const privacy = read('data/privacy.ts')
-  assert.ok(privacy.includes('5 días hábiles más') && privacy.includes('8 días hábiles más'))
+  assert.ok(privacy.includes('${settings.queryExtensionDays} días hábiles más'))
+  assert.ok(privacy.includes('${settings.claimExtensionDays} días hábiles más'))
   assert.ok(privacy.includes('WhatsApp (Meta)'))
   assert.ok(read('data/terms.ts').includes('WhatsApp, mis perfiles profesionales'))
 })

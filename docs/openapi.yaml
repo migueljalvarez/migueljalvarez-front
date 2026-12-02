@@ -176,6 +176,33 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/ServiceOffer'
+  /api/site-settings:
+    get:
+      tags: [Público]
+      summary: Parámetros del sitio que se insertan en los textos
+      description: |
+        Plazos de respuesta y de la política de datos, anticipo e interruptores (disponibilidad, venta en línea,
+        primera consulta sin costo), que el panel edita en Parámetros. Lee `GET /api/site-settings` de la API y
+        normaliza cada valor: lo ausente o inválido vale su valor por defecto, así que siempre responde completo.
+        Caché corta (60 s).
+      operationId: getSiteSettings
+      responses:
+        '200':
+          description: Parámetros completos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  responseHours: { type: integer, minimum: 1, maximum: 168 }
+                  depositPercent: { type: integer, minimum: 0, maximum: 100 }
+                  queryDays: { type: integer, minimum: 1, maximum: 30 }
+                  queryExtensionDays: { type: integer, minimum: 1, maximum: 30 }
+                  claimDays: { type: integer, minimum: 1, maximum: 60 }
+                  claimExtensionDays: { type: integer, minimum: 1, maximum: 60 }
+                  availableForProjects: { type: boolean }
+                  sellsOnline: { type: boolean }
+                  freeFirstConsultation: { type: boolean }
   /api/contact-token:
     get:
       tags: [Contacto]
