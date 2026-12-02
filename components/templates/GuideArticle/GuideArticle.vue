@@ -47,6 +47,14 @@
               {{ section.title }}
             </a>
           </li>
+          <li v-if="guide.faq?.length">
+            <a
+              href="#preguntas-frecuentes"
+              class="inline-flex min-h-11 items-center text-logo-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+            >
+              Preguntas frecuentes
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -72,6 +80,14 @@
             <li v-for="item in section.items" :key="item" class="pl-1">{{ item }}</li>
           </ol>
           <CheckList v-else-if="section.items" :items="section.items" size="md" class="mt-3" />
+        </section>
+
+        <section v-if="guide.faq?.length" id="preguntas-frecuentes" class="scroll-mt-24">
+          <h2 class="text-xl font-semibold text-brand-ink">Preguntas frecuentes</h2>
+          <div v-for="item in guide.faq" :key="item.question" class="mt-4">
+            <h3 class="text-base font-semibold text-brand-ink">{{ item.question }}</h3>
+            <p class="mt-1 text-base leading-7 text-brand-muted">{{ item.answer }}</p>
+          </div>
         </section>
 
         <section
