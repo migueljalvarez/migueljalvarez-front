@@ -91,7 +91,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Mi Despensa"
       title="Comentarios"
       description="Lo que escriben los usuarios de la app Mi Despensa: ideas, problemas y otros comentarios. Solo lectura."
     />

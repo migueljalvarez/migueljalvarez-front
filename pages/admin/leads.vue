@@ -97,7 +97,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Panel privado"
       title="Leads"
       description="Posibles clientes que te escriben por el formulario o que agregas a mano, organizados por etapa."
     >

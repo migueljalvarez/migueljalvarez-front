@@ -82,7 +82,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Contenido del sitio"
       title="Ajustes del sitio"
       description="Plazos, anticipo e interruptores que el sitio muestra en sus textos, sus redes sociales y tus acuerdos de trabajo. Se cambian aquí una sola vez."
     />

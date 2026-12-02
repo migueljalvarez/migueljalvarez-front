@@ -70,7 +70,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Contenido del sitio"
       title="Portafolio"
       description="Los proyectos que se ven en la home y en /portafolio. Créalos, complétalos y publícalos cuando estén listos."
     >

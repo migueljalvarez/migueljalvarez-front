@@ -61,7 +61,7 @@
     >
       <NuxtLink
         to="/admin"
-        class="mb-6 hidden items-center gap-2 px-2 lg:flex"
+        class="mb-4 hidden items-center gap-2 px-2 lg:flex"
         aria-label="Inicio del panel"
       >
         <AppLogo surface="dark" :height="40" />
@@ -72,11 +72,11 @@
         Panel privado
       </p>
 
-      <nav aria-label="Secciones del panel" class="flex-1 overflow-y-auto">
+      <nav aria-label="Secciones del panel" class="flex-1 overflow-y-auto [scrollbar-width:thin]">
         <div
           v-for="(group, index) in groups"
           :key="group.id"
-          :class="index > 0 ? 'mt-6' : ''"
+          :class="index > 0 ? 'mt-5 lg:mt-4' : ''"
           :role="group.label ? 'group' : undefined"
           :aria-labelledby="group.label ? `admin-nav-${group.id}` : undefined"
         >
@@ -93,7 +93,7 @@
               :key="item.to"
               :to="item.to"
               :aria-current="isActive(item.to) ? 'page' : undefined"
-              class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white"
+              class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors lg:min-h-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white"
               :class="
                 isActive(item.to)
                   ? 'bg-brand-surface-panel text-brand-white'
@@ -105,21 +105,26 @@
             </NuxtLink>
           </div>
         </div>
+        <!-- Aviso de que el menú sigue hacia abajo cuando la ventana es baja: se desvanece al llegar al final. -->
+        <div
+          class="pointer-events-none sticky bottom-0 hidden h-6 bg-linear-to-t from-brand-navy to-transparent lg:block"
+          aria-hidden="true"
+        />
       </nav>
 
-      <div class="mt-6 rounded-xl border border-brand-border-strong bg-brand-surface-panel p-3">
+      <div class="mt-4 rounded-xl border border-brand-border-strong bg-brand-surface-panel p-3">
         <p class="text-xs uppercase tracking-[0.12em] text-brand-text-subtle">Sesión</p>
         <p class="mt-1 truncate text-sm font-medium text-brand-white">{{ email }}</p>
         <div class="mt-3 flex gap-2">
           <NuxtLink
             to="/"
-            class="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-brand-border-strong text-xs font-semibold text-brand-text-soft transition hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white"
+            class="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-brand-border-strong text-xs font-semibold text-brand-text-soft transition lg:min-h-10 hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white"
           >
             Ver sitio
           </NuxtLink>
           <button
             type="button"
-            class="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-brand-border-strong text-xs font-semibold text-brand-text-soft transition hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white"
+            class="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-brand-border-strong text-xs font-semibold text-brand-text-soft transition lg:min-h-10 hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white"
             @click="logout"
           >
             Cerrar sesión
@@ -130,7 +135,7 @@
 
     <!-- Contenido -->
     <main id="admin-main" class="min-w-0 p-5 md:p-8">
-      <nav v-if="current && current.to !== '/admin'" aria-label="Ruta" class="mb-4 text-sm">
+      <nav v-if="current && crumb" aria-label="Ruta" class="mb-3 text-sm">
         <ol class="flex items-center gap-2 text-brand-muted">
           <li class="flex items-center">
             <NuxtLink
