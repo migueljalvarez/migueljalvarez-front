@@ -20,8 +20,8 @@ export const HOME_HERO_COPY = {
   eyebrow: 'Miguel Álvarez · Desarrollador de software',
   /** Qué hago. "muted" va apagado y "accent" en ámbar (solo cambia el color, sin subrayado). */
   title: {
-    before: 'Desarrollo ',
-    muted: 'soluciones',
+    before: 'Consultoría y desarrollo de ',
+    muted: 'software',
     middle: ' a\u00a0la medida para ',
     accent: 'tu\u00a0negocio',
     after: '.'
