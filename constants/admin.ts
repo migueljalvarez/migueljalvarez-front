@@ -2,7 +2,7 @@
  * Estructura del panel privado /admin. Los módulos marcados `planned` aún no tienen datos reales:
  * se construyen cuando exista la base de datos (ver plan de trabajo en Notion).
  */
-export type AdminNavGroup = 'overview' | 'content' | 'management'
+export type AdminNavGroup = 'overview' | 'sales' | 'work' | 'site' | 'more'
 
 export type AdminNavItem = {
   label: string
@@ -16,10 +16,12 @@ export type AdminNavItem = {
 }
 
 /** Encabezados del menú lateral, en orden. El grupo `overview` no lleva encabezado. */
-export const ADMIN_NAV_GROUPS: { id: AdminNavGroup; label?: string }[] = [
+export const ADMIN_NAV_GROUPS: { id: AdminNavGroup; label?: string; collapsible?: boolean }[] = [
   { id: 'overview' },
-  { id: 'content', label: 'Contenido del sitio' },
-  { id: 'management', label: 'Gestión' }
+  { id: 'sales', label: 'Ventas' },
+  { id: 'work', label: 'Trabajo' },
+  { id: 'site', label: 'Sitio web' },
+  { id: 'more', label: 'Más', collapsible: true }
 ]
 
 export const ADMIN_NAV: AdminNavItem[] = [
@@ -32,65 +34,10 @@ export const ADMIN_NAV: AdminNavItem[] = [
     planned: []
   },
   {
-    label: 'Portafolio',
-    to: '/admin/portfolio',
-    icon: 'mdi:image-multiple-outline',
-    group: 'content',
-    summary:
-      'Los proyectos del portafolio público: créalos, edítalos y publícalos sin tocar el código.',
-    planned: []
-  },
-  {
-    label: 'Sobre mí',
-    to: '/admin/about',
-    icon: 'mdi:account-circle-outline',
-    group: 'content',
-    summary: 'La sección de la home donde cuentas quién eres: textos, cifras e imágenes.',
-    planned: []
-  },
-  {
-    label: 'Precios',
-    to: '/admin/offers',
-    icon: 'mdi:tag-text-outline',
-    group: 'content',
-    summary: 'Tus servicios con precio «desde» para Cómo cobro y el valor de tu hora por servicio.',
-    planned: []
-  },
-  {
-    label: 'Ajustes del sitio',
-    to: '/admin/settings',
-    icon: 'mdi:tune-variant',
-    group: 'content',
-    summary: 'Plazos, anticipo e interruptores, redes sociales y acuerdos de trabajo.',
-    planned: []
-  },
-  {
-    label: 'Testimonios',
-    to: '/admin/testimonials',
-    icon: 'mdi:message-star-outline',
-    group: 'content',
-    summary: 'Solicita testimonios a clientes reales y apruébalos antes de publicarlos.',
-    planned: [
-      'Solicitud por correo con enlace único y vencimiento',
-      'Página pública para que el cliente deje su testimonio, foto y logo',
-      'Aprobar, rechazar o editar (conservando el texto original)',
-      'Publicar solo los aprobados en la web'
-    ]
-  },
-  {
-    label: 'Comentarios',
-    to: '/admin/feedback',
-    icon: 'mdi:message-text-outline',
-    group: 'management',
-    summary:
-      'Lo que escriben los usuarios de la app Mi Despensa: ideas, problemas y otros comentarios.',
-    planned: []
-  },
-  {
     label: 'Leads',
     to: '/admin/leads',
     icon: 'mdi:account-search-outline',
-    group: 'management',
+    group: 'sales',
     summary: 'Posibles clientes que te escriben por el formulario o que agregas a mano.',
     planned: [
       'Captura automática desde el formulario de contacto',
@@ -101,10 +48,19 @@ export const ADMIN_NAV: AdminNavItem[] = [
     ]
   },
   {
+    label: 'Documentos',
+    to: '/admin/documents',
+    icon: 'mdi:file-sign',
+    group: 'sales',
+    summary:
+      'Contratos, cuentas de cobro y actas con su consecutivo; aquí también están tus datos de cobro.',
+    planned: []
+  },
+  {
     label: 'Proyectos',
     to: '/admin/projects',
     icon: 'mdi:folder-outline',
-    group: 'management',
+    group: 'work',
     summary: 'Clientes y proyectos con presupuesto de horas y fecha límite aproximada.',
     planned: [
       'Clientes y proyectos con estado, tarifa en USD y deadline',
@@ -114,18 +70,10 @@ export const ADMIN_NAV: AdminNavItem[] = [
     ]
   },
   {
-    label: 'Documentos',
-    to: '/admin/documents',
-    icon: 'mdi:file-sign',
-    group: 'management',
-    summary: 'Contratos, cuentas de cobro y actas con su consecutivo, y tus datos de cobro.',
-    planned: []
-  },
-  {
     label: 'Equipo y pagos',
     to: '/admin/team',
     icon: 'mdi:account-group-outline',
-    group: 'management',
+    group: 'work',
     summary: 'Colaboradores, horas pactadas y cuándo debes pagarles.',
     planned: [
       'Colaboradores con rol, responsabilidades y tarifa en USD',
@@ -135,15 +83,87 @@ export const ADMIN_NAV: AdminNavItem[] = [
     ]
   },
   {
+    label: 'Tarifas',
+    to: '/admin/rates',
+    icon: 'mdi:cash-multiple',
+    group: 'work',
+    summary: 'El valor de tu hora por tipo de servicio, siempre en USD. Son privadas.',
+    planned: []
+  },
+  {
+    label: 'Portafolio',
+    to: '/admin/portfolio',
+    icon: 'mdi:image-multiple-outline',
+    group: 'site',
+    summary:
+      'Los proyectos del portafolio público: créalos, edítalos y publícalos sin tocar el código.',
+    planned: []
+  },
+  {
+    label: 'Sobre mí',
+    to: '/admin/about',
+    icon: 'mdi:account-circle-outline',
+    group: 'site',
+    summary: 'La sección de la home donde cuentas quién eres: textos, cifras e imágenes.',
+    planned: []
+  },
+  {
+    label: 'Ofertas',
+    to: '/admin/offers',
+    icon: 'mdi:tag-text-outline',
+    group: 'site',
+    summary: 'Tus servicios con precio «desde» para Cómo cobro, y el precio de lanzamiento.',
+    planned: []
+  },
+  {
+    label: 'Acuerdos de trabajo',
+    to: '/admin/policies',
+    icon: 'mdi:file-document-edit-outline',
+    group: 'site',
+    summary: 'Cómo cobras, entregas y te comunicas: los públicos se muestran en Cómo trabajo.',
+    planned: []
+  },
+  {
+    label: 'Testimonios',
+    to: '/admin/testimonials',
+    icon: 'mdi:message-star-outline',
+    group: 'site',
+    summary: 'Solicita testimonios a clientes reales y apruébalos antes de publicarlos.',
+    planned: [
+      'Solicitud por correo con enlace único y vencimiento',
+      'Página pública para que el cliente deje su testimonio, foto y logo',
+      'Aprobar, rechazar o editar (conservando el texto original)',
+      'Publicar solo los aprobados en la web'
+    ]
+  },
+  {
+    label: 'Ajustes del sitio',
+    to: '/admin/settings',
+    icon: 'mdi:tune-variant',
+    group: 'site',
+    summary:
+      'Plazos, anticipo e interruptores que el sitio muestra en sus textos, y sus redes sociales.',
+    planned: []
+  },
+  {
     label: 'Experiencia',
     to: '/admin/experience',
     icon: 'mdi:briefcase-outline',
-    group: 'management',
+    group: 'more',
     summary: 'Tu trayectoria como fuente de verdad privada (nunca pública).',
     planned: [
       'Empresas, roles, logros con métricas verificables y evidencias',
       'Base para generar un CV ATS por vacante sin inventar datos'
     ]
+  },
+  {
+    label: 'Comentarios',
+    to: '/admin/feedback',
+    icon: 'mdi:message-text-outline',
+    group: 'more',
+    summary:
+      'Lo que escriben los usuarios de la app Mi Despensa: ideas, problemas y otros comentarios.',
+    planned: []
   }
 ]
 

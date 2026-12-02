@@ -25,6 +25,14 @@
     ...group,
     items: ADMIN_NAV.filter(item => item.group === group.id)
   }))
+
+  // Los grupos plegables («Más») se abren a mano, y solos cuando la pantalla actual está dentro de ellos.
+  const openGroups = reactive<Record<string, boolean>>({})
+  const isOpen = (group: (typeof groups)[number]) =>
+    !group.collapsible || !!openGroups[group.id] || group.items.some(item => isActive(item.to))
+  const toggleGroup = (id: string) => {
+    openGroups[id] = !openGroups[id]
+  }
 </script>
 
 <template>
@@ -80,14 +88,32 @@
           :role="group.label ? 'group' : undefined"
           :aria-labelledby="group.label ? `admin-nav-${group.id}` : undefined"
         >
+          <button
+            v-if="group.collapsible"
+            :id="`admin-nav-${group.id}`"
+            type="button"
+            class="mb-1 flex min-h-10 w-full items-center justify-between rounded-lg px-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand-text-subtle hover:text-brand-text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white"
+            :aria-expanded="isOpen(group)"
+            :aria-controls="`admin-nav-${group.id}-items`"
+            @click="toggleGroup(group.id)"
+          >
+            {{ group.label }}
+            <Icon
+              name="mdi:chevron-down"
+              size="18"
+              aria-hidden="true"
+              class="transition-transform motion-reduce:transition-none"
+              :class="isOpen(group) ? 'rotate-180' : ''"
+            />
+          </button>
           <p
-            v-if="group.label"
+            v-else-if="group.label"
             :id="`admin-nav-${group.id}`"
             class="mb-2 px-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand-text-subtle"
           >
             {{ group.label }}
           </p>
-          <div class="space-y-1">
+          <div v-show="isOpen(group)" :id="`admin-nav-${group.id}-items`" class="space-y-1">
             <NuxtLink
               v-for="item in group.items"
               :key="item.to"

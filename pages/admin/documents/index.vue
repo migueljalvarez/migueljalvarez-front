@@ -8,7 +8,7 @@
   import DocumentCard from '~/components/admin/documents/DocumentCard.vue'
   import DocumentFormDialog from '~/components/admin/documents/DocumentFormDialog.vue'
   import DocumentVoidDialog from '~/components/admin/documents/DocumentVoidDialog.vue'
-  import PaymentProfileSection from '~/components/admin/payment/PaymentProfileSection.vue'
+  import PaymentProfileDialog from '~/components/admin/payment/PaymentProfileDialog.vue'
   import ProjectFormDialog from '~/components/admin/projects/ProjectFormDialog.vue'
   import { projectPrefill } from '~/utils/admin/assessment'
   import { toAdminApiError } from '~/utils/adminApiError'
@@ -24,6 +24,8 @@
 
   definePageMeta({ layout: 'admin' })
   useSeoMeta({ title: 'Documentos | Panel', robots: 'noindex, nofollow' })
+
+  const paymentOpen = ref(false)
 
   const api = useAdminApi()
   const { status, announce } = useAdminStatus()
@@ -152,6 +154,10 @@
       description="Tu expediente privado de contratos, cobros y actas. Un borrador se puede cambiar; al emitirlo recibe un consecutivo y ya solo se puede anular."
     >
       <template #actions>
+        <AdminButton @click="paymentOpen = true">
+          <Icon name="mdi:bank-outline" size="20" aria-hidden="true" />
+          Datos de cobro
+        </AdminButton>
         <AdminButton to="/admin/documents/assessment">Nuevo diagnóstico</AdminButton>
         <AdminButton v-if="documents.length" variant="primary" @click="openForm(null)">
           <Icon name="mdi:plus" size="20" aria-hidden="true" />
@@ -260,6 +266,10 @@
       </p>
     </AdminConfirmDialog>
 
-    <PaymentProfileSection />
+    <PaymentProfileDialog
+      :open="paymentOpen"
+      @close="paymentOpen = false"
+      @saved="announce('Datos de cobro guardados')"
+    />
   </div>
 </template>
