@@ -50,9 +50,8 @@ export const HOME_COPY = {
       'Según lo que necesites, entro en una o varias de estas etapas. Si el proyecto lo pide, sumo colaboradores de confianza; yo sigo siendo tu único interlocutor.'
   },
   portfolio: {
-    heading: 'Soluciones que generan impacto',
-    description:
-      'Proyectos que integran tecnología y necesidades concretas para construir soluciones útiles.',
+    heading: 'Proyectos que generan impacto',
+    description: 'Tecnología aplicada a necesidades concretas, para construir herramientas útiles.',
     allLabel: 'Portafolio completo',
     allHeading: '¿Buscas algo más?',
     allDescription: 'Explora más proyectos y conoce el contexto detrás de cada proyecto.',
