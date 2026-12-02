@@ -72,6 +72,11 @@ export const WORK_FAQ: WorkFaqItem[] = [
       'Sí. Una revisión de código, una refactorización o una consultoría se pueden contratar por separado, sin necesidad de un proyecto completo. Si después quieres continuar, el siguiente paso se acuerda en ese momento.'
   },
   {
+    question: '¿Trabajas solo en Medellín?',
+    answer:
+      'No. Vivo en Medellín, pero trabajo en remoto con clientes de Colombia y de Latinoamérica. Hablamos por videollamada y mensajes, con el horario de Colombia como referencia.'
+  },
+  {
     question: '¿Cómo se estima el trabajo?',
     answer:
       'La estimación parte del alcance entendido y de sus riesgos. Si aparecen nuevos requisitos, revisamos prioridades y acuerdos antes de continuar.'
