@@ -23,9 +23,9 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     audience:
       'Para emprendedores y equipos que necesitan validar una idea o construir una herramienta digital desde cero.',
     approach:
-      'Analizo el problema, defino un alcance viable y desarrollo la solución con una base técnica preparada para evolucionar.',
+      'Analizo el problema, defino un alcance viable y lo construyo sobre una base técnica preparada para evolucionar.',
     deliverables:
-      'Una solución funcional, una experiencia clara y una base de código documentada para seguir creciendo.',
+      'Un producto funcional, una experiencia fácil de usar y una base de código documentada para seguir creciendo.',
     phases: [1, 2, 3, 4, 5, 6]
   },
   {
@@ -44,7 +44,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
   {
     id: 'decidir-antes-de-invertir',
     situation: 'Necesito decidir bien antes de invertir',
-    title: 'Claridad sobre el camino antes de comprometer tiempo y presupuesto.',
+    title: 'Un camino definido antes de comprometer tiempo y presupuesto.',
     tags: ['Consultoría técnica'],
     audience:
       'Para personas y organizaciones que necesitan evaluar una idea, una arquitectura o una decisión técnica importante.',

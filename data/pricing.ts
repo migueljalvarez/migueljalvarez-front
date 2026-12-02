@@ -14,7 +14,7 @@ export const PRICING_COPY = {
   termsHeading: 'Cómo se paga',
   unpriced: 'Se cotiza según el alcance',
   ctaHeading: '¿No sabes cuál te conviene?',
-  ctaText: 'Cuéntame tu caso y te digo cuál encaja, o si no necesitas ninguno todavía.'
+  ctaText: 'Dime tu caso y te digo cuál encaja, o si no necesitas ninguno todavía.'
 }
 
 /** Condiciones de cobro (texto fijo de marca; los montos cambian en el panel, estas condiciones casi nunca). */
@@ -78,11 +78,11 @@ export const PRICING_FALLBACK_OFFERS: ServiceOfferView[] = [
     slug: 'rewrite-or-improve-diagnosis',
     title: 'Diagnóstico «¿Rehacer o mejorar?»',
     summary:
-      'Reviso el estado de tu sistema y te muestro mejorar, rehacer por partes o rehacer, cada opción con su costo y su riesgo.',
+      'Reviso el estado de tu sistema y te muestro las opciones (mejorar, rehacer por partes o rehacer), cada una con su costo y su riesgo.',
     includes: [
       'Revisión del sistema y de sus riesgos',
       'Opciones comparadas con costo y riesgo',
-      'Recomendación clara, incluso si es construir menos'
+      'Una recomendación honesta, incluso si es construir menos'
     ]
   },
   {
@@ -102,10 +102,10 @@ export const PRICING_FALLBACK_OFFERS: ServiceOfferView[] = [
     slug: 'discovery',
     title: 'Descubrimiento de proyecto',
     summary:
-      'El primer paso de un proyecto: definimos el problema, el alcance, las prioridades y la solución técnica antes de construir. Su valor se descuenta del proyecto.',
+      'El primer paso de un proyecto: definimos el problema, el alcance, las prioridades y el enfoque técnico antes de construir. Su valor se descuenta del proyecto.',
     includes: [
       'Alcance y prioridades acordados',
-      'Arquitectura y solución técnica propuestas',
+      'Arquitectura y enfoque técnico propuestos',
       'Estimación del proyecto'
     ]
   }

@@ -38,12 +38,15 @@ Definidos en `.claude/agents/`; cada uno declara sus skills (`.claude/skills/<na
 | Redactar o editar copy                   | `copy-humanizer`    | Solo con aprobación |
 | Auditar SEO o cumplimiento legal         | `seo-legal-auditor` | No                  |
 
+Los agentes que solo leen y revisan (`architect`, `design`, `review`, `seo-legal-auditor`) usan el modelo Haiku (`model: haiku`).
+
 Flujo: `frontend-dev` → `architect` + `design` → `review`. `.agents/` es copia idéntica de `.claude/agents` y `.claude/skills` (al editar uno, copiar al otro; `npm test` falla si difieren). Al cerrar una sesión de trabajo, aplicar la skill `session-compactor`. La skill `nuxt-ui` no se precarga: abrirla solo si se van a usar sus componentes; si choca con la identidad, mandan los tokens `brand-*`.
 
 ## Respuestas (ahorro de contexto)
 
 - Mostrar solo diffs o fragmentos modificados, nunca archivos completos, salvo que se pidan.
 - Leer solo lo que la tarea necesita; respuestas cortas y en español claro.
+- Regla general para todos los agentes y skills: lenguaje conciso y preciso, sin extenderse más de lo necesario y sin explicar salvo que se pida.
 
 ## Comandos
 

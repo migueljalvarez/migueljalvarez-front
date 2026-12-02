@@ -31,7 +31,7 @@ export const HOME_COPY = {
     eyebrow: 'Antes de construir',
     heading: 'La tecnología es importante. Entender el problema, todavía más.',
     descriptionStart:
-      'Mi trabajo no empieza escogiendo un framework. Empieza entendiendo qué quieres lograr, qué tienes hoy, y qué es realmente',
+      'Mi trabajo no empieza escogiendo un framework. Empieza entendiendo qué quieres lograr, qué tienes hoy, y qué es',
     viable: 'viable con tu presupuesto y tus tiempos',
     descriptionEnd: '— no todo lo que suena bien técnicamente es lo correcto para tu negocio.',
     prompt: '¿En qué punto estás?',
@@ -50,12 +50,11 @@ export const HOME_COPY = {
       'Según lo que necesites, entro en una o varias de estas etapas. Si el proyecto lo pide, sumo colaboradores de confianza; yo sigo siendo tu único interlocutor.'
   },
   portfolio: {
-    heading: 'Soluciones que generan impacto',
-    description:
-      'Proyectos que integran tecnología y necesidades concretas para construir soluciones útiles.',
+    heading: 'Proyectos que generan impacto',
+    description: 'Tecnología aplicada a necesidades concretas, para construir herramientas útiles.',
     allLabel: 'Portafolio completo',
     allHeading: '¿Buscas algo más?',
-    allDescription: 'Explora más proyectos y conoce el contexto detrás de cada solución.',
+    allDescription: 'Explora más proyectos y conoce el contexto detrás de cada uno.',
     allCta: 'Ver todos los proyectos'
   },
   about: {
@@ -69,7 +68,7 @@ export const HOME_COPY = {
     location: 'Medellín, Colombia',
     remote: 'Trabajo en remoto',
     intro:
-      'Soy Miguel y llevo más de 10 años haciendo software. Hoy ayudo a emprendedores y negocios a convertir una necesidad en una herramienta que de verdad usen. Te explico cada decisión en palabras claras y te digo cuando algo no te conviene.',
+      'Soy Miguel y llevo más de 10 años haciendo software. Hoy trabajo con emprendedores y negocios para convertir una necesidad en una herramienta que sí se use. Te explico cada decisión en palabras sencillas y te digo cuando algo no te conviene.',
     quote:
       'Un proyecto que no se piensa a futuro termina en reprocesos y en módulos que nadie entiende por separado. Por eso dimensiono antes de construir.',
     howIWorkTitle: 'Cómo pienso mi trabajo',
@@ -162,11 +161,12 @@ export const DEVELOPMENT_PHASES = [
   },
   {
     title: 'Planificación y arquitectura',
-    description: 'Priorizamos el alcance y elegimos una solución técnica adecuada.'
+    description: 'Priorizamos el alcance y elegimos la tecnología y la arquitectura adecuadas.'
   },
   {
     title: 'Diseño de experiencia',
-    description: 'Organizamos los flujos y la interfaz para que el producto sea claro y usable.'
+    description:
+      'Organizamos los flujos y la interfaz para que el producto sea fácil de entender y de usar.'
   },
   {
     title: 'Desarrollo e integración',
@@ -174,7 +174,7 @@ export const DEVELOPMENT_PHASES = [
   },
   {
     title: 'Pruebas y validación',
-    description: 'Comprobamos que la solución funcione y cumpla los objetivos acordados.'
+    description: 'Comprobamos que todo funcione y cumpla los objetivos acordados.'
   },
   {
     title: 'Despliegue y evolución',
@@ -187,7 +187,7 @@ export const META = {
   /** Título de la portada (el sitio le añade « | Miguel Álvarez»). */
   HOME_TITLE: 'Software a la medida en Medellín',
   DESCRIPTION:
-    'Desarrollo de software a la medida desde Medellín. Te ayudo a decidir qué construir, cómo y en qué orden. Primera conversación sin costo.'
+    'Desarrollo de software a la medida desde Medellín. Definimos qué construir, cómo y en qué orden. Primera conversación sin costo.'
 }
 
 /**

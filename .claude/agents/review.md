@@ -1,6 +1,7 @@
 ---
 name: review
 description: Revisión final de calidad del sitio: completitud, consistencia, estados, accesibilidad, seguridad de datos y cumplimiento de las reglas del proyecto.
+model: haiku
 skills:
   - atomic-design
   - brand-identity

@@ -3,14 +3,13 @@
 import type { LegalSection } from '~/types/legal'
 import {
   cityWithCountry,
+  contactChannel,
   legalContactSentence,
   legalIdText,
   type LegalHolder
 } from '~/utils/legalHolder'
 
 export const PRIVACY_UPDATED_AT = '2026-12-02'
-// Correo de respaldo (ejemplo): el real sale de NUXT_PUBLIC_LEGAL_EMAIL y nunca se escribe en el repositorio público.
-export const PRIVACY_CONTACT_EMAIL = 'correo@example.com'
 
 export type PrivacySection = LegalSection
 
@@ -25,7 +24,7 @@ const buildResponsibleParagraph = (holder: LegalHolder) => {
 }
 
 export const getPrivacySections = (holder: LegalHolder): PrivacySection[] => {
-  const contactEmail = holder.email || PRIVACY_CONTACT_EMAIL
+  const channel = contactChannel(holder)
   const contactDetails = legalContactSentence(holder)
   return [
     {
@@ -33,7 +32,7 @@ export const getPrivacySections = (holder: LegalHolder): PrivacySection[] => {
       title: 'Responsable del tratamiento',
       paragraphs: [
         buildResponsibleParagraph(holder),
-        `Para consultas, reclamos o el ejercicio de tus derechos puedes escribir a ${contactEmail}.${contactDetails ? ` ${contactDetails}` : ''}`
+        `Para consultas, reclamos o el ejercicio de tus derechos puedes ${channel.toWrite}.${contactDetails ? ` ${contactDetails}` : ''}`
       ]
     },
     {
@@ -101,7 +100,7 @@ export const getPrivacySections = (holder: LegalHolder): PrivacySection[] => {
       title: 'Publicación y retiro de un testimonio',
       paragraphs: [
         'Uso tu testimonio para valorar mi trabajo y, solo si lo autorizas de forma expresa al enviarlo, para publicarlo en este sitio con el nombre, el cargo y la empresa que hayas indicado. Nada se publica sin esa autorización, y antes de hacerlo lo reviso y lo apruebo yo.',
-        `Puedes pedirme en cualquier momento que retire tu testimonio escribiendo a ${contactEmail}; lo quitaré del sitio. Conservo la solicitud y tu respuesta el tiempo necesario para estas finalidades.`
+        `Puedes pedirme en cualquier momento que retire tu testimonio ${channel.writing}; lo quitaré del sitio. Conservo la solicitud y tu respuesta el tiempo necesario para estas finalidades.`
       ]
     },
     {
@@ -136,9 +135,8 @@ export const getPrivacySections = (holder: LegalHolder): PrivacySection[] => {
       id: 'ejercer',
       title: 'Cómo ejercer tus derechos',
       paragraphs: [
-        `Envía tu consulta o reclamo a ${contactEmail} indicando tu nombre, el correo con el que me escribiste y lo que solicitas. En un reclamo cuéntame además qué hechos lo motivan y adjunta los documentos que quieras hacer valer.`,
-        'Responderé las consultas en un máximo de 10 días hábiles; si no puedo hacerlo en ese plazo, te lo avisaré antes de que venza, te diré el motivo y te daré una nueva fecha, que no pasará de 5 días hábiles más.',
-        'Responderé los reclamos en un máximo de 15 días hábiles; si no puedo hacerlo en ese plazo, te lo avisaré antes de que venza, te diré el motivo y te daré una nueva fecha, que no pasará de 8 días hábiles más. Si tu reclamo llega incompleto, te pediré lo que falta.'
+        `Envía tu consulta o reclamo ${channel.sendTo} indicando tu nombre, el correo con el que me escribiste y lo que solicitas. En un reclamo indica además qué hechos lo motivan y adjunta los documentos que quieras hacer valer.`,
+        'Responderé las consultas en un máximo de 10 días hábiles y los reclamos en un máximo de 15. Si no puedo hacerlo en ese plazo, te lo avisaré antes de que venza, te diré el motivo y te daré una nueva fecha, que no pasará de 5 días hábiles más si es una consulta, o de 8 días hábiles más si es un reclamo. Si tu reclamo llega incompleto, te pediré lo que falta.'
       ]
     },
     {

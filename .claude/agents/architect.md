@@ -1,6 +1,7 @@
 ---
 name: architect
 description: Valida que los cambios del sitio respeten la arquitectura (Atomic Design, capas, separación público/privado) y la regla de nombres en inglés. Solo revisa; no modifica código.
+model: haiku
 skills:
   - atomic-design
 color: blue

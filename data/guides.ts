@@ -8,7 +8,7 @@ export const GUIDE_REWRITE_OR_IMPROVE: Guide = {
   title: '¿Rehacer o mejorar tu software? Cómo decido antes de invertir',
   seoTitle: '¿Rehacer o mejorar tu software?',
   description:
-    'Te cuento cómo decido si un sistema se mejora o se rehace: señales, preguntas clave y un proceso claro antes de invertir tiempo y presupuesto.',
+    'Te cuento cómo decido si un sistema se mejora o se rehace: señales, preguntas clave y un proceso ordenado antes de invertir tiempo y presupuesto.',
   publishedAt: '2026-11-20',
   updatedAt: '2026-11-20',
   intro: [
@@ -18,7 +18,7 @@ export const GUIDE_REWRITE_OR_IMPROVE: Guide = {
   sections: [
     {
       id: 'que-duele',
-      title: 'Primero, qué es lo que realmente duele',
+      title: 'Primero, qué es lo que duele',
       paragraphs: [
         'Rehacer casi nunca es la respuesta a «me molesta el software». Es la respuesta a un problema concreto. Antes de decidir, escribe en una frase qué está frenando a tu negocio:'
       ],
@@ -76,13 +76,13 @@ export const GUIDE_REWRITE_OR_IMPROVE: Guide = {
       items: [
         'Entender: hablamos de tu negocio y reviso el estado real del sistema.',
         'Comparar opciones: te muestro mejorar, rehacer por partes o rehacer, cada una con su costo, su riesgo y lo que dejarías de hacer.',
-        'Recomendar con claridad: te digo cuál elegir y por qué, incluso si la mejor opción es construir menos.'
+        'Recomendar: te digo cuál elegir y por qué.'
       ]
     }
   ],
   cta: {
     heading: '¿Te pasa algo de esto?',
-    text: 'Si tienes un sistema que se volvió difícil de cambiar, o te proponen rehacerlo todo y no sabes si vale la pena, cuéntame tu caso. Primero lo entendemos; después decidimos cómo construirlo.',
+    text: 'Si tienes un sistema que se volvió difícil de cambiar, o te proponen rehacerlo todo y no sabes si vale la pena, cuéntame tu caso. Empezamos por entender el problema; después decidimos cómo construirlo.',
     label: 'Contarme tu caso'
   }
 }
