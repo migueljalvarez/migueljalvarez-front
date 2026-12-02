@@ -142,7 +142,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
     icon: 'mdi:tune-variant',
     group: 'site',
     summary:
-      'Plazos, anticipo e interruptores que el sitio muestra en sus textos, y sus redes sociales.',
+      'Plazos, anticipo e interruptores, redes sociales y versiones de Privacidad y Términos.',
     planned: []
   },
   {

@@ -1,17 +1,12 @@
 <script lang="ts" setup>
   import { Eyebrow, Heading } from '~/components/atoms'
   import { BackLink, CheckList } from '~/components/molecules'
+  import { formatLegalDate } from '~/utils/legalVersions'
   import type { LegalDocumentProps } from '../template'
 
   const props = defineProps<LegalDocumentProps>()
 
-  const updatedAtLabel = computed(() =>
-    new Date(`${props.updatedAt}T12:00:00`).toLocaleDateString('es-CO', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    })
-  )
+  const updatedAtLabel = computed(() => formatLegalDate(props.updatedAt))
 </script>
 
 <template>
@@ -64,6 +59,27 @@
           </NuxtLink>
         </section>
       </article>
+
+      <section
+        v-if="history?.length"
+        id="historial"
+        class="mt-10 scroll-mt-24"
+        aria-labelledby="historial-title"
+      >
+        <h2 id="historial-title" class="text-xl font-semibold text-brand-ink">
+          Historial de cambios
+        </h2>
+        <ol
+          class="mt-3 divide-y divide-brand-border rounded-2xl border border-brand-border bg-brand-surface-card"
+        >
+          <li v-for="item in history" :key="item.date" class="px-4 py-3">
+            <time :datetime="item.date" class="text-sm font-semibold text-brand-ink">
+              {{ formatLegalDate(item.date) }}
+            </time>
+            <p class="mt-1 text-base leading-7 text-brand-muted">{{ item.note }}</p>
+          </li>
+        </ol>
+      </section>
     </div>
   </div>
 </template>

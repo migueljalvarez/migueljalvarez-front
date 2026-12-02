@@ -14,6 +14,7 @@
 
   const { holder } = await useLegalHolder()
   const { settings } = useSiteSettings()
+  const { updatedAt, history } = await useLegalVersions('terms', TERMS_UPDATED_AT)
   const sections = computed(() => getTermsSections(holder.value, settings.value))
 </script>
 
@@ -22,7 +23,8 @@
     eyebrow="Legal"
     title="Términos y condiciones"
     nav-label="Contenido de los términos"
-    :updated-at="TERMS_UPDATED_AT"
+    :updated-at="updatedAt"
+    :history="history"
     :sections="sections"
   />
 </template>
