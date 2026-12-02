@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   EMPTY_LEGAL_HOLDER,
+  contactChannel,
   isLegalHolderComplete,
   legalHolderSentence,
   legalContactSentence,
@@ -114,4 +115,16 @@ test('dirección y teléfono se muestran solo si están cargados', () => {
   )
   assert.equal(pub.idNumber, '')
   assert.equal(pub.phone, '123')
+})
+
+test('sin correo, se remite al formulario del sitio y nunca a un correo de ejemplo', () => {
+  const withMail = contactChannel(normalizeLegalHolder({ ...full, email: 'titular@dominio.test' }))
+  assert.equal(withMail.toWrite, 'escribir a titular@dominio.test')
+  assert.equal(withMail.writing, 'escribiendo a titular@dominio.test')
+  assert.equal(withMail.sendTo, 'a titular@dominio.test')
+  const without = contactChannel(normalizeLegalHolder({ ...full, email: '' }))
+  for (const text of Object.values(without)) {
+    assert.match(text, /formulario de contacto/)
+    assert.doesNotMatch(text, /@|example|undefined/)
+  }
 })

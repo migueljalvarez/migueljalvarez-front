@@ -1,9 +1,9 @@
 // Términos y condiciones de uso del sitio y de los servicios (Colombia).
 // BORRADOR: debe ser revisado por una persona con conocimiento legal antes de depender de él.
-import { PRIVACY_CONTACT_EMAIL } from '~/data/privacy'
 import type { LegalSection } from '~/types/legal'
 import {
   cityWithCountry,
+  contactChannel,
   legalContactSentence,
   legalHolderSentence,
   type LegalHolder
@@ -14,7 +14,7 @@ export const TERMS_UPDATED_AT = '2026-12-02'
 export type TermsSection = LegalSection
 
 export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
-  const contactEmail = holder.email || PRIVACY_CONTACT_EMAIL
+  const channel = contactChannel(holder)
   const holderSentence = legalHolderSentence(holder)
   const contactDetails = legalContactSentence(holder)
   const where = holder.city ? cityWithCountry(holder.city) : 'Colombia'
@@ -118,7 +118,7 @@ export const getTermsSections = (holder: LegalHolder): TermsSection[] => {
       id: 'contacto',
       title: 'Contacto',
       paragraphs: [
-        `Para cualquier duda sobre estos términos puedes escribir a ${contactEmail}.`,
+        `Para cualquier duda sobre estos términos puedes ${channel.toWrite}.`,
         ...(contactDetails ? [contactDetails] : [])
       ]
     }

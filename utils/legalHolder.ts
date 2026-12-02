@@ -76,6 +76,23 @@ export const legalHolderSentence = (holder: LegalHolder) => {
 }
 
 /**
+ * Cómo escribirle al titular. Con correo, lo cita; sin correo (variable sin cargar) remite al formulario del
+ * sitio: nunca se muestra un correo de ejemplo.
+ */
+export const contactChannel = (holder: LegalHolder) => ({
+  /** «escribir a correo» o «usar el formulario de contacto de este sitio». */
+  toWrite: holder.email
+    ? `escribir a ${holder.email}`
+    : 'usar el formulario de contacto de este sitio',
+  /** «escribiendo a correo» o «usando el formulario de contacto de este sitio». */
+  writing: holder.email
+    ? `escribiendo a ${holder.email}`
+    : 'usando el formulario de contacto de este sitio',
+  /** «a correo» o «por el formulario de contacto de este sitio», para «envía tu consulta …». */
+  sendTo: holder.email ? `a ${holder.email}` : 'por el formulario de contacto de este sitio'
+})
+
+/**
  * Dirección de notificación judicial y teléfono, para identificar al proveedor (Ley 1480, art. 50, literal a).
  * Cada dato se incluye solo si está cargado; sin ninguno devuelve cadena vacía.
  */

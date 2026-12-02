@@ -44,6 +44,7 @@ Flujo: `frontend-dev` → `architect` + `design` → `review`. `.agents/` es cop
 
 - Mostrar solo diffs o fragmentos modificados, nunca archivos completos, salvo que se pidan.
 - Leer solo lo que la tarea necesita; respuestas cortas y en español claro.
+- Regla general para todos los agentes y skills: lenguaje conciso y preciso, sin extenderse más de lo necesario y sin explicar salvo que se pida.
 
 ## Comandos
 
