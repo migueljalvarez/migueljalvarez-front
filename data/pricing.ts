@@ -22,7 +22,7 @@ export const PRICING_COPY = {
 export const pricingTerms = (settings: SiteSettings = DEFAULT_SITE_SETTINGS): PricingTerm[] => [
   {
     title: 'Precio «desde»',
-    text: 'Es un punto de partida: el valor final depende del tamaño y la complejidad de lo que necesites, y te lo confirmo por escrito antes de empezar.'
+    text: 'Cubre lo que describe cada tarjeta: una sesión, un diagnóstico, un repositorio revisado o el descubrimiento de un proyecto. Si lo que necesitas es más grande, te lo digo antes y te confirmo el valor por escrito antes de empezar.'
   },
   {
     title: 'El dólar es la referencia',
