@@ -93,15 +93,16 @@ export const HOME_COPY = {
     description:
       'No necesitas tener un documento técnico ni todos los requisitos definidos. Cuéntame qué quieres hacer, qué problema tienes o qué quieres mejorar. Primero hablamos; después vemos si puedo ayudarte.',
     benefits: [
-      'Te respondo en menos de 24 horas hábiles',
+      'Procuro responder en menos de 24 horas hábiles',
       'Primera consulta sin costo ni compromiso'
     ],
     compact: {
       heading: '¿Tienes dudas sobre este documento?',
-      description: 'Escríbeme y te respondo en menos de 24 horas hábiles.',
+      description: 'Escríbeme; procuro responder en menos de 24 horas hábiles.',
       cta: 'Escríbeme'
     },
-    privacy: 'Uso tus datos solo para responderte.',
+    privacy:
+      'Uso tus datos para responderte y, si lo pides, enviarte una propuesta, según la Política de privacidad.',
     consent: 'Acepto el tratamiento de mis datos personales según la',
     privacyLink: 'Política de privacidad',
     serviceDescription: 'Servicios de consultoría y desarrollo de software',
