@@ -106,7 +106,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Panel privado"
       title="Resumen"
       description="Indicadores actuales para que veas de un vistazo qué requiere tu atención. Cada dato se carga por separado."
     />

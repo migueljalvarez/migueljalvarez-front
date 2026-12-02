@@ -142,7 +142,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Panel privado"
       title="Experiencia"
       description="Tu trayectoria como fuente privada de verdad. Nunca se muestra en el sitio y puede servir para preparar un CV sin inventar datos."
     >

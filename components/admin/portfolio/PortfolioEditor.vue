@@ -185,7 +185,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Portafolio"
       :title="isNew ? 'Nuevo proyecto' : 'Editar proyecto'"
       :description="
         isNew

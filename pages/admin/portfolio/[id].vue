@@ -47,7 +47,6 @@
 
     <div v-else>
       <AdminPageHeader
-        eyebrow="Portafolio"
         :title="data?.notFound ? 'No encontramos este proyecto' : 'No se pudo cargar el proyecto'"
       />
       <AdminNotice tone="error" :message="data?.error">

@@ -181,7 +181,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Contenido del sitio"
       title="Precios"
       description="Tus servicios con precio «desde», que se muestran en Cómo cobro (/como-cobro), y más abajo el valor de tu hora por servicio, que es privado."
     >

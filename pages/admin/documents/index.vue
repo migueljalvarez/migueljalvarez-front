@@ -148,7 +148,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Gestión"
       title="Documentos"
       description="Tu expediente privado de contratos, cobros y actas. Un borrador se puede cambiar; al emitirlo recibe un consecutivo y ya solo se puede anular."
     >

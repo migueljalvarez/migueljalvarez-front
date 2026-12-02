@@ -8,7 +8,7 @@
 
 <template>
   <div>
-    <AdminPageHeader eyebrow="Próximamente" :title="item.label" :description="item.summary" />
+    <AdminPageHeader :title="item.label" :description="item.summary" />
 
     <section
       class="max-w-3xl rounded-2xl border border-dashed border-brand-border-soft bg-brand-surface-card p-6"

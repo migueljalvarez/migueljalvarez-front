@@ -198,7 +198,6 @@
 <template>
   <div class="max-w-5xl">
     <AdminPageHeader
-      eyebrow="Gestión"
       title="Diagnóstico y propuesta"
       description="Arma la propuesta por pasos y guárdala como borrador. Se emite desde Documentos."
     >

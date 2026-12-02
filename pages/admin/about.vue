@@ -27,7 +27,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Contenido del sitio"
       title="Sobre mí"
       description="La sección de la home donde cuentas quién eres y cómo trabajas. Mientras no esté publicada, el sitio muestra el contenido de respaldo."
     />

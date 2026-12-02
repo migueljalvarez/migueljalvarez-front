@@ -195,7 +195,6 @@
 <template>
   <div>
     <AdminPageHeader
-      eyebrow="Panel privado"
       title="Equipo y pagos"
       description="Colaboradores, horas pactadas y cuánto debes pagarles. Todo en USD; la TRM usada queda guardada en cada pago."
     >
