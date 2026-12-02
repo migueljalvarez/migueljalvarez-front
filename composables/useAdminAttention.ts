@@ -7,6 +7,8 @@ export type AdminAttention = {
   newLeads: number
   pendingTestimonials: number
   draftDocuments: number
+  /** Ofertas publicadas; `null` si no se pudo saber (no se avisa por una falla). */
+  publishedOffers: number | null
 }
 
 const MIN_INTERVAL_MS = 60_000
@@ -23,12 +25,16 @@ export const useAdminAttention = () => {
     if (!force && Date.now() - loadedAt.value < MIN_INTERVAL_MS) return
     loadedAt.value = Date.now()
     try {
-      const [newLeads, pendingTestimonials, draftDocuments] = await Promise.all([
+      const [newLeads, pendingTestimonials, draftDocuments, publishedOffers] = await Promise.all([
         total('leads', { status: 'nuevo' }),
         total('testimonials', { status: 'respondida' }),
-        total('legal-documents', { status: 'draft' })
+        total('legal-documents', { status: 'draft' }),
+        api
+          .get<{ isPublished: boolean }[]>('service-offers')
+          .then(offers => offers.filter(offer => offer.isPublished).length)
+          .catch(() => null)
       ])
-      attention.value = { newLeads, pendingTestimonials, draftDocuments }
+      attention.value = { newLeads, pendingTestimonials, draftDocuments, publishedOffers }
     } catch {
       // Sin contadores: el menú y el Resumen funcionan igual.
     }

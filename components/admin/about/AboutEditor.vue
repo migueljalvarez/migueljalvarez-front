@@ -254,7 +254,7 @@
             required
             counter
             :maxlength="ABOUT_LIMITS.intro"
-            hint="Quién eres y a qué te dedicas, en primera persona y sin jerga."
+            hint="Quién eres y a qué te dedicas, en primera persona y sin jerga. Escribe {años} y se calcula solo desde tu año de inicio (Ajustes del sitio)."
             :error="errors.intro"
           />
           <AdminInput
@@ -277,7 +277,7 @@
         :start-open="false"
         :force-open="hasSectionError('about-stats-section')"
         title="Cifras"
-        description="Hasta 4 cifras que puedas comprobar. Si no tienes ninguna, déjalo vacío: es mejor no mostrar nada que inventarla."
+        description="Hasta 4 cifras que puedas comprobar. Si no tienes ninguna, déjalo vacío: es mejor no mostrar nada que inventarla. Para los años de experiencia escribe {años}+ y se actualiza solo."
       >
         <PortfolioHighlightsField
           id="about-stats"

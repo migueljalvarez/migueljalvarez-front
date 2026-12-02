@@ -18,6 +18,8 @@ export type SiteSettings = {
   availableForProjects: boolean
   sellsOnline: boolean
   freeFirstConsultation: boolean
+  /** Año en que empezó a hacer software: de ahí salen los «años haciendo software» (marcador {años}). */
+  careerStartYear: number
 }
 
 export const DEFAULT_SITE_SETTINGS: Readonly<SiteSettings> = Object.freeze({
@@ -29,7 +31,8 @@ export const DEFAULT_SITE_SETTINGS: Readonly<SiteSettings> = Object.freeze({
   claimExtensionDays: 8,
   availableForProjects: true,
   sellsOnline: false,
-  freeFirstConsultation: true
+  freeFirstConsultation: true,
+  careerStartYear: 2016
 })
 
 /** Límites de cada entero; los mismos que valida la API. */
@@ -39,7 +42,8 @@ const INTEGER_LIMITS: Record<string, [number, number]> = {
   queryDays: [1, 30],
   queryExtensionDays: [1, 30],
   claimDays: [1, 60],
-  claimExtensionDays: [1, 60]
+  claimExtensionDays: [1, 60],
+  careerStartYear: [1990, 2100]
 }
 
 const BOOLEANS = ['availableForProjects', 'sellsOnline', 'freeFirstConsultation'] as const
@@ -60,4 +64,28 @@ export const normalizeSiteSettings = (raw: unknown): SiteSettings => {
     if (typeof value === 'boolean') settings[key] = value
   }
   return settings
+}
+
+/** Años completos desde `startYear` hasta el año actual (nunca negativo). */
+export const yearsSince = (startYear: number, now = new Date()) =>
+  Math.max(0, now.getFullYear() - startYear)
+
+export const YEARS_TOKEN = '{años}'
+
+/**
+ * Reemplaza el marcador `{años}` por los años calculados en todos los textos de un objeto («{años}+» pasa a
+ * «10+»). Recorre objetos y listas sin modificarlos y deja intactos los textos sin marcador.
+ */
+export const fillYearsToken = <T>(value: T, years: number): T => {
+  if (typeof value === 'string') return value.split(YEARS_TOKEN).join(String(years)) as T
+  if (Array.isArray(value)) return value.map(item => fillYearsToken(item, years)) as T
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([key, item]) => [
+        key,
+        fillYearsToken(item, years)
+      ])
+    ) as T
+  }
+  return value
 }

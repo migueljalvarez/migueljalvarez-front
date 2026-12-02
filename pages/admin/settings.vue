@@ -137,7 +137,7 @@
                 :label-hidden="record.type !== 'boolean'"
                 :type="record.type === 'boolean' ? 'checkbox' : 'text'"
                 :inputmode="record.type === 'integer' ? 'numeric' : undefined"
-                :maxlength="record.type === 'integer' ? 3 : undefined"
+                :maxlength="record.type === 'integer' ? 4 : undefined"
                 autocomplete="off"
                 :error="errors[record.key]"
               />

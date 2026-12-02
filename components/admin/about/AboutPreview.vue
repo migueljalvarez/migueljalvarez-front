@@ -1,12 +1,16 @@
 <script setup lang="ts">
   import { About } from '~/components/templates'
   import { formToAboutContent, type AboutFormValues } from '~/utils/admin/about'
+  import { fillYearsToken, yearsSince } from '~/utils/siteSettings'
 
   // La sección real de la home (About) con lo que hay en el formulario. Es una vista previa: `inert`
   // evita que se pueda enfocar o abrir. La sección responde al ancho de su contenedor, así que aquí se
   // ve como se vería en una pantalla de este ancho.
   const props = defineProps<{ values: AboutFormValues }>()
-  const content = computed(() => formToAboutContent(props.values))
+  const { settings } = useSiteSettings()
+  const content = computed(() =>
+    fillYearsToken(formToAboutContent(props.values), yearsSince(settings.value.careerStartYear))
+  )
 </script>
 
 <template>
