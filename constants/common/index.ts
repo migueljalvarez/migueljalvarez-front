@@ -192,9 +192,9 @@ export const DEVELOPMENT_PHASES = [
 export const META = {
   TITLE: 'Miguel Álvarez',
   /** Título de la portada (el sitio le añade « | Miguel Álvarez»). */
-  HOME_TITLE: 'Software a la medida en Medellín',
+  HOME_TITLE: 'Consultoría y desarrollo de software',
   DESCRIPTION:
-    'Desarrollo de software a la medida desde Medellín. Definimos qué construir, cómo y en qué orden. Primera conversación sin costo.'
+    'Consultoría y desarrollo de software a la medida, en remoto desde Medellín, para emprendedores y empresas de Colombia y LATAM. Primera conversación gratis.'
 }
 
 /**

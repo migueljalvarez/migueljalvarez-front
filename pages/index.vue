@@ -53,7 +53,10 @@
               description: META.DESCRIPTION,
               url: useSiteUrl(),
               founder: { '@id': `${useSiteUrl()}/#person` },
-              areaServed: 'Latinoamérica',
+              areaServed: [
+                { '@type': 'Country', name: 'Colombia' },
+                { '@type': 'Place', name: 'Latinoamérica' }
+              ],
               availableLanguage: 'es'
             }
           ]
