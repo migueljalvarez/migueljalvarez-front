@@ -11,8 +11,13 @@
   const price = computed(() => describeOfferPrice(props.offer))
   // Equivalente en dólares, solo de referencia, con la fecha de su TRM.
   const reference = computed(() => {
-    const ref = price.value.launch ? price.value.launchRef : price.value.regularRef
-    return ref ? `${ref} de referencia · TRM del ${price.value.refDate}` : ''
+    const { launch, launchRef, regularRef, refDate } = price.value
+    // Si el equivalente del lanzamiento no existe, se cita el del precio normal (nunca se deja sin referencia).
+    const ref = launch ? (launchRef ?? regularRef) : regularRef
+    if (!ref) return ''
+    const subject =
+      launch && !launchRef ? `${ref} de referencia (precio normal)` : `${ref} de referencia`
+    return refDate ? `${subject} · TRM del ${refDate}` : subject
   })
 </script>
 

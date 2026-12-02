@@ -198,6 +198,23 @@ test('un MX nulo declara que el dominio no recibe correo', async () => {
   assert.equal(await checkMailDomain('sin-correo.co', dns), 'no-mail')
 })
 
+test('un fallo transitorio al buscar A/AAAA no marca el dominio como sin correo', async () => {
+  clearMailDomainCache()
+  const noMx = async () => {
+    throw dnsError('ENODATA')
+  }
+  const timeout = async () => {
+    throw dnsError('ETIMEOUT')
+  }
+  assert.equal(
+    await checkMailDomain(
+      'transitorio.co',
+      resolver({ resolveMx: noMx, resolve4: timeout, resolve6: timeout })
+    ),
+    'unknown'
+  )
+})
+
 test('si el DNS falla o tarda, se deja pasar (falla en abierto)', async () => {
   clearMailDomainCache()
   const servfail = resolver({

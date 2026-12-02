@@ -144,7 +144,8 @@ export const mapApiServiceOffers = (raw: unknown): ServiceOfferView[] => {
       typeof offer.trmReference === 'number' &&
       offer.trmReference > 0 &&
       typeof offer.trmReferenceDate === 'string' &&
-      /^\d{4}-\d{2}-\d{2}$/.test(offer.trmReferenceDate)
+      /^\d{4}-\d{2}-\d{2}$/.test(offer.trmReferenceDate) &&
+      !Number.isNaN(Date.parse(`${offer.trmReferenceDate}T00:00:00Z`))
     const launchCop =
       hasCop &&
       isPositiveInt(offer.launchPriceFromCop) &&

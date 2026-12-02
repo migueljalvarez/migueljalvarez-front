@@ -72,8 +72,14 @@ export const checkMailDomain = async (
 
   // Sin MX: sirve el A o AAAA del dominio como destino implícito.
   try {
+    // Solo «sin registros» (ENODATA/ENOTFOUND) cuenta como vacío; un tiempo agotado o SERVFAIL es «unknown».
+    const empty = (error: unknown): string[] => {
+      const code = codeOf(error)
+      if (code === 'ENODATA' || code === 'ENOTFOUND') return []
+      throw error
+    }
     const [v4, v6] = await withTimeout(
-      Promise.all([dns.resolve4(domain).catch(() => []), dns.resolve6(domain).catch(() => [])]),
+      Promise.all([dns.resolve4(domain).catch(empty), dns.resolve6(domain).catch(empty)]),
       timeoutMs
     )
     return remember(v4.length || v6.length ? 'ok' : 'no-mail')
