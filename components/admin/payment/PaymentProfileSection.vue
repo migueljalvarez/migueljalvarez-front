@@ -2,7 +2,7 @@
   import AdminButton from '~/components/admin/AdminButton.vue'
   import AdminInput from '~/components/admin/AdminInput.vue'
   import AdminNotice from '~/components/admin/AdminNotice.vue'
-  import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
+  import AdminSectionHeader from '~/components/admin/AdminSectionHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
   import { toAdminApiError } from '~/utils/adminApiError'
   import {
@@ -13,9 +13,6 @@
     type PaymentForm,
     type PaymentProfile
   } from '~/utils/admin/paymentProfile'
-
-  definePageMeta({ layout: 'admin' })
-  useSeoMeta({ title: 'Datos de cobro | Panel', robots: 'noindex, nofollow' })
 
   const api = useAdminApi()
   const { status, announce } = useAdminStatus()
@@ -80,9 +77,8 @@
 </script>
 
 <template>
-  <div>
-    <AdminPageHeader
-      eyebrow="Gestión"
+  <section id="datos-de-cobro" class="mt-10 scroll-mt-6">
+    <AdminSectionHeader
       title="Datos de cobro"
       description="Banco, cuenta y teléfono que irán en tus cuentas de cobro. Son privados: solo los ves tú con tu sesión y no aparecen en el sitio."
     />
@@ -153,5 +149,5 @@
         </AdminButton>
       </div>
     </form>
-  </div>
+  </section>
 </template>

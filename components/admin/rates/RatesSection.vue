@@ -6,7 +6,7 @@
   import AdminEmptyState from '~/components/admin/AdminEmptyState.vue'
   import AdminInput from '~/components/admin/AdminInput.vue'
   import AdminNotice from '~/components/admin/AdminNotice.vue'
-  import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
+  import AdminSectionHeader from '~/components/admin/AdminSectionHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
   import { toAdminApiError } from '~/utils/adminApiError'
   import {
@@ -16,9 +16,6 @@
     type RateRecord
   } from '~/utils/admin/rates'
   import { listAllAdminPages } from '~/utils/admin/pagination'
-
-  definePageMeta({ layout: 'admin' })
-  useSeoMeta({ title: 'Tarifas | Panel', robots: 'noindex, nofollow' })
 
   const api = useAdminRates()
   const { status, announce } = useAdminStatus()
@@ -90,11 +87,10 @@
 </script>
 
 <template>
-  <div>
-    <AdminPageHeader
-      eyebrow="Panel privado"
+  <section id="tarifas" class="mt-10 scroll-mt-6">
+    <AdminSectionHeader
       title="Tarifas"
-      description="El valor de tu hora por tipo de servicio. Las tarifas son privadas; los acuerdos de trabajo están en Políticas."
+      description="El valor de tu hora por tipo de servicio. Las tarifas son privadas; los acuerdos de trabajo están en Ajustes del sitio."
     >
       <template #actions>
         <AdminButton variant="primary" @click="openForm()">
@@ -102,7 +98,7 @@
           Nueva tarifa
         </AdminButton>
       </template>
-    </AdminPageHeader>
+    </AdminSectionHeader>
 
     <AdminNotice :message="status" />
     <AdminSkeleton v-if="loading" :rows="3" height-class="h-16" label="Cargando las tarifas…" />
@@ -203,5 +199,5 @@
       La tarifa «{{ removal.item?.service }}» se eliminará. Los proyectos conservan la tarifa que ya
       tienen registrada.
     </AdminConfirmDialog>
-  </div>
+  </section>
 </template>

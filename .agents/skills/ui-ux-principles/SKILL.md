@@ -28,6 +28,7 @@ Solo estos valores de Tailwind: `1`(4) `1.5`(6) `2`(8) `3`(12) `4`(16) `5`(20) `
 ## 2. Tamaño de controles
 
 - **Alto táctil mínimo 44 px (`min-h-11`)** para botones, campos, selects, píldoras de filtro, ítems de menú y botones de icono (`min-w-11`).
+  - Excepción pedida por el autor (2-dic-2026): en el panel, desde `md` los campos y los botones miden **40 px** (`md:min-h-10`) con relleno más corto (`md:px-2.5 md:py-2` en campos); en móvil siguen en 44 px. Campos y botones de una misma fila mantienen la misma altura.
 - **Controles en la misma fila tienen la misma altura** (campo + botón = 44 px). Un campo `py-2.5` con `text-sm` mide ≈ 42 px: debe subirse a `min-h-11`.
 - Iconos: **20 px** dentro de botones y menú, **22 px** en acciones de icono solas, **18 px** en enlaces de texto. Siempre `aria-hidden` si acompañan texto.
 - Anchos: campo de búsqueda/filtro `sm:w-72` (288 px); diálogo `min(40rem, 100vw − 2rem)`; formulario de acceso `max-w-md` (448 px); lectura larga `max-w-2xl`/`max-w-prose` (60–75 caracteres por línea).
