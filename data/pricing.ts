@@ -25,6 +25,10 @@ export const pricingTerms = (settings: SiteSettings = DEFAULT_SITE_SETTINGS): Pr
     text: 'Cubre lo que describe cada tarjeta: una sesión, un diagnóstico, un repositorio revisado o el descubrimiento de un proyecto. Si lo que necesitas es más grande, te lo digo antes y te confirmo el valor por escrito antes de empezar.'
   },
   {
+    title: 'Primera conversación y consultoría',
+    text: 'La primera conversación es gratis y dura entre 15 y 30 minutos. Si después necesitas un análisis a fondo, una estrategia o una propuesta, eso es consultoría y se paga aunque decidas no avanzar. Te digo el valor por escrito antes de empezar.'
+  },
+  {
     title: 'El dólar es la referencia',
     text: 'Los precios están en USD. Puedes pagar en pesos colombianos, convertidos a la TRM oficial del día en que pagas.'
   },

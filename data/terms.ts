@@ -55,9 +55,10 @@ export const getTermsSections = (
       items: [
         ...(settings.freeFirstConsultation
           ? [
-              'La primera consulta es sin costo y no genera ninguna obligación para ninguna de las partes.'
+              'La primera consulta es sin costo, dura entre 15 y 30 minutos y no genera ninguna obligación para ninguna de las partes.'
             ]
           : []),
+        'Si después de esa primera conversación necesitas un análisis más a fondo, una estrategia o una propuesta, ese trabajo es consultoría y se paga, aunque decidas no avanzar con el proyecto o hacerlo con otra persona. Te digo el valor por escrito antes de empezar y no cobro nada que no hayas aceptado.',
         `Procuro responder en menos de ${settings.responseHours} horas hábiles, sin que esto sea una garantía.`,
         'Los cambios de alcance se acuerdan por escrito antes de ejecutarse.'
       ]
