@@ -9,7 +9,6 @@
   import AdminNotice from '~/components/admin/AdminNotice.vue'
   import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
-  import RatesSection from '~/components/admin/rates/RatesSection.vue'
   import { toAdminApiError } from '~/utils/adminApiError'
   import {
     OFFER_DURATION_MAX,
@@ -29,7 +28,7 @@
   import { formatCop, formatUsd } from '~/utils/pricing'
 
   definePageMeta({ layout: 'admin' })
-  useSeoMeta({ title: 'Precios | Panel', robots: 'noindex, nofollow' })
+  useSeoMeta({ title: 'Ofertas | Panel', robots: 'noindex, nofollow' })
 
   const api = useAdminApi()
   const { status, announce } = useAdminStatus()
@@ -181,8 +180,8 @@
 <template>
   <div>
     <AdminPageHeader
-      title="Precios"
-      description="Tus servicios con precio «desde», que se muestran en Cómo cobro (/como-cobro), y más abajo el valor de tu hora por servicio, que es privado."
+      title="Ofertas"
+      description="Tus servicios con precio «desde», que se muestran en Cómo cobro (/como-cobro). El precio de lanzamiento solo se ve mientras esté encendido."
     >
       <template #actions>
         <AdminButton v-if="offers.length" variant="primary" @click="openForm(null)">
@@ -485,7 +484,5 @@
         .
       </p>
     </AdminConfirmDialog>
-
-    <RatesSection />
   </div>
 </template>
