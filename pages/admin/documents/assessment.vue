@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import AdminButton from '~/components/admin/AdminButton.vue'
+  import AdminConfirmDialog from '~/components/admin/AdminConfirmDialog.vue'
   import AdminNotice from '~/components/admin/AdminNotice.vue'
   import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
@@ -15,6 +16,7 @@
     buildPayload,
     emptyAssessment,
     formFromPayload,
+    payloadLimitError,
     stepErrors,
     type AssessmentForm
   } from '~/utils/admin/assessment'
@@ -120,7 +122,17 @@
 
   // --- Importar
   const importOpen = ref(false)
+  const pendingImport = ref<AssessmentForm | null>(null)
   const onImported = (imported: AssessmentForm) => {
+    // Con cambios sin guardar se pide confirmación y el diálogo de importar sigue abierto.
+    if (isDirty.value) {
+      pendingImport.value = imported
+      return
+    }
+    applyImport(imported)
+  }
+  const applyImport = (imported: AssessmentForm) => {
+    pendingImport.value = null
     form.value = { ...imported, trm: imported.trm || String(data.value?.trm || '') }
     clientId.value = NO_LINK
     importOpen.value = false
@@ -141,6 +153,11 @@
         errors.value = found
         return focusError()
       }
+    }
+    const limitError = payloadLimitError(form.value)
+    if (limitError) {
+      saveError.value = limitError
+      return
     }
     isSaving.value = true
     const body = {
@@ -279,6 +296,15 @@
       </form>
     </template>
 
+    <AdminConfirmDialog
+      :open="!!pendingImport"
+      title="Reemplazar lo escrito"
+      confirm-label="Reemplazar"
+      @confirm="pendingImport && applyImport(pendingImport)"
+      @close="pendingImport = null"
+    >
+      <p>El JSON importado reemplaza todo lo que escribiste y no se puede deshacer.</p>
+    </AdminConfirmDialog>
     <AssessmentImportDialog :open="importOpen" @close="importOpen = false" @imported="onImported" />
   </div>
 </template>

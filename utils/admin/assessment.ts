@@ -207,11 +207,20 @@ export const emptyAssessment = (): AssessmentForm => ({
   ...defaultTermFields()
 })
 
-/** Acepta «1.500.000», «25,5» o «25.5». Vacío o no numérico = 0. */
+/**
+ * Dinero (valor total, TRM): «1.500.000», «4.123,45» o «25.5». El punto solo es separador de miles si no
+ * empieza por 0 y cada grupo tiene tres cifras; con coma, los puntos son siempre de miles.
+ */
 export const parseAmount = (text: string): number => {
   const clean = text.trim().replace(/\s/g, '')
-  const plain = /^\d{1,3}(\.\d{3})+$/.test(clean) ? clean.replace(/\./g, '') : clean
-  const value = Number(plain.replace(',', '.'))
+  const thousands = clean.includes(',') || /^[1-9]\d{0,2}(\.\d{3})+$/.test(clean)
+  const value = Number((thousands ? clean.replace(/\./g, '') : clean).replace(',', '.'))
+  return Number.isFinite(value) && value > 0 ? value : 0
+}
+
+/** Cantidades con decimales (horas, semanas, porcentajes, días, tarifas): el punto y la coma son decimales. */
+export const parseNumber = (text: string): number => {
+  const value = Number(text.trim().replace(/\s/g, '').replace(',', '.'))
   return Number.isFinite(value) && value > 0 ? value : 0
 }
 
@@ -233,7 +242,7 @@ export type Estimate = {
 export const estimate = (form: AssessmentForm): Estimate => {
   const sum = (pick: (_module: ModuleForm) => string[]) =>
     form.modules.reduce(
-      (total, module) => total + pick(module).reduce((sub, text) => sub + parseAmount(text), 0),
+      (total, module) => total + pick(module).reduce((sub, text) => sub + parseNumber(text), 0),
       0
     )
   const ownHours = sum(module => [module.leadHours])
@@ -243,8 +252,8 @@ export const estimate = (form: AssessmentForm): Estimate => {
   const exchange = inCop ? parseAmount(form.trm) : 1
   const round = (value: number) => (inCop ? Math.round(value / 1000) * 1000 : Math.round(value))
 
-  const rate = parseAmount(form.hourlyRateUsd)
-  const supportRate = parseAmount(form.supportCostUsd)
+  const rate = parseNumber(form.hourlyRateUsd)
+  const supportRate = parseNumber(form.supportCostUsd)
   const suggestedPrice =
     rate && exchange ? round((ownHours + supportHours) * rate * exchange) : null
   const supportCost =
@@ -292,12 +301,14 @@ export const stepErrors = (form: AssessmentForm, step: number): Record<string, s
   }
   if (step === 2) {
     if (!parseAmount(form.price)) errors.price = 'Escribe el valor total de la propuesta.'
-    if (!parseAmount(form.weeks)) errors.weeks = 'Escribe las semanas estimadas.'
-    const total = form.milestones.reduce((sum, item) => sum + parseAmount(item.percentage), 0)
-    if (!parseAmount(form.validityDays)) {
+    if (!parseNumber(form.weeks)) errors.weeks = 'Escribe las semanas estimadas.'
+    const total = form.milestones.reduce((sum, item) => sum + parseNumber(item.percentage), 0)
+    if (!parseNumber(form.validityDays)) {
       errors.validityDays = 'Escribe cuántos días vale la propuesta.'
     }
-    if (total !== 100) errors.milestones = `Los hitos deben sumar 100 % (hoy suman ${total} %).`
+    if (Math.abs(total - 100) > 0.001) {
+      errors.milestones = `Los hitos deben sumar 100 % (hoy suman ${Math.round(total * 1000) / 1000} %).`
+    }
   }
   return errors
 }
@@ -306,7 +317,7 @@ export const buildPayload = (form: AssessmentForm) => {
   const price = parseAmount(form.price)
   const amounts = milestoneAmounts(
     price,
-    form.milestones.map(item => parseAmount(item.percentage))
+    form.milestones.map(item => parseNumber(item.percentage))
   )
   return {
     version: 1,
@@ -329,10 +340,10 @@ export const buildPayload = (form: AssessmentForm) => {
       complexity: module.complexity,
       deliverables: linesFrom(module.deliverables),
       internalHoursByRole: {
-        leadSoftwareEngineer: parseAmount(module.leadHours),
-        uiUxDesigner: parseAmount(module.designHours),
-        supportDeveloper: parseAmount(module.supportHours),
-        qaSpecialist: parseAmount(module.qaHours)
+        leadSoftwareEngineer: parseNumber(module.leadHours),
+        uiUxDesigner: parseNumber(module.designHours),
+        supportDeveloper: parseNumber(module.supportHours),
+        qaSpecialist: parseNumber(module.qaHours)
       }
     })),
     exclusions: [...form.standardExclusions, ...linesFrom(form.extraExclusions)],
@@ -340,19 +351,19 @@ export const buildPayload = (form: AssessmentForm) => {
       .map(item => ({ risk: item.risk.trim(), mitigation: item.mitigation.trim() }))
       .filter(item => item.risk || item.mitigation),
     timelineAndPricing: {
-      estimatedWeeks: parseAmount(form.weeks),
+      estimatedWeeks: parseNumber(form.weeks),
       currency: currencyFor(form.country),
       totalPrice: price,
       paymentMilestones: form.milestones.map((item, index) => ({
         label: item.label.trim(),
-        percentage: parseAmount(item.percentage),
+        percentage: parseNumber(item.percentage),
         amount: amounts[index]!
       }))
     },
     terms: {
-      validityDays: parseAmount(form.validityDays),
-      warrantyDays: parseAmount(form.warrantyDays),
-      approvalDays: parseAmount(form.approvalDays),
+      validityDays: parseNumber(form.validityDays),
+      warrantyDays: parseNumber(form.warrantyDays),
+      approvalDays: parseNumber(form.approvalDays),
       finalDeliverables: linesFrom(form.finalDeliverables),
       vatNote: form.showVatNote ? VAT_NOTE : ''
     },
@@ -362,8 +373,8 @@ export const buildPayload = (form: AssessmentForm) => {
       requiresThirdPartyLicenses: form.requiresLicenses
     },
     internalEstimation: {
-      hourlyRateUsd: parseAmount(form.hourlyRateUsd),
-      supportHourlyCostUsd: parseAmount(form.supportCostUsd),
+      hourlyRateUsd: parseNumber(form.hourlyRateUsd),
+      supportHourlyCostUsd: parseNumber(form.supportCostUsd),
       trm: parseAmount(form.trm)
     }
   }
@@ -379,7 +390,7 @@ export const assessmentPayloadSchema = z.object({
     name: text(150),
     company: text(150),
     country: z.enum(['CO', 'INT']).default('CO'),
-    email: text(150)
+    email: text(254)
   }),
   projectSummary: z.object({
     title: text(150),
@@ -441,6 +452,14 @@ export const assessmentPayloadSchema = z.object({
     .object({ hourlyRateUsd: amount, supportHourlyCostUsd: amount, trm: amount })
     .prefault({})
 })
+
+/** Los límites de lectura también se comprueban al guardar: todo borrador guardado se puede reabrir. */
+export const payloadLimitError = (form: AssessmentForm): string => {
+  const result = assessmentPayloadSchema.safeParse(buildPayload(form))
+  if (result.success) return ''
+  const path = result.error.issues[0]!.path.join(' › ')
+  return `Revisa «${path}»: el texto es demasiado largo o hay demasiados elementos.`
+}
 
 const optional = (value: number) => (value ? String(value) : '')
 
