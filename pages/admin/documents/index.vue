@@ -8,6 +8,7 @@
   import DocumentCard from '~/components/admin/documents/DocumentCard.vue'
   import DocumentFormDialog from '~/components/admin/documents/DocumentFormDialog.vue'
   import DocumentVoidDialog from '~/components/admin/documents/DocumentVoidDialog.vue'
+  import PaymentProfileSection from '~/components/admin/payment/PaymentProfileSection.vue'
   import ProjectFormDialog from '~/components/admin/projects/ProjectFormDialog.vue'
   import { projectPrefill } from '~/utils/admin/assessment'
   import { toAdminApiError } from '~/utils/adminApiError'
@@ -259,5 +260,7 @@
         . Esta acción no se puede deshacer.
       </p>
     </AdminConfirmDialog>
+
+    <PaymentProfileSection />
   </div>
 </template>

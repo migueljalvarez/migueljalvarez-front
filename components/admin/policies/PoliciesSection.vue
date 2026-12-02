@@ -7,7 +7,7 @@
   import AdminEmptyState from '~/components/admin/AdminEmptyState.vue'
   import AdminInput from '~/components/admin/AdminInput.vue'
   import AdminNotice from '~/components/admin/AdminNotice.vue'
-  import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
+  import AdminSectionHeader from '~/components/admin/AdminSectionHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
   import { toAdminApiError } from '~/utils/adminApiError'
   import {
@@ -18,9 +18,6 @@
     policyFormSchema,
     type PolicyRecord
   } from '~/utils/admin/siteContent'
-
-  definePageMeta({ layout: 'admin' })
-  useSeoMeta({ title: 'Políticas | Panel', robots: 'noindex, nofollow' })
 
   const api = useAdminApi()
   const { status, announce } = useAdminStatus()
@@ -119,9 +116,8 @@
 </script>
 
 <template>
-  <div>
-    <AdminPageHeader
-      eyebrow="Contenido del sitio"
+  <section id="politicas" class="mt-10 scroll-mt-6">
+    <AdminSectionHeader
       title="Políticas"
       description="Tus acuerdos de trabajo: cómo cobras, entregas y te comunicas. Las públicas se muestran en la página Cómo trabajo del sitio (/como-trabajo); las privadas solo las ves tú aquí."
     >
@@ -131,7 +127,7 @@
           Nueva política
         </AdminButton>
       </template>
-    </AdminPageHeader>
+    </AdminSectionHeader>
 
     <AdminNotice tone="success" :message="status" />
 
@@ -275,5 +271,5 @@
         .
       </p>
     </AdminConfirmDialog>
-  </div>
+  </section>
 </template>

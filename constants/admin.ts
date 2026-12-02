@@ -49,44 +49,19 @@ export const ADMIN_NAV: AdminNavItem[] = [
     planned: []
   },
   {
-    label: 'Comentarios',
-    to: '/admin/feedback',
-    icon: 'mdi:message-text-outline',
-    group: 'management',
-    summary:
-      'Lo que escriben los usuarios de la app Mi Despensa: ideas, problemas y otros comentarios.',
-    planned: []
-  },
-  {
-    label: 'Redes sociales',
-    to: '/admin/social-links',
-    icon: 'mdi:share-variant-outline',
-    group: 'content',
-    summary: 'Los enlaces del encabezado y del contacto, en el orden que quieras.',
-    planned: []
-  },
-  {
-    label: 'Políticas',
-    to: '/admin/policies',
-    icon: 'mdi:file-document-edit-outline',
-    group: 'content',
-    summary: 'Tus acuerdos de trabajo: los públicos se muestran en Cómo trabajo.',
-    planned: []
-  },
-  {
-    label: 'Ofertas',
+    label: 'Precios',
     to: '/admin/offers',
     icon: 'mdi:tag-text-outline',
     group: 'content',
-    summary: 'Tus servicios con precio «desde» en USD y el precio de lanzamiento, para Cómo cobro.',
+    summary: 'Tus servicios con precio «desde» para Cómo cobro y el valor de tu hora por servicio.',
     planned: []
   },
   {
-    label: 'Parámetros',
+    label: 'Ajustes del sitio',
     to: '/admin/settings',
     icon: 'mdi:tune-variant',
     group: 'content',
-    summary: 'Plazos, anticipo e interruptores que el sitio muestra en sus textos.',
+    summary: 'Plazos, anticipo e interruptores, redes sociales y acuerdos de trabajo.',
     planned: []
   },
   {
@@ -101,6 +76,15 @@ export const ADMIN_NAV: AdminNavItem[] = [
       'Aprobar, rechazar o editar (conservando el texto original)',
       'Publicar solo los aprobados en la web'
     ]
+  },
+  {
+    label: 'Comentarios',
+    to: '/admin/feedback',
+    icon: 'mdi:message-text-outline',
+    group: 'management',
+    summary:
+      'Lo que escriben los usuarios de la app Mi Despensa: ideas, problemas y otros comentarios.',
+    planned: []
   },
   {
     label: 'Leads',
@@ -130,19 +114,11 @@ export const ADMIN_NAV: AdminNavItem[] = [
     ]
   },
   {
-    label: 'Datos de cobro',
-    to: '/admin/payment',
-    icon: 'mdi:bank-outline',
-    group: 'management',
-    summary: 'Banco, cuenta y teléfono para tus cuentas de cobro. Son privados.',
-    planned: []
-  },
-  {
     label: 'Documentos',
     to: '/admin/documents',
     icon: 'mdi:file-sign',
     group: 'management',
-    summary: 'Contratos, cuentas de cobro y actas, con su consecutivo.',
+    summary: 'Contratos, cuentas de cobro y actas con su consecutivo, y tus datos de cobro.',
     planned: []
   },
   {
@@ -156,17 +132,6 @@ export const ADMIN_NAV: AdminNavItem[] = [
       'Asignación a proyectos con horas pactadas',
       'Registro de horas y saldo por pagar',
       'Pagos con la TRM del día guardada'
-    ]
-  },
-  {
-    label: 'Tarifas',
-    to: '/admin/rates',
-    icon: 'mdi:cash-multiple',
-    group: 'management',
-    summary: 'El valor de tu hora por tipo de servicio, siempre en USD.',
-    planned: [
-      'Tarifas por tipo de servicio (siempre en USD)',
-      'Decidir qué se muestra en público y qué es interno'
     ]
   },
   {

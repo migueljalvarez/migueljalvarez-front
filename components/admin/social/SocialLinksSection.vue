@@ -4,7 +4,7 @@
   import AdminConfirmDialog from '~/components/admin/AdminConfirmDialog.vue'
   import AdminEmptyState from '~/components/admin/AdminEmptyState.vue'
   import AdminNotice from '~/components/admin/AdminNotice.vue'
-  import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
+  import AdminSectionHeader from '~/components/admin/AdminSectionHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
   import SocialLinkRow from '~/components/admin/social/SocialLinkRow.vue'
   import { toAdminApiError } from '~/utils/adminApiError'
@@ -21,9 +21,6 @@
     type SocialLinkDraft,
     type SocialLinkRecord
   } from '~/utils/admin/siteContent'
-
-  definePageMeta({ layout: 'admin' })
-  useSeoMeta({ title: 'Redes sociales | Panel', robots: 'noindex, nofollow' })
 
   const api = useAdminApi()
   const { status, announce } = useAdminStatus()
@@ -186,9 +183,8 @@
 </script>
 
 <template>
-  <div>
-    <AdminPageHeader
-      eyebrow="Contenido del sitio"
+  <section id="redes-sociales" class="mt-10 scroll-mt-6">
+    <AdminSectionHeader
       title="Redes sociales"
       description="Los enlaces que el sitio muestra en el encabezado y en la sección de contacto. De arriba hacia abajo es el orden en que aparecen."
     />
@@ -305,5 +301,5 @@
         pierden.
       </p>
     </AdminConfirmDialog>
-  </div>
+  </section>
 </template>

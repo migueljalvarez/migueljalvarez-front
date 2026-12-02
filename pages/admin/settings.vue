@@ -4,6 +4,8 @@
   import AdminNotice from '~/components/admin/AdminNotice.vue'
   import AdminPageHeader from '~/components/admin/AdminPageHeader.vue'
   import AdminSkeleton from '~/components/admin/AdminSkeleton.vue'
+  import PoliciesSection from '~/components/admin/policies/PoliciesSection.vue'
+  import SocialLinksSection from '~/components/admin/social/SocialLinksSection.vue'
   import { toAdminApiError } from '~/utils/adminApiError'
   import {
     buildSettingsPayload,
@@ -15,7 +17,7 @@
   } from '~/utils/admin/siteSettings'
 
   definePageMeta({ layout: 'admin' })
-  useSeoMeta({ title: 'Parámetros | Panel', robots: 'noindex, nofollow' })
+  useSeoMeta({ title: 'Ajustes del sitio | Panel', robots: 'noindex, nofollow' })
 
   const api = useAdminApi()
   const { status, announce } = useAdminStatus()
@@ -81,8 +83,8 @@
   <div>
     <AdminPageHeader
       eyebrow="Contenido del sitio"
-      title="Parámetros"
-      description="Plazos, anticipo e interruptores que el sitio muestra en sus textos. Se cambian aquí una sola vez, en vez de repetirlos escritos en cada página."
+      title="Ajustes del sitio"
+      description="Plazos, anticipo e interruptores que el sitio muestra en sus textos, sus redes sociales y tus acuerdos de trabajo. Se cambian aquí una sola vez."
     />
 
     <AdminNotice :message="status" />
@@ -140,5 +142,8 @@
         </AdminButton>
       </div>
     </form>
+
+    <SocialLinksSection />
+    <PoliciesSection />
   </div>
 </template>
