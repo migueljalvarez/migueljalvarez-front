@@ -44,7 +44,7 @@
   <component
     :is="tag"
     v-bind="attrs"
-    class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-60"
+    class="inline-flex min-h-11 items-center md:min-h-10 justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-60"
     :class="classes"
   >
     <span v-if="loadingLabel" class="grid">
