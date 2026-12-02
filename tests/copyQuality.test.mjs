@@ -108,7 +108,7 @@ test('un mismo texto largo no se escribe dos veces (salvo el título de la guía
 
 test('ningún texto fijo lleva un correo, teléfono o dominio de ejemplo', () => {
   assert.equal(
-    count(/example\.(?:com|org|net)/g),
+    count(/@(?:example|ejemplo)\.|example\.(?:com|org|net)|\.(?:test|invalid)/g),
     0,
     'hay un correo o dominio de ejemplo en los textos'
   )

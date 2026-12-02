@@ -10,7 +10,6 @@ import {
 } from '~/utils/legalHolder'
 
 export const PRIVACY_UPDATED_AT = '2026-12-02'
-// Correo de respaldo (ejemplo): el real sale de NUXT_PUBLIC_LEGAL_EMAIL y nunca se escribe en el repositorio público.
 
 export type PrivacySection = LegalSection
 
