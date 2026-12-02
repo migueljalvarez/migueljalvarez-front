@@ -1,4 +1,4 @@
-import { AdminApiError, toAdminApiError } from '~/utils/adminApiError'
+import { toAdminApiError } from '~/utils/adminApiError'
 
 type Query = Record<string, string | number | boolean | undefined>
 
@@ -43,5 +43,3 @@ export const useAdminApi = () => {
     del: <T = void>(path: string) => request<T>('DELETE', path)
   }
 }
-
-export { AdminApiError }
