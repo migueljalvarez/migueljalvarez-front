@@ -1,4 +1,5 @@
 import type { PricingTerm, ServiceOfferView } from '~/types/pricing'
+import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '../utils/siteSettings.ts'
 
 /**
  * Copy de `/como-cobro`. Los PRECIOS no viven aquí: se gestionan en el panel (módulo Ofertas) y llegan por
@@ -17,8 +18,8 @@ export const PRICING_COPY = {
   ctaText: 'Dime tu caso y te digo cuál encaja, o si no necesitas ninguno todavía.'
 }
 
-/** Condiciones de cobro (texto fijo de marca; los montos cambian en el panel, estas condiciones casi nunca). */
-export const PRICING_TERMS: PricingTerm[] = [
+/** Condiciones de cobro en dólares (texto fijo de marca; el anticipo viene de los parámetros del sitio). */
+export const pricingTerms = (settings: SiteSettings = DEFAULT_SITE_SETTINGS): PricingTerm[] => [
   {
     title: 'Precio «desde»',
     text: 'Es un punto de partida: el valor final depende del tamaño y la complejidad de lo que necesites, y te lo confirmo por escrito antes de empezar.'
@@ -29,7 +30,7 @@ export const PRICING_TERMS: PricingTerm[] = [
   },
   {
     title: 'Anticipo',
-    text: 'En los servicios para empezar pido el 50 % del valor en dólares antes de comenzar y el resto al entregar. Si pagas en pesos, cada pago se convierte a la TRM de ese día.'
+    text: `En los servicios para empezar pido el ${settings.depositPercent} % del valor en dólares antes de comenzar y el resto al entregar. Si pagas en pesos, cada pago se convierte a la TRM de ese día.`
   },
   {
     title: 'Proyectos de desarrollo',
@@ -45,21 +46,26 @@ export const PRICING_COP_NOTICE =
   'Precios en pesos colombianos (COP). El equivalente en dólares (USD) es solo de referencia, calculado con la TRM de la fecha indicada en cada precio según la Superintendencia Financiera; el cobro se hace en pesos al precio en COP de la propuesta aceptada. El valor definitivo consta en la propuesta.'
 
 /** Condiciones de cobro cuando las ofertas están en pesos (sustituyen a las que hablan del dólar). */
-export const PRICING_TERMS_COP: PricingTerm[] = PRICING_TERMS.map(term => {
-  if (term.title === 'El dólar es la referencia') {
-    return {
-      title: 'Precios en pesos',
-      text: 'Los precios están en pesos colombianos (COP). El dólar es solo una referencia: el cobro se hace en pesos al precio de la propuesta aceptada, sin conversión posterior.'
+export const pricingTermsCop = (settings: SiteSettings = DEFAULT_SITE_SETTINGS): PricingTerm[] =>
+  pricingTerms(settings).map(term => {
+    if (term.title === 'El dólar es la referencia') {
+      return {
+        title: 'Precios en pesos',
+        text: 'Los precios están en pesos colombianos (COP). El dólar es solo una referencia: el cobro se hace en pesos al precio de la propuesta aceptada, sin conversión posterior.'
+      }
     }
-  }
-  if (term.title === 'Anticipo') {
-    return {
-      title: 'Anticipo',
-      text: 'En los servicios para empezar pido el 50 % del valor antes de comenzar y el resto al entregar, en pesos.'
+    if (term.title === 'Anticipo') {
+      return {
+        title: 'Anticipo',
+        text: `En los servicios para empezar pido el ${settings.depositPercent} % del valor antes de comenzar y el resto al entregar, en pesos.`
+      }
     }
-  }
-  return term
-})
+    return term
+  })
+
+/** Con los parámetros por defecto: lo que usan las pruebas y el respaldo. */
+export const PRICING_TERMS = pricingTerms()
+export const PRICING_TERMS_COP = pricingTermsCop()
 
 export const PRICING_FALLBACK_OFFERS: ServiceOfferView[] = [
   {

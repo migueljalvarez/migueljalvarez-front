@@ -13,7 +13,8 @@
   })
 
   const { holder } = await useLegalHolder()
-  const sections = computed(() => getTermsSections(holder.value))
+  const { settings } = useSiteSettings()
+  const sections = computed(() => getTermsSections(holder.value, settings.value))
 </script>
 
 <template>

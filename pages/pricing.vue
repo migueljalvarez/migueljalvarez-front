@@ -1,8 +1,9 @@
 <script setup lang="ts">
   import PricingContent from '~/components/templates/Pricing/PricingContent.vue'
-  import { PRICING_TERMS, PRICING_TERMS_COP } from '~/data/pricing'
+  import { pricingTerms, pricingTermsCop } from '~/data/pricing'
 
   const { offers } = await useServiceOffers()
+  const { settings } = useSiteSettings()
 
   definePageMeta({ path: '/como-cobro' })
 
@@ -20,7 +21,9 @@
     <PricingContent
       :offers="offers"
       :terms="
-        offers.some(offer => offer.priceFromCop !== undefined) ? PRICING_TERMS_COP : PRICING_TERMS
+        offers.some(offer => offer.priceFromCop !== undefined)
+          ? pricingTermsCop(settings)
+          : pricingTerms(settings)
       "
     />
   </div>
