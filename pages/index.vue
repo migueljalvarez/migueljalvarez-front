@@ -38,7 +38,7 @@
               name: 'Miguel Álvarez',
               jobTitle: 'Desarrollador de software',
               url: useSiteUrl(),
-              image: `${useSiteUrl()}/og-image.jpg`,
+              image: `${useSiteUrl()}/og-image-v2.jpg`,
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Medellín',
