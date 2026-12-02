@@ -16,6 +16,7 @@ import {
   type ApiSocialLink,
   type PolicyBlock
 } from '~/utils/publicContent'
+import { normalizeSiteSettings, type SiteSettings } from '~/utils/siteSettings'
 import { createPublicApiClient } from './publicApiClient'
 
 /**
@@ -71,3 +72,7 @@ export const getAbout = async (): Promise<AboutContent> => {
   const about = mapApiAbout(await apiClient().get<unknown>('/api/about'))
   return about ?? { ...ABOUT_FALLBACK, stats: ABOUT_FALLBACK.stats.map(item => ({ ...item })) }
 }
+
+/** Parámetros del sitio (plazos, anticipo, interruptores) de la API; si falla o es inválido, los valores por defecto. */
+export const getSiteSettings = async (): Promise<SiteSettings> =>
+  normalizeSiteSettings(await apiClient().get<unknown>('/api/site-settings'))

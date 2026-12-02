@@ -5,6 +5,7 @@
   import { LegalFooter, Section } from '~/components/organisms'
 
   import {
+    contactBenefits,
     HOME_COPY,
     REGEX_COMMON,
     REGEX_EMAIL,
@@ -17,6 +18,7 @@
     title?: string
   }>()
   const { socials } = useSocialMedia()
+  const { settings } = useSiteSettings()
   // Contact Form
   const subjectOptions = HOME_COPY.contact.form.subjects
 
@@ -123,7 +125,7 @@
               {{ WHATSAPP_CTA_LABEL }}
             </Button>
 
-            <CheckList :items="HOME_COPY.contact.benefits" tone="dark" class="py-4" />
+            <CheckList :items="contactBenefits(settings)" tone="dark" class="py-4" />
 
             <div class="flex gap-3">
               <SocialMedia

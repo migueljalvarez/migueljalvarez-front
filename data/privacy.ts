@@ -1,6 +1,7 @@
 // Política de tratamiento de datos personales (Ley 1581 de 2012 y Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015).
 // BORRADOR: debe ser revisado por una persona con conocimiento legal antes de publicarse.
 import type { LegalSection } from '~/types/legal'
+import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '~/utils/siteSettings'
 import {
   cityWithCountry,
   contactChannel,
@@ -23,7 +24,10 @@ const buildResponsibleParagraph = (holder: LegalHolder) => {
   return `${who}, con domicilio en ${where}, es el responsable del tratamiento de los datos personales que recibe a través de este sitio web (migueljalvarez.com).`
 }
 
-export const getPrivacySections = (holder: LegalHolder): PrivacySection[] => {
+export const getPrivacySections = (
+  holder: LegalHolder,
+  settings: SiteSettings = DEFAULT_SITE_SETTINGS
+): PrivacySection[] => {
   const channel = contactChannel(holder)
   const contactDetails = legalContactSentence(holder)
   return [
@@ -136,7 +140,7 @@ export const getPrivacySections = (holder: LegalHolder): PrivacySection[] => {
       title: 'Cómo ejercer tus derechos',
       paragraphs: [
         `Envía tu consulta o reclamo ${channel.sendTo} indicando tu nombre, el correo con el que me escribiste y lo que solicitas. En un reclamo indica además qué hechos lo motivan y adjunta los documentos que quieras hacer valer.`,
-        'Responderé las consultas en un máximo de 10 días hábiles y los reclamos en un máximo de 15. Si no puedo hacerlo en ese plazo, te lo avisaré antes de que venza, te diré el motivo y te daré una nueva fecha, que no pasará de 5 días hábiles más si es una consulta, o de 8 días hábiles más si es un reclamo. Si tu reclamo llega incompleto, te pediré lo que falta.'
+        `Responderé las consultas en un máximo de ${settings.queryDays} días hábiles y los reclamos en un máximo de ${settings.claimDays}. Si no puedo hacerlo en ese plazo, te lo avisaré antes de que venza, te diré el motivo y te daré una nueva fecha, que no pasará de ${settings.queryExtensionDays} días hábiles más si es una consulta, o de ${settings.claimExtensionDays} días hábiles más si es un reclamo. Si tu reclamo llega incompleto, te pediré lo que falta.`
       ]
     },
     {
