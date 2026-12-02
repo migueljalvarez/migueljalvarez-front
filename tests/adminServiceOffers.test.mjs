@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  describeTrmSync,
   includesFromText,
   nextOfferOrder,
   offerFormDefaults,
@@ -184,4 +185,35 @@ test('en dólares se limpian los campos de pesos al guardar', () => {
   assert.equal(ok.priceFromCop, null)
   assert.equal(ok.trmReference, null)
   assert.equal(ok.priceFromUsd, 250)
+})
+
+const trm = overrides => ({
+  dryRun: true,
+  outcome: 'unchanged',
+  threshold: 0.05,
+  official: { value: 3490.6, date: '2026-12-02' },
+  stored: { value: 3495.77, date: '2026-12-01' },
+  diffPercent: 0.15,
+  offers: 4,
+  ...overrides
+})
+
+test('describeTrmSync explica cada resultado y solo ofrece actualizar cuando habría cambio', () => {
+  const same = describeTrmSync(trm())
+  assert.equal(same.canApply, false)
+  assert.match(same.text, /bajo el 5 %/)
+
+  const change = describeTrmSync(trm({ outcome: 'updated', diffPercent: 6.2 }))
+  assert.equal(change.canApply, true)
+  assert.match(change.text, /4 ofertas/)
+
+  const done = describeTrmSync(trm({ outcome: 'updated', dryRun: false, offers: 1 }))
+  assert.equal(done.canApply, false)
+  assert.match(done.text, /actualizada a .* en 1 oferta\./)
+
+  const failed = describeTrmSync(trm({ outcome: 'failed', official: null, stored: null }))
+  assert.equal(failed.tone, 'error')
+  assert.equal(failed.canApply, false)
+
+  assert.equal(describeTrmSync(trm({ outcome: 'no-offers', official: null })).canApply, false)
 })
