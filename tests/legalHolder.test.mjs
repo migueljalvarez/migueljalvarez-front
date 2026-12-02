@@ -4,6 +4,7 @@ import {
   EMPTY_LEGAL_HOLDER,
   isLegalHolderComplete,
   legalHolderSentence,
+  legalContactSentence,
   legalIdText,
   normalizeLegalHolder,
   toPublicLegalHolder
@@ -90,4 +91,27 @@ test('en público solo sale el NIT: el número de una cédula (C.C. o C.E.) nunc
     assert.equal(holder.name, full.name) // el resto de los datos se conserva
     assert.equal(legalHolderSentence(holder), `Este sitio web es operado por ${full.name}.`)
   }
+})
+
+test('dirección y teléfono se muestran solo si están cargados', () => {
+  assert.equal(legalContactSentence(normalizeLegalHolder(full)), '')
+  const both = normalizeLegalHolder({
+    ...full,
+    address: ' Calle 1 # 2-3, Ciudad ',
+    phone: '+57 300 000 0000'
+  })
+  assert.equal(
+    legalContactSentence(both),
+    'Dirección de notificación judicial: Calle 1 # 2-3, Ciudad. Teléfono: +57 300 000 0000.'
+  )
+  assert.equal(
+    legalContactSentence(normalizeLegalHolder({ ...full, phone: '123' })),
+    'Teléfono: 123.'
+  )
+  // La cédula no se publica, pero dirección y teléfono sí se conservan.
+  const pub = toPublicLegalHolder(
+    normalizeLegalHolder({ ...full, idType: 'CE', idNumber: '999', phone: '123' })
+  )
+  assert.equal(pub.idNumber, '')
+  assert.equal(pub.phone, '123')
 })
