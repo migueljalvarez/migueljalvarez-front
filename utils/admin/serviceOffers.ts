@@ -24,6 +24,10 @@ export type ServiceOfferRecord = {
   duration: string
   priceFromUsd: number
   launchPriceFromUsd: number | null
+  priceFromCop: number | null
+  launchPriceFromCop: number | null
+  trmReference: number | null
+  trmReferenceDate: string | null
   launchEnabled: boolean
   launchNote: string
   sortOrder: number
@@ -61,6 +65,31 @@ const priceField = (label: string) =>
       `${label}: entre 1 y ${OFFER_PRICE_MAX}.`
     )
 
+/** Vacío = `null`; con texto, se valida con el campo dado. */
+const optionalField = <T extends z.ZodType>(field: T) =>
+  z
+    .string()
+    .trim()
+    .default('')
+    .transform(value => (value === '' ? null : value))
+    .pipe(z.union([z.null(), field]))
+
+const copField = (label: string) =>
+  z
+    .string()
+    .trim()
+    .regex(/^\d{1,12}$/, `${label}: escribe un número entero de pesos, sin puntos ni símbolos.`)
+    .transform(Number)
+    .refine(value => value >= 1000, `${label}: mínimo COP 1000.`)
+
+/** TRM (COP por USD) con hasta dos decimales; acepta punto o coma. */
+const trmField = z
+  .string()
+  .trim()
+  .regex(/^\d{1,6}([.,]\d{1,2})?$/, 'La TRM es un número, p. ej. 4000 o 3987,52.')
+  .transform(value => Number(value.replace(',', '.')))
+  .refine(value => value > 0, 'La TRM debe ser mayor que 0.')
+
 /** Formulario de oferta. Todo se escribe como texto; sale con números, arreglo y `null` donde corresponda. */
 export const offerFormSchema = z
   .object({
@@ -92,12 +121,20 @@ export const offerFormSchema = z
         `Cada línea admite hasta ${OFFER_INCLUDE_MAX} caracteres.`
       ),
     duration: z.string().trim().max(OFFER_DURATION_MAX, `Máximo ${OFFER_DURATION_MAX} caracteres.`),
-    priceFromUsd: priceField('Precio'),
-    launchPriceFromUsd: z
+    // En dólares solo si no hay precio en pesos; con pesos, el dólar se calcula en la API.
+    priceFromUsd: optionalField(priceField('Precio')),
+    launchPriceFromUsd: optionalField(priceField('Precio de lanzamiento')),
+    priceFromCop: optionalField(copField('Precio en pesos')),
+    launchPriceFromCop: optionalField(copField('Precio de lanzamiento en pesos')),
+    trmReference: optionalField(trmField),
+    trmReferenceDate: z
       .string()
       .trim()
+      .default('')
       .transform(value => (value === '' ? null : value))
-      .pipe(z.union([z.null(), priceField('Precio de lanzamiento')])),
+      .pipe(
+        z.union([z.null(), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Elige la fecha de la TRM.')])
+      ),
     launchEnabled: z.boolean(),
     launchNote: z.string().trim().max(OFFER_NOTE_MAX, `Máximo ${OFFER_NOTE_MAX} caracteres.`),
     sortOrder: z
@@ -108,21 +145,48 @@ export const offerFormSchema = z
     isPublished: z.boolean()
   })
   .superRefine((offer, ctx) => {
+    const issue = (path: string, message: string) =>
+      ctx.addIssue({ code: 'custom', path: [path], message })
+    const inCop = offer.priceFromCop !== null
+    if (inCop) {
+      if (offer.trmReference === null)
+        issue('trmReference', 'Con precio en pesos escribe la TRM de referencia.')
+      if (offer.trmReferenceDate === null)
+        issue('trmReferenceDate', 'Con precio en pesos elige la fecha de la TRM.')
+      if (offer.launchPriceFromCop !== null && offer.launchPriceFromCop >= offer.priceFromCop!) {
+        issue('launchPriceFromCop', 'El precio de lanzamiento debe ser menor que el precio normal.')
+      }
+      if (offer.launchEnabled && offer.launchPriceFromCop === null) {
+        issue('launchPriceFromCop', 'Para activar el lanzamiento escribe su precio.')
+      }
+      return
+    }
+    if (offer.launchPriceFromCop !== null) {
+      issue('launchPriceFromCop', 'El lanzamiento en pesos necesita el precio en pesos.')
+    }
+    if (offer.priceFromUsd === null) {
+      issue('priceFromCop', 'Escribe el precio en pesos (o, si no, el precio en dólares).')
+      return
+    }
     if (offer.launchPriceFromUsd !== null && offer.launchPriceFromUsd >= offer.priceFromUsd) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['launchPriceFromUsd'],
-        message: 'El precio de lanzamiento debe ser menor que el precio normal.'
-      })
+      issue('launchPriceFromUsd', 'El precio de lanzamiento debe ser menor que el precio normal.')
     }
     if (offer.launchEnabled && offer.launchPriceFromUsd === null) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['launchPriceFromUsd'],
-        message: 'Para activar el lanzamiento escribe su precio.'
-      })
+      issue('launchPriceFromUsd', 'Para activar el lanzamiento escribe su precio.')
     }
   })
+  // En pesos, el dólar lo calcula la API: no se envía. En dólares se limpian los campos de pesos.
+  .transform(offer =>
+    offer.priceFromCop !== null
+      ? (({ priceFromUsd: _usd, launchPriceFromUsd: _launchUsd, ...rest }) => rest)(offer)
+      : {
+          ...offer,
+          priceFromCop: null,
+          launchPriceFromCop: null,
+          trmReference: null,
+          trmReferenceDate: null
+        }
+  )
 
 export type OfferFormOutput = z.output<typeof offerFormSchema>
 
@@ -134,14 +198,26 @@ export const nextOfferOrder = (offers: { sortOrder: number }[]) =>
   )
 
 /** Valores iniciales del formulario (todo como texto) para crear o editar. */
-export const offerFormDefaults = (offer: ServiceOfferRecord | null, order: number) => ({
+export const offerFormDefaults = (
+  offer: ServiceOfferRecord | null,
+  order: number,
+  trm?: { copPerUsd: number; rateDate: string } | null
+) => ({
   title: offer?.title ?? '',
   slug: offer?.slug ?? '',
   summary: offer?.summary ?? '',
   includes: (offer?.includes ?? []).join('\n'),
   duration: offer?.duration ?? '',
-  priceFromUsd: offer ? String(offer.priceFromUsd) : '',
-  launchPriceFromUsd: offer?.launchPriceFromUsd == null ? '' : String(offer.launchPriceFromUsd),
+  // Con precio en pesos, el dólar es solo una referencia calculada: no se edita.
+  priceFromUsd: offer && offer.priceFromCop == null ? String(offer.priceFromUsd) : '',
+  launchPriceFromUsd:
+    offer && offer.priceFromCop == null && offer.launchPriceFromUsd !== null
+      ? String(offer.launchPriceFromUsd)
+      : '',
+  priceFromCop: offer?.priceFromCop == null ? '' : String(offer.priceFromCop),
+  launchPriceFromCop: offer?.launchPriceFromCop == null ? '' : String(offer.launchPriceFromCop),
+  trmReference: String(offer?.trmReference ?? trm?.copPerUsd ?? ''),
+  trmReferenceDate: offer?.trmReferenceDate ?? trm?.rateDate ?? '',
   launchEnabled: offer?.launchEnabled ?? false,
   launchNote: offer?.launchNote ?? '',
   sortOrder: String(offer?.sortOrder ?? order),

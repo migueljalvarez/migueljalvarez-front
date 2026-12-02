@@ -160,7 +160,8 @@ paths:
         API de contenido (`GET /api/service-offers`, solo las publicadas) con respaldo en `data/pricing.ts`:
         las mismas ofertas SIN precio, para no mostrar un monto que ya no sea el vigente. El precio de
         lanzamiento (`launchPriceFromUsd`, `launchNote`) solo llega mientras esté activo en el panel y se
-        descarta si no es menor que el normal. Montos en USD. Caché corta (60 s).
+        descarta si no es menor que el normal. Con precio en pesos (`priceFromCop`), ese es el que se cobra y el de
+        USD es solo una referencia calculada con `trmReference` (fecha en `trmReferenceDate`). Caché corta (60 s).
       operationId: listServiceOffers
       responses:
         '200':
@@ -171,13 +172,39 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/ServiceOffer'
+  /api/contact-token:
+    get:
+      tags: [Contacto]
+      summary: Token firmado del formulario de contacto
+      description: |
+        Se pide al cargar el formulario y se envía en `formToken`. Lleva la hora de emisión firmada: sin él, o
+        con uno vencido (más de 2 horas), `POST /api/contact` responde 400 `form_expired`; si llega en menos
+        de 3 segundos se trata como un bot. Vacío si el servidor no tiene el secreto configurado (desarrollo).
+      operationId: getContactToken
+      responses:
+        '200':
+          description: Token (cadena vacía si no está configurado)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token]
+                properties:
+                  token:
+                    type: string
   /api/contact:
     post:
       tags: [Contacto]
       summary: Envía un mensaje desde el formulario de contacto
       description: |
-        Valida (exige `consent: true`, autorización previa y expresa según la Ley 1581), aplica límite de
-        5 intentos por IP cada 10 minutos y captura el mensaje por dos canales: primero envía el correo
+        Valida (exige `consent: true`, autorización previa y expresa según la Ley 1581), limpia los textos
+        (Unicode, caracteres invisibles y de control), aplica límites (5 intentos por IP cada 10 minutos, 3
+        mensajes por correo y hora, tope global), exige el origen del propio sitio, JSON de hasta 20 KB y el
+        token de `GET /api/contact-token`, rechaza correos reservados, desechables, con errores de escritura o
+        de un dominio sin servidor de correo (DNS, falla en abierto) y mensajes con más de 2 enlaces. Los
+        errores traen `data.code` (`invalid_data`, `email_invalid`, `email_typo` con `suggestion`,
+        `email_disposable`, `email_domain`, `too_many_links`, `rate_limited`, `form_expired`,
+        `forbidden_origin`). Captura el mensaje por dos canales: primero envía el correo
         (Resend) y después guarda el lead en la API de contenido (`POST /api/intake/leads`, con la clave
         compartida `NUXT_INTAKE_API_KEY`), con hasta 3 reintentos ante fallos transitorios. La API es
         idempotente, de modo que un reintento no duplica el lead. La versión de la política de
@@ -835,6 +862,18 @@ components:
           description: Solo con el interruptor de lanzamiento activo; siempre menor que `priceFromUsd`.
         launchNote:
           type: string
+        priceFromCop:
+          type: integer
+          description: Precio que se cobra, en pesos. Si viene, `priceFromUsd` es solo una referencia.
+        launchPriceFromCop:
+          type: integer
+          description: Solo con el lanzamiento activo; menor que `priceFromCop`.
+        trmReference:
+          type: number
+          description: TRM (COP por USD) con la que se calculó la referencia en dólares.
+        trmReferenceDate:
+          type: string
+          description: Fecha de esa TRM, YYYY-MM-DD.
     PortfolioProject:
       type: object
       description: Guia de contenido e imagenes en docs/portfolio-guide.md
@@ -929,8 +968,12 @@ components:
           enum: [desarrollo, oferta, consulta, soporte, otro]
         message:
           type: string
-          minLength: 1
+          minLength: 10
           maxLength: 5000
+        formToken:
+          type: string
+          maxLength: 200
+          description: Token de `GET /api/contact-token`.
         consent:
           type: boolean
           enum: [true]

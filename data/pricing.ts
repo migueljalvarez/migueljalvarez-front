@@ -37,6 +37,30 @@ export const PRICING_TERMS: PricingTerm[] = [
   }
 ]
 
+/**
+ * Con precios en pesos el dólar es solo una referencia. Texto en borrador, pendiente de revisión legal; va
+ * junto a los precios.
+ */
+export const PRICING_COP_NOTICE =
+  'Precios en pesos colombianos (COP). El equivalente en dólares (USD) es solo de referencia, calculado con la TRM de la fecha indicada en cada precio según la Superintendencia Financiera; el cobro se hace en pesos al precio en COP de la propuesta aceptada. El valor definitivo consta en la propuesta.'
+
+/** Condiciones de cobro cuando las ofertas están en pesos (sustituyen a las que hablan del dólar). */
+export const PRICING_TERMS_COP: PricingTerm[] = PRICING_TERMS.map(term => {
+  if (term.title === 'El dólar es la referencia') {
+    return {
+      title: 'Precios en pesos',
+      text: 'Los precios están en pesos colombianos (COP). El dólar es solo una referencia: el cobro se hace en pesos al precio de la propuesta aceptada, sin conversión posterior.'
+    }
+  }
+  if (term.title === 'Anticipo') {
+    return {
+      title: 'Anticipo',
+      text: 'En los servicios para empezar pido el 50 % del valor antes de comenzar y el resto al entregar, en pesos.'
+    }
+  }
+  return term
+})
+
 export const PRICING_FALLBACK_OFFERS: ServiceOfferView[] = [
   {
     id: 'consulting-session',

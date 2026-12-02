@@ -12,6 +12,7 @@ import {
   parseAmount,
   parseNumber,
   payloadLimitError,
+  projectPrefill,
   stepErrors
 } from '../utils/admin/assessment.ts'
 
@@ -140,4 +141,38 @@ test('al guardar se avisa de textos que luego no se podrían leer', () => {
     milestones: Array.from({ length: 11 }, () => ({ label: 'h', percentage: '9' }))
   })
   assert.match(payloadLimitError(manyMilestones), /paymentMilestones/)
+})
+
+test('la propuesta precarga el proyecto: nombre, tarifa, horas y plazo', () => {
+  const payload = buildPayload(
+    form({
+      modules: [
+        {
+          ...MODULE_CATALOG[0],
+          leadHours: '16',
+          designHours: '2.5',
+          supportHours: '4',
+          qaHours: '4'
+        }
+      ],
+      weeks: '4'
+    })
+  )
+  const prefill = projectPrefill(payload, '2026-12-01')
+  assert.equal(prefill.name, 'Proyecto de ejemplo')
+  assert.equal(prefill.rateUsd, '25')
+  assert.equal(prefill.budgetHours, '26.5')
+  assert.equal(prefill.startDate, '2026-12-01')
+  assert.equal(prefill.deadline, '2026-12-29')
+})
+
+test('la precarga deja vacío lo que la propuesta no trae y rechaza lo que no es propuesta', () => {
+  const payload = buildPayload(
+    form({ hourlyRateUsd: '', modules: [MODULE_CATALOG[0]], weeks: '1.5' })
+  )
+  const prefill = projectPrefill(payload, '2026-12-30')
+  assert.equal(prefill.rateUsd, '')
+  assert.equal(prefill.budgetHours, '')
+  assert.equal(prefill.deadline, '2027-01-10')
+  assert.equal(projectPrefill({}, '2026-12-01'), null)
 })

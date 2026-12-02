@@ -25,7 +25,7 @@
     slugifyOfferTitle,
     type ServiceOfferRecord
   } from '~/utils/admin/serviceOffers'
-  import { formatUsd } from '~/utils/pricing'
+  import { formatCop, formatUsd } from '~/utils/pricing'
 
   definePageMeta({ layout: 'admin' })
   useSeoMeta({ title: 'Ofertas | Panel', robots: 'noindex, nofollow' })
@@ -89,8 +89,17 @@
   const editing = ref<ServiceOfferRecord | null>(null)
   const isSaving = ref(false)
   const formError = ref('')
+  // TRM vigente del panel (si hay): se ofrece como valor inicial de la TRM de referencia.
+  const currentTrm = ref<{ copPerUsd: number; rateDate: string } | null>(null)
+  onMounted(async () => {
+    try {
+      currentTrm.value = await api.get<{ copPerUsd: number; rateDate: string }>('trm')
+    } catch {
+      currentTrm.value = null
+    }
+  })
   const form = useAdminForm(offerFormSchema, () =>
-    offerFormDefaults(editing.value, nextOfferOrder(offers.value))
+    offerFormDefaults(editing.value, nextOfferOrder(offers.value), currentTrm.value)
   )
 
   // La dirección se sugiere desde el nombre solo al crear y mientras nadie la haya tocado a mano.
@@ -209,15 +218,15 @@
       </AdminButton>
     </AdminEmptyState>
 
-    <ul v-else class="space-y-3" aria-label="Ofertas">
+    <ul v-else class="grid gap-4 xl:grid-cols-2" aria-label="Ofertas">
       <li
         v-for="offer in offers"
         :key="offer.id"
-        class="rounded-2xl border border-brand-border bg-brand-surface-card p-5 md:p-6"
+        class="flex flex-col rounded-2xl border border-brand-border bg-brand-surface-card p-4"
       >
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0">
-            <h2 class="text-lg font-semibold text-brand-ink">{{ offer.title }}</h2>
+            <h2 class="text-base font-semibold text-brand-ink">{{ offer.title }}</h2>
             <p class="mt-1 text-xs tabular-nums text-brand-muted">
               /{{ offer.slug }} · Orden {{ offer.sortOrder }}
             </p>
@@ -240,14 +249,24 @@
         </div>
 
         <p class="mt-3 text-sm text-brand-ink tabular-nums">
-          Desde {{ formatUsd(offer.priceFromUsd) }}
-          <template v-if="offer.launchPriceFromUsd !== null">
-            · lanzamiento {{ formatUsd(offer.launchPriceFromUsd) }}
+          <template v-if="offer.priceFromCop != null">
+            Desde {{ formatCop(offer.priceFromCop) }}
+            <template v-if="offer.launchPriceFromCop != null">
+              · lanzamiento {{ formatCop(offer.launchPriceFromCop) }}
+            </template>
+            · referencia ≈ {{ formatUsd(offer.priceFromUsd) }} (TRM {{ offer.trmReference }} del
+            {{ offer.trmReferenceDate }})
+          </template>
+          <template v-else>
+            Desde {{ formatUsd(offer.priceFromUsd) }}
+            <template v-if="offer.launchPriceFromUsd !== null">
+              · lanzamiento {{ formatUsd(offer.launchPriceFromUsd) }}
+            </template>
           </template>
         </p>
         <p class="mt-2 line-clamp-2 text-sm leading-6 text-brand-muted">{{ offer.summary }}</p>
 
-        <div class="mt-4 flex flex-wrap justify-end gap-2">
+        <div class="mt-auto flex flex-wrap justify-end gap-2 pt-3">
           <AdminButton
             :disabled="busyId === offer.id"
             :aria-label="`${offer.isPublished ? 'Ocultar' : 'Publicar'} ${offer.title}`"
@@ -281,11 +300,12 @@
     <AdminDialog
       :open="formOpen"
       :title="editing ? 'Editar oferta' : 'Nueva oferta'"
+      size="lg"
       description="Los campos con * son obligatorios. Los precios son en dólares, sin puntos ni símbolos."
       @close="closeForm"
     >
       <form novalidate @submit.prevent="submitForm">
-        <div class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
           <AdminInput
             id="offer-title"
             v-model="form.values.title"
@@ -310,6 +330,7 @@
           <AdminInput
             id="offer-summary"
             v-model="form.values.summary"
+            class="sm:col-span-2"
             label="Qué es"
             type="textarea"
             :rows="3"
@@ -321,6 +342,7 @@
           <AdminInput
             id="offer-includes"
             v-model="form.values.includes"
+            class="sm:col-span-2"
             label="Qué incluye"
             type="textarea"
             :rows="5"
@@ -337,9 +359,46 @@
             :error="form.errors.value.duration"
           />
           <AdminInput
+            id="offer-price-cop"
+            v-model="form.values.priceFromCop"
+            label="Precio desde (COP)"
+            inputmode="numeric"
+            autocomplete="off"
+            :maxlength="12"
+            hint="El que se cobra y se publica, en pesos enteros y sin puntos. Si lo escribes, el dólar se calcula solo."
+            :error="form.errors.value.priceFromCop"
+          />
+          <AdminInput
+            id="offer-launch-price-cop"
+            v-model="form.values.launchPriceFromCop"
+            label="Precio de lanzamiento (COP)"
+            inputmode="numeric"
+            autocomplete="off"
+            :maxlength="12"
+            hint="Opcional. Debe ser menor que el precio normal."
+            :error="form.errors.value.launchPriceFromCop"
+          />
+          <AdminInput
+            id="offer-trm"
+            v-model="form.values.trmReference"
+            label="TRM de referencia (COP por USD)"
+            inputmode="decimal"
+            autocomplete="off"
+            :maxlength="9"
+            hint="Con ella se calcula el equivalente en dólares que se muestra. Actualiza los precios cuando la TRM varíe cerca de ±5 %."
+            :error="form.errors.value.trmReference"
+          />
+          <AdminInput
+            id="offer-trm-date"
+            v-model="form.values.trmReferenceDate"
+            label="Fecha de esa TRM"
+            type="date"
+            :error="form.errors.value.trmReferenceDate"
+          />
+          <AdminInput
             id="offer-price"
             v-model="form.values.priceFromUsd"
-            label="Precio desde (USD)"
+            label="Precio desde (USD), solo si no usas pesos"
             inputmode="numeric"
             autocomplete="off"
             required
@@ -359,6 +418,7 @@
           <AdminInput
             id="offer-launch-note"
             v-model="form.values.launchNote"
+            class="sm:col-span-2"
             label="Nota del lanzamiento"
             :maxlength="OFFER_NOTE_MAX"
             autocomplete="off"

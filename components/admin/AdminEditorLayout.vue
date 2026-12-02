@@ -17,7 +17,7 @@
 
 <template>
   <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-6">
-    <div class="min-w-0 space-y-6">
+    <div class="grid min-w-0 gap-4 2xl:grid-cols-2">
       <slot />
     </div>
 

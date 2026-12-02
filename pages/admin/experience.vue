@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import AdminButton from '~/components/admin/AdminButton.vue'
+  import AdminIconButton from '~/components/admin/AdminIconButton.vue'
   import AdminConfirmDialog from '~/components/admin/AdminConfirmDialog.vue'
   import AdminDialog from '~/components/admin/AdminDialog.vue'
   import AdminDialogActions from '~/components/admin/AdminDialogActions.vue'
@@ -176,61 +177,77 @@
           Agregar la primera experiencia
         </AdminButton>
       </AdminEmptyState>
-      <ol v-else class="space-y-4" aria-label="Experiencia profesional">
+      <ol v-else class="grid gap-4 xl:grid-cols-2" aria-label="Experiencia profesional">
         <li
           v-for="(item, index) in experiences"
           :key="item.id"
-          class="rounded-2xl border border-brand-border bg-brand-surface-card p-5"
+          class="rounded-2xl border border-brand-border bg-brand-surface-card p-4"
         >
-          <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
-              <h2 class="text-lg font-semibold text-brand-ink">{{ item.role }}</h2>
+              <h2 class="text-base font-semibold text-brand-ink">{{ item.role }}</h2>
               <p class="text-sm text-brand-muted">{{ item.company }} · {{ period(item) }}</p>
               <p class="mt-1 text-xs text-brand-muted">
                 {{ EXPERIENCE_KIND_LABEL[item.kind] }}
                 <span v-if="item.location">· {{ item.location }}</span>
               </p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <AdminButton
+            <div class="flex shrink-0 flex-wrap justify-end gap-1">
+              <AdminIconButton
+                icon="mdi:arrow-up"
+                label="Mover arriba"
                 :disabled="ordering || index === 0"
-                aria-label="Mover arriba"
                 @click="reorder(index, -1)"
-              >
-                <Icon name="mdi:arrow-up" size="18" aria-hidden="true" />
-              </AdminButton>
-              <AdminButton
+              />
+              <AdminIconButton
+                icon="mdi:arrow-down"
+                label="Mover abajo"
                 :disabled="ordering || index === experiences.length - 1"
-                aria-label="Mover abajo"
                 @click="reorder(index, 1)"
-              >
-                <Icon name="mdi:arrow-down" size="18" aria-hidden="true" />
-              </AdminButton>
-              <AdminButton @click="openForm(item)">Editar</AdminButton>
-              <AdminButton
-                variant="danger"
+              />
+              <AdminIconButton
+                icon="mdi:pencil-outline"
+                :label="`Editar ${item.role}`"
+                @click="openForm(item)"
+              />
+              <AdminIconButton
+                icon="mdi:trash-can-outline"
+                tone="danger"
+                :label="`Eliminar ${item.role}`"
                 @click="Object.assign(removal, { open: true, item, error: '' })"
-              >
-                Eliminar
-              </AdminButton>
+              />
             </div>
           </div>
-          <ul class="mt-3 list-inside list-disc space-y-1 text-sm leading-6 text-brand-muted">
-            <li
-              v-for="(achievement, achievementIndex) in item.achievements"
-              :key="`${item.id}-${achievementIndex}`"
+          <details class="group mt-3 border-t border-brand-border pt-3">
+            <summary
+              class="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg text-sm font-medium text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
-              {{ achievement }}
-            </li>
-          </ul>
-          <p v-if="item.technologies.length" class="mt-3 text-sm text-brand-muted">
-            <span class="font-medium text-brand-ink">Tecnologías:</span>
-            {{ item.technologies.join(', ') }}
-          </p>
-          <p v-if="item.evidence" class="mt-2 text-sm text-brand-muted">
-            <span class="font-medium text-brand-ink">Evidencia:</span>
-            {{ item.evidence }}
-          </p>
+              <Icon
+                name="mdi:chevron-right"
+                size="18"
+                aria-hidden="true"
+                class="transition group-open:rotate-90"
+              />
+              Detalle ({{ item.achievements.length }}
+              {{ item.achievements.length === 1 ? 'logro' : 'logros' }})
+            </summary>
+            <ul class="mt-1 list-inside list-disc space-y-1 text-sm leading-6 text-brand-muted">
+              <li
+                v-for="(achievement, achievementIndex) in item.achievements"
+                :key="`${item.id}-${achievementIndex}`"
+              >
+                {{ achievement }}
+              </li>
+            </ul>
+            <p v-if="item.technologies.length" class="mt-3 text-sm text-brand-muted">
+              <span class="font-medium text-brand-ink">Tecnologías:</span>
+              {{ item.technologies.join(', ') }}
+            </p>
+            <p v-if="item.evidence" class="mt-2 text-sm text-brand-muted">
+              <span class="font-medium text-brand-ink">Evidencia:</span>
+              {{ item.evidence }}
+            </p>
+          </details>
         </li>
       </ol>
     </template>
@@ -249,7 +266,7 @@
             v-model="form.values.company"
             label="Empresa o cliente"
             required
-            maxlength="120"
+            :maxlength="120"
             :error="form.errors.value.company"
           />
           <AdminInput
@@ -257,7 +274,7 @@
             v-model="form.values.role"
             label="Rol"
             required
-            maxlength="120"
+            :maxlength="120"
             :error="form.errors.value.role"
           />
           <AdminInput
@@ -272,7 +289,7 @@
             id="experience-location"
             v-model="form.values.location"
             label="Ubicación"
-            maxlength="120"
+            :maxlength="120"
             :error="form.errors.value.location"
           />
           <AdminInput
@@ -308,7 +325,7 @@
           type="textarea"
           :rows="5"
           required
-          maxlength="3000"
+          :maxlength="3000"
           hint="Hasta 30 logros, 500 caracteres por logro y 3000 en total."
           :error="form.errors.value.achievements"
         />
@@ -316,7 +333,7 @@
           id="experience-technologies"
           v-model="form.values.technologies"
           label="Tecnologías"
-          maxlength="2500"
+          :maxlength="2500"
           hint="Separadas por comas; los repetidos se quitan al guardar."
           :error="form.errors.value.technologies"
         />
@@ -324,7 +341,7 @@
           id="experience-evidence"
           v-model="form.values.evidence"
           label="Evidencia o fuente"
-          maxlength="500"
+          :maxlength="500"
           hint="Referencia privada para verificar esta experiencia."
           :error="form.errors.value.evidence"
         />

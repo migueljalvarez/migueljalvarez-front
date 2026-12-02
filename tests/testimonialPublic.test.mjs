@@ -243,3 +243,34 @@ test('getResult devuelve estado y datos, y envía las cabeceras de la llamada', 
   const none = await createPublicApiClient({ baseUrl: '' }).getResult('/x')
   assert.deepEqual(none, { ok: false, status: 0, data: null })
 })
+
+test('el testimonio se limpia antes de validarse: sin invisibles ni marcas de dirección de texto', () => {
+  const ch = code => String.fromCharCode(code)
+  const parsed = testimonialSubmissionSchema.parse(
+    submission({
+      answer: `  Muy ${ch(0x200b)}buen trabajo${ch(0x202e)}.\r\n\r\n\r\n\r\nGracias.  `,
+      authorName: `  Ana${ch(0x200b)}   Pérez${ch(0)} `
+    })
+  )
+  assert.equal(parsed.answer, 'Muy buen trabajo.\n\nGracias.')
+  assert.equal(parsed.authorName, 'Ana Pérez')
+})
+
+test('el testimonio sigue rechazando HTML y textos demasiado cortos tras la limpieza', () => {
+  const ch = code => String.fromCharCode(code)
+  assert.equal(
+    testimonialSubmissionSchema.safeParse(submission({ answer: 'Bien <b>hecho</b> gracias' }))
+      .success,
+    false
+  )
+  assert.equal(
+    testimonialSubmissionSchema.safeParse(
+      submission({ answer: `${ch(0x200b)}   Hola   ${ch(0x200b)}` })
+    ).success,
+    false
+  )
+  assert.equal(
+    testimonialSubmissionSchema.safeParse(submission({ answer: 'x'.repeat(3001) })).success,
+    false
+  )
+})

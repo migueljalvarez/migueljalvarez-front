@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import PricingContent from '~/components/templates/Pricing/PricingContent.vue'
-  import { PRICING_TERMS } from '~/data/pricing'
+  import { PRICING_TERMS, PRICING_TERMS_COP } from '~/data/pricing'
 
   const { offers } = await useServiceOffers()
 
@@ -9,7 +9,7 @@
   usePageSeo({
     title: 'Cómo cobro: precios de mis servicios',
     description:
-      'Servicios acotados con precio «desde» en USD: consultoría, diagnóstico, revisión de código y descubrimiento. Sabes cuánto cuesta cada paso antes de empezar.',
+      'Servicios acotados con precio «desde»: consultoría, diagnóstico, revisión de código y descubrimiento. Sabes cuánto cuesta cada paso antes de empezar.',
     path: '/como-cobro'
   })
   useBreadcrumbJsonLd([{ name: 'Cómo cobro', path: '/como-cobro' }])
@@ -17,6 +17,11 @@
 
 <template>
   <div>
-    <PricingContent :offers="offers" :terms="PRICING_TERMS" />
+    <PricingContent
+      :offers="offers"
+      :terms="
+        offers.some(offer => offer.priceFromCop !== undefined) ? PRICING_TERMS_COP : PRICING_TERMS
+      "
+    />
   </div>
 </template>

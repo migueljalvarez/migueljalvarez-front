@@ -163,7 +163,7 @@
           v-model="form.values.service"
           label="Servicio"
           required
-          maxlength="120"
+          :maxlength="120"
           :error="form.errors.value.service"
         />
         <AdminInput

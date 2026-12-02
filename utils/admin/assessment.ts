@@ -453,6 +453,42 @@ export const assessmentPayloadSchema = z.object({
     .prefault({})
 })
 
+/** Suma `days` días a una fecha YYYY-MM-DD (en UTC, sin desfases de zona horaria). */
+const addDays = (isoDate: string, days: number) => {
+  const date = new Date(`${isoDate}T00:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
+/**
+ * Valores iniciales de un proyecto a partir de una propuesta: nombre, tarifa en USD, horas presupuestadas (las
+ * tuyas y las de apoyo) y un plazo de las semanas estimadas desde `today`. Lo que falte queda vacío para que
+ * lo complete quien lo crea. `null` si el contenido no es una propuesta.
+ */
+export const projectPrefill = (payload: unknown, today: string) => {
+  const parsed = assessmentPayloadSchema.safeParse(payload)
+  if (!parsed.success) return null
+  const { projectSummary, modules, timelineAndPricing, internalEstimation } = parsed.data
+  const hours = modules.reduce((total, module) => {
+    const byRole = module.internalHoursByRole
+    return (
+      total +
+      byRole.leadSoftwareEngineer +
+      byRole.uiUxDesigner +
+      byRole.supportDeveloper +
+      byRole.qaSpecialist
+    )
+  }, 0)
+  const weeks = timelineAndPricing.estimatedWeeks
+  return {
+    name: projectSummary.title,
+    rateUsd: internalEstimation.hourlyRateUsd ? String(internalEstimation.hourlyRateUsd) : '',
+    budgetHours: hours ? String(hours) : '',
+    startDate: today,
+    deadline: weeks ? addDays(today, Math.ceil(weeks * 7)) : ''
+  }
+}
+
 /** Los límites de lectura también se comprueban al guardar: todo borrador guardado se puede reabrir. */
 export const payloadLimitError = (form: AssessmentForm): string => {
   const result = assessmentPayloadSchema.safeParse(buildPayload(form))

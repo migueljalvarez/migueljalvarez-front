@@ -196,7 +196,7 @@
 </script>
 
 <template>
-  <div class="max-w-3xl">
+  <div class="max-w-5xl">
     <AdminPageHeader
       eyebrow="Gestión"
       title="Diagnóstico y propuesta"

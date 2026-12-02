@@ -12,7 +12,7 @@ export default defineEventHandler(async event => {
   if (!project || project.status === 'in-development') {
     throw createError({
       statusCode: 404,
-      statusMessage: `Portfolio item with slug '${slug}' not found`
+      statusMessage: 'Portfolio item not found'
     })
   }
 

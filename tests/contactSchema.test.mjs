@@ -31,9 +31,13 @@ test('sin consentimiento no se acepta (Ley 1581: autorización previa y expresa)
 })
 
 test('recorta espacios y valida correo, asunto y longitudes', () => {
-  const trimmed = contactSchema.parse({ ...valid, name: '  Ana  ', message: '  hola  ' })
+  const trimmed = contactSchema.parse({
+    ...valid,
+    name: '  Ana  ',
+    message: '  hola, necesito ayuda  '
+  })
   assert.equal(trimmed.name, 'Ana')
-  assert.equal(trimmed.message, 'hola')
+  assert.equal(trimmed.message, 'hola, necesito ayuda')
 
   for (const bad of [
     { email: 'no-es-correo' },
