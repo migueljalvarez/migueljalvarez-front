@@ -37,7 +37,7 @@
 
   const siteUrl = useSiteUrl()
   const seoImage = computed(() =>
-    absoluteUrl(siteUrl, project.value?.ogImage ?? '/og-image-v2.jpg')
+    absoluteUrl(siteUrl, project.value?.ogImage ?? '/og-image-v3.jpg')
   )
   const seoTitle = computed(() =>
     project.value ? projectSeoTitle(project.value) : 'Proyecto no encontrado'

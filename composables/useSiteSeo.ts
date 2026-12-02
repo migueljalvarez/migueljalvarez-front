@@ -1,7 +1,7 @@
 import { buildBreadcrumbList, type BreadcrumbItem } from '~/utils/seo'
 
 // El nombre lleva versión: LinkedIn, WhatsApp y Facebook guardan la imagen por dirección. Al cambiarla, se cambia el nombre.
-const DEFAULT_OG_IMAGE = '/og-image-v2.jpg'
+const DEFAULT_OG_IMAGE = '/og-image-v3.jpg'
 
 /** URL base del sitio sin barra final. Viene de NUXT_PUBLIC_BASE_URL (igual en servidor y cliente). */
 export const useSiteUrl = () => {
@@ -42,8 +42,8 @@ export const usePageSeo = (options: PageSeoOptions) => {
     ogUrl: url,
     ogImage: imageUrl,
     ogImageAlt: options.imageAlt ?? 'Miguel Álvarez, consultoría y desarrollo de software',
-    // La imagen por defecto mide 1200 × 630; las propias de cada ficha no declaran medidas.
-    ...(options.image ? {} : { ogImageWidth: 1200, ogImageHeight: 630 }),
+    // La imagen por defecto mide 1920 × 1008 (más que 1200 × 630, para que se vea nítida); las propias de cada ficha no declaran medidas.
+    ...(options.image ? {} : { ogImageWidth: 1920, ogImageHeight: 1008 }),
     twitterCard: 'summary_large_image',
     twitterTitle: options.title,
     twitterDescription: options.description,
