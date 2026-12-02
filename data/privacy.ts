@@ -111,7 +111,8 @@ export const getPrivacySections = (
       id: 'terceros',
       title: 'Proveedores que intervienen',
       paragraphs: [
-        'Para prestar el servicio utilizo proveedores tecnológicos que pueden tratar datos en mi nombre, por ejemplo para el alojamiento del sitio, el envío de correos y el almacenamiento de la información del panel de gestión. Algunos pueden estar ubicados fuera de Colombia, por lo que tus datos podrían ser transferidos o transmitidos a otros países. Procuro elegir proveedores con medidas de seguridad adecuadas.',
+        'Para prestar el servicio utilizo proveedores tecnológicos que tratan datos en mi nombre, solo para lo que les encargo: Netlify (alojamiento del sitio), Resend (correos del formulario y de las solicitudes de testimonio) y Cloudflare (almacenamiento de imágenes y protección del acceso a mi servidor). Los mensajes del formulario y la información del panel de gestión los guardo en un servidor propio, en Colombia.',
+        'Netlify, Resend y Cloudflare operan fuera de Colombia, por lo que tus datos pueden ser transmitidos o transferidos a otros países, entre ellos Estados Unidos. Procuro elegir proveedores con medidas de seguridad adecuadas.',
         'Si me escribes por WhatsApp, esa conversación se rige además por los términos y la política de privacidad de WhatsApp (Meta). Yo solo trato lo que me compartas por ese medio para las mismas finalidades descritas en esta política.'
       ]
     },
@@ -154,7 +155,7 @@ export const getPrivacySections = (
       id: 'cambios',
       title: 'Cambios en esta política',
       paragraphs: [
-        'Si actualizo esta política, publicaré la nueva versión en esta misma página con su fecha de actualización.'
+        'Si actualizo esta política, publicaré la nueva versión en esta misma página con su fecha de actualización. Si el cambio es importante, además te lo avisaré por el correo con el que me escribiste.'
       ]
     }
   ]
