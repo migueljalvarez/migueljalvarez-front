@@ -56,12 +56,12 @@ const count = pattern => (corpus.match(pattern) ?? []).length
 
 /** Palabras y giros vigilados: [nombre, expresión, máximo de usos]. Las muletillas parten de 0. */
 const WATCHED = [
-  ['claro / claridad', /\bclar[oa]s?\b|\bclaridad\b/g, 9],
-  ['solución / soluciones', /\bsoluci(?:ón|ones)\b/g, 9],
-  ['cuéntame', /\bcuéntame\b/g, 4],
-  ['ayudo / ayudarte', /\bayud(?:o|arte|ar|a)\b/g, 4],
-  ['realmente', /\brealmente\b/g, 2],
-  ['de verdad', /\bde verdad\b/g, 1],
+  ['claro / claridad', /\bclar[oa]s?\b|\bclaridad\b/g, 2],
+  ['solución / soluciones', /\bsoluci(?:ón|ones)\b/g, 3],
+  ['cuéntame', /\bcuéntame\b/g, 2],
+  ['ayudo / ayudarte', /\bayud(?:o|arte|ar|a)\b/g, 3],
+  ['realmente', /\brealmente\b/g, 0],
+  ['de verdad', /\bde verdad\b/g, 0],
   ['simplemente', /\bsimplemente\b/g, 0],
   ['básicamente', /\bbásicamente\b/g, 0],
   ['obviamente', /\bobviamente\b/g, 0],

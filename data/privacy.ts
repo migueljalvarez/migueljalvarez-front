@@ -136,9 +136,8 @@ export const getPrivacySections = (holder: LegalHolder): PrivacySection[] => {
       id: 'ejercer',
       title: 'Cómo ejercer tus derechos',
       paragraphs: [
-        `Envía tu consulta o reclamo ${channel.sendTo} indicando tu nombre, el correo con el que me escribiste y lo que solicitas. En un reclamo cuéntame además qué hechos lo motivan y adjunta los documentos que quieras hacer valer.`,
-        'Responderé las consultas en un máximo de 10 días hábiles; si no puedo hacerlo en ese plazo, te lo avisaré antes de que venza, te diré el motivo y te daré una nueva fecha, que no pasará de 5 días hábiles más.',
-        'Responderé los reclamos en un máximo de 15 días hábiles; si no puedo hacerlo en ese plazo, te lo avisaré antes de que venza, te diré el motivo y te daré una nueva fecha, que no pasará de 8 días hábiles más. Si tu reclamo llega incompleto, te pediré lo que falta.'
+        `Envía tu consulta o reclamo ${channel.sendTo} indicando tu nombre, el correo con el que me escribiste y lo que solicitas. En un reclamo indica además qué hechos lo motivan y adjunta los documentos que quieras hacer valer.`,
+        'Responderé las consultas en un máximo de 10 días hábiles y los reclamos en un máximo de 15. Si no puedo hacerlo en ese plazo, te lo avisaré antes de que venza, te diré el motivo y te daré una nueva fecha, que no pasará de 5 días hábiles más si es una consulta, o de 8 días hábiles más si es un reclamo. Si tu reclamo llega incompleto, te pediré lo que falta.'
       ]
     },
     {
