@@ -249,9 +249,9 @@
         </div>
 
         <p class="mt-3 text-sm text-brand-ink tabular-nums">
-          <template v-if="offer.priceFromCop !== null">
+          <template v-if="offer.priceFromCop != null">
             Desde {{ formatCop(offer.priceFromCop) }}
-            <template v-if="offer.launchPriceFromCop !== null">
+            <template v-if="offer.launchPriceFromCop != null">
               · lanzamiento {{ formatCop(offer.launchPriceFromCop) }}
             </template>
             · referencia ≈ {{ formatUsd(offer.priceFromUsd) }} (TRM {{ offer.trmReference }} del

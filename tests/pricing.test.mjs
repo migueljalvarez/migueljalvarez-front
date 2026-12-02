@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { describeOfferPrice, formatUsd } from '../utils/pricing.ts'
+import { describeOfferPrice, formatTrmDate, formatUsd } from '../utils/pricing.ts'
 import { mapApiServiceOffers } from '../utils/publicContent.ts'
 import { PRICING_FALLBACK_OFFERS, PRICING_TERMS } from '../data/pricing.ts'
 
@@ -166,4 +166,12 @@ test('las condiciones en pesos no hablan de convertir a la TRM del día de pago'
   assert.ok(!/TRM oficial del día/.test(text))
   assert.match(text, /sin conversión posterior/)
   assert.match(PRICING_COP_NOTICE, /solo de referencia/)
+})
+
+test('una fecha de TRM imposible no rompe la página: se muestra tal cual y la oferta no la usa', () => {
+  assert.equal(formatTrmDate('2026-13-45'), '2026-13-45')
+  const offer = mapApiServiceOffers([
+    apiOffer({ priceFromCop: 380000, trmReference: 4000, trmReferenceDate: '2026-13-45' })
+  ])[0]
+  assert.equal(offer.priceFromCop, undefined)
 })

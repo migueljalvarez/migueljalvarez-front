@@ -12,13 +12,17 @@ export const formatCop = (amount: number): string =>
   `COP ${String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`
 
 /** «1 de diciembre de 2026» a partir de YYYY-MM-DD (sin desfase por zona horaria). */
-export const formatTrmDate = (isoDate: string): string =>
-  new Intl.DateTimeFormat('es-CO', {
+export const formatTrmDate = (isoDate: string): string => {
+  const date = new Date(`${isoDate}T00:00:00Z`)
+  // Una fecha imposible (p. ej. 2026-13-45) no debe romper la página: se muestra tal cual.
+  if (Number.isNaN(date.getTime())) return isoDate
+  return new Intl.DateTimeFormat('es-CO', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC'
-  }).format(new Date(`${isoDate}T00:00:00Z`))
+  }).format(date)
+}
 
 export type OfferPrice = {
   /** Precio «desde» normal, o `undefined` si la oferta se cotiza según el alcance. */

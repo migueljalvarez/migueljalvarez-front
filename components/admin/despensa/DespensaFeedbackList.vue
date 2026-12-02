@@ -27,7 +27,7 @@
           {{ formatDespensaDate(item.createdAt) }}
         </time>
       </div>
-      <p class="mt-2 line-clamp-4 text-sm leading-6 break-words whitespace-pre-wrap text-brand-ink">
+      <p class="mt-2 text-sm leading-6 break-words whitespace-pre-wrap text-brand-ink">
         {{ item.message }}
       </p>
       <dl class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs text-brand-muted">

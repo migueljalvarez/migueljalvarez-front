@@ -59,7 +59,7 @@ const refuse = (statusCode: number, code: string, statusMessage: string, extra =
 export default defineEventHandler(async event => {
   const ip = getClientIp(event)
 
-  if (isRateLimited(ip) || globalLimiter.isLimited('all')) {
+  if (isRateLimited(ip)) {
     throw refuse(429, 'rate_limited', 'Demasiados intentos. Inténtalo de nuevo más tarde.')
   }
 
@@ -101,12 +101,17 @@ export default defineEventHandler(async event => {
     return { success: true }
   }
 
-  // Token firmado: sin él (o vencido) hay que recargar la página; demasiado rápido = no es una persona.
+  // Token firmado: sin él, vencido o demasiado reciente hay que volver a pulsar Enviar. Si fuera «demasiado
+  // rápido» y respondiéramos éxito, un mensaje real se perdería mientras el formulario dice «enviado».
   const tokenSecret = getServerSecret('intakeApiKey', event)
   if (tokenSecret) {
     const check = verifyFormToken(deriveFormKey(tokenSecret), formToken)
-    if (check === 'too-fast') return { success: true }
     if (check !== 'ok') throw refuse(400, 'form_expired', 'Formulario vencido')
+  }
+
+  // Tope global solo con solicitudes que ya pasaron origen, formato y token: el tráfico basura no lo agota.
+  if (globalLimiter.isLimited('all')) {
+    throw refuse(429, 'rate_limited', 'Demasiados intentos. Inténtalo de nuevo más tarde.')
   }
 
   // Correo: formato estricto, sin desechables ni errores de escritura, y un dominio que reciba correo.
