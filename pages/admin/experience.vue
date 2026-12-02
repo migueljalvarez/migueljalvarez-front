@@ -266,7 +266,7 @@
             v-model="form.values.company"
             label="Empresa o cliente"
             required
-            maxlength="120"
+            :maxlength="120"
             :error="form.errors.value.company"
           />
           <AdminInput
@@ -274,7 +274,7 @@
             v-model="form.values.role"
             label="Rol"
             required
-            maxlength="120"
+            :maxlength="120"
             :error="form.errors.value.role"
           />
           <AdminInput
@@ -289,7 +289,7 @@
             id="experience-location"
             v-model="form.values.location"
             label="Ubicación"
-            maxlength="120"
+            :maxlength="120"
             :error="form.errors.value.location"
           />
           <AdminInput
@@ -325,7 +325,7 @@
           type="textarea"
           :rows="5"
           required
-          maxlength="3000"
+          :maxlength="3000"
           hint="Hasta 30 logros, 500 caracteres por logro y 3000 en total."
           :error="form.errors.value.achievements"
         />
@@ -333,7 +333,7 @@
           id="experience-technologies"
           v-model="form.values.technologies"
           label="Tecnologías"
-          maxlength="2500"
+          :maxlength="2500"
           hint="Separadas por comas; los repetidos se quitan al guardar."
           :error="form.errors.value.technologies"
         />
@@ -341,7 +341,7 @@
           id="experience-evidence"
           v-model="form.values.evidence"
           label="Evidencia o fuente"
-          maxlength="500"
+          :maxlength="500"
           hint="Referencia privada para verificar esta experiencia."
           :error="form.errors.value.evidence"
         />
