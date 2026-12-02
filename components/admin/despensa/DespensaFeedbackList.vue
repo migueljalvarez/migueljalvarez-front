@@ -13,11 +13,11 @@
 </script>
 
 <template>
-  <ul class="space-y-3" aria-label="Comentarios">
+  <ul class="grid gap-3 xl:grid-cols-2" aria-label="Comentarios">
     <li
       v-for="item in items"
       :key="item.id"
-      class="rounded-2xl border border-brand-border bg-brand-surface-card p-4 md:p-5"
+      class="rounded-2xl border border-brand-border bg-brand-surface-card p-4"
     >
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
         <AdminBadge :tone="despensaKindTone(item.kind)">
@@ -27,10 +27,10 @@
           {{ formatDespensaDate(item.createdAt) }}
         </time>
       </div>
-      <p class="mt-3 whitespace-pre-wrap break-words text-base leading-7 text-brand-ink">
+      <p class="mt-2 line-clamp-4 text-sm leading-6 break-words whitespace-pre-wrap text-brand-ink">
         {{ item.message }}
       </p>
-      <dl class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-brand-muted">
+      <dl class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs text-brand-muted">
         <div class="flex gap-1">
           <dt>Plataforma:</dt>
           <dd class="font-medium text-brand-ink">{{ despensaPlatformLabel(item.platform) }}</dd>

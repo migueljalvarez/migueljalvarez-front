@@ -35,10 +35,10 @@
 </script>
 
 <template>
-  <article class="rounded-2xl border border-brand-border bg-brand-surface-card p-5 md:p-6">
+  <article class="flex flex-col rounded-2xl border border-brand-border bg-brand-surface-card p-4">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0">
-        <h2 class="text-lg font-semibold break-words text-brand-ink">{{ document.title }}</h2>
+        <h2 class="text-base font-semibold break-words text-brand-ink">{{ document.title }}</h2>
         <p class="mt-1 text-xs tabular-nums text-brand-muted">
           {{ documentTypeLabel(document.docType) }}
           <template v-if="document.consecutive">· {{ document.consecutive }}</template>
@@ -47,8 +47,8 @@
       <AdminBadge :tone="status.tone" :icon="status.icon">{{ status.label }}</AdminBadge>
     </div>
 
-    <p v-if="links" class="mt-3 text-sm break-words text-brand-ink">{{ links }}</p>
-    <p class="mt-2 text-sm leading-6 text-brand-muted">
+    <p v-if="links" class="mt-2 text-sm break-words text-brand-ink">{{ links }}</p>
+    <p class="mt-1 text-xs leading-5 text-brand-muted">
       <template v-if="document.voidedAt">
         Anulado el {{ formatDocumentDate(document.voidedAt) }}: {{ document.voidReason }}
       </template>
@@ -60,7 +60,7 @@
 
     <div
       v-if="document.status !== 'voided' || document.docType === 'assessment'"
-      class="mt-4 flex flex-wrap justify-end gap-2"
+      class="mt-auto flex flex-wrap justify-end gap-2 pt-3"
     >
       <AdminButton
         v-if="

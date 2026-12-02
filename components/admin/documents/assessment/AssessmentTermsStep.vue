@@ -41,7 +41,7 @@
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="grid gap-6 lg:grid-cols-2">
     <fieldset class="space-y-4">
       <legend class="mb-2 text-lg font-semibold text-brand-ink">Precio</legend>
       <div class="grid gap-4 sm:grid-cols-2">

@@ -287,6 +287,7 @@
 
       <PortfolioFormSection
         id="about-how-section"
+        :wide="false"
         title="Cómo pienso mi trabajo"
         description="Una tarjeta corta. Si la dejas vacía, no se muestra."
       >
@@ -304,6 +305,7 @@
 
       <PortfolioFormSection
         id="about-beyond-section"
+        :wide="false"
         title="Fuera del trabajo"
         description="Una tarjeta corta con tus intereses como etiquetas. Si dejas ambos vacíos, no se muestra."
       >
@@ -388,6 +390,7 @@
 
       <PortfolioFormSection
         id="about-tools-section"
+        :wide="false"
         title="Herramientas"
         description="Etiquetas cortas de lo que usas a diario. Hasta 12; si no hay, el bloque no se muestra."
       >
@@ -404,6 +407,7 @@
 
       <PortfolioFormSection
         id="about-cta-section"
+        :wide="false"
         title="Llamada a la acción"
         description="Opcional. Con enlace a WhatsApp (https://wa.me/…) muestra su icono; con una ruta del sitio (/#contacto) navega dentro de la página."
       >
@@ -437,7 +441,22 @@
         title="Vista previa"
         description="Así se verá la sección en la home con lo que hay ahora en el formulario (aunque no esté guardado ni publicado)."
       >
-        <AboutPreview :values="values" />
+        <details class="group">
+          <summary
+            class="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg text-sm font-medium text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          >
+            <Icon
+              name="mdi:chevron-right"
+              size="18"
+              aria-hidden="true"
+              class="transition group-open:rotate-90"
+            />
+            Mostrar la vista previa
+          </summary>
+          <div class="mt-3">
+            <AboutPreview :values="values" />
+          </div>
+        </details>
       </PortfolioFormSection>
     </AdminEditorLayout>
 

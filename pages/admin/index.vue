@@ -111,11 +111,11 @@
       description="Indicadores actuales para que veas de un vistazo qué requiere tu atención. Cada dato se carga por separado."
     />
 
-    <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Indicadores">
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5" aria-label="Indicadores">
       <li v-for="stat in stats" :key="stat.label" class="min-w-0">
         <NuxtLink
           :to="stat.to"
-          class="block min-h-28 rounded-2xl border border-brand-border bg-brand-surface-card p-5 shadow-[0_8px_22px_var(--color-brand-shadow-card)] transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+          class="block min-h-24 rounded-2xl border border-brand-border bg-brand-surface-card p-4 shadow-[0_8px_22px_var(--color-brand-shadow-card)] transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
           :aria-busy="stat.pending"
         >
           <AdminSkeleton
@@ -125,7 +125,7 @@
             :label="`Cargando ${stat.label.toLocaleLowerCase()}…`"
           />
           <template v-else>
-            <p class="text-3xl font-semibold tabular-nums text-brand-ink">
+            <p class="text-2xl font-semibold tabular-nums text-brand-ink">
               {{ stat.data?.value ?? '—' }}
             </p>
             <p class="mt-1 text-sm text-brand-muted">{{ stat.label }}</p>
@@ -144,13 +144,13 @@
 
     <ClicksCard />
 
-    <section class="mt-10" aria-labelledby="modules-heading">
+    <section class="mt-8" aria-labelledby="modules-heading">
       <h2 id="modules-heading" class="text-lg font-semibold text-brand-ink">Módulos</h2>
-      <ul class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <ul class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         <li v-for="item in modules" :key="item.to">
           <NuxtLink
             :to="item.to"
-            class="flex h-full min-h-28 gap-4 rounded-2xl border border-brand-border bg-brand-surface-card p-5 transition hover:border-brand-border-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+            class="flex h-full gap-3 rounded-2xl border border-brand-border bg-brand-surface-card p-4 transition hover:border-brand-border-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
           >
             <Icon
               :name="item.icon"
@@ -160,7 +160,9 @@
             />
             <span>
               <span class="block font-semibold text-brand-ink">{{ item.label }}</span>
-              <span class="mt-1 block text-sm leading-6 text-brand-muted">{{ item.summary }}</span>
+              <span class="mt-1 line-clamp-2 block text-sm leading-6 text-brand-muted">
+                {{ item.summary }}
+              </span>
             </span>
           </NuxtLink>
         </li>

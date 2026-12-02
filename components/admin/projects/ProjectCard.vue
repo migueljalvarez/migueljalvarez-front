@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import AdminBadge from '~/components/admin/AdminBadge.vue'
-  import AdminButton from '~/components/admin/AdminButton.vue'
+  import AdminIconButton from '~/components/admin/AdminIconButton.vue'
   import AdminHoursProgress from '~/components/admin/AdminHoursProgress.vue'
   import {
     deadlineInfo,
@@ -30,21 +30,34 @@
         <h3 class="truncate text-lg font-semibold text-brand-ink">{{ project.name }}</h3>
         <p class="truncate text-sm text-brand-muted">{{ clientName }}</p>
       </div>
-      <div class="flex shrink-0 flex-wrap justify-end gap-2">
+      <div class="flex shrink-0 items-center gap-1">
         <AdminBadge :tone="badge.tone">{{ badge.label }}</AdminBadge>
-        <AdminBadge v-if="project.publishable" icon="mdi:eye-outline">Publicable</AdminBadge>
+        <AdminIconButton
+          icon="mdi:pencil-outline"
+          :label="`Editar ${project.name}`"
+          @click="emit('edit')"
+        />
+        <AdminIconButton
+          icon="mdi:trash-can-outline"
+          tone="danger"
+          :label="`Eliminar ${project.name}`"
+          @click="emit('remove')"
+        />
       </div>
     </div>
+    <AdminBadge v-if="project.publishable" class="mt-2" icon="mdi:eye-outline">
+      Publicable
+    </AdminBadge>
 
     <AdminHoursProgress
-      class="mt-4"
+      class="mt-3"
       :used="project.usedHours"
       :total="project.budgetHours"
       :label="`Horas usadas de ${project.name}`"
       over-label="excede el presupuesto"
     />
 
-    <dl class="mt-4 grid grid-cols-3 gap-3 text-sm">
+    <dl class="mt-3 grid grid-cols-3 gap-3 text-sm">
       <div>
         <dt class="text-xs text-brand-muted">Tarifa</dt>
         <dd class="font-medium tabular-nums text-brand-ink">${{ project.rateUsd }}/h</dd>
@@ -65,16 +78,5 @@
         </dd>
       </div>
     </dl>
-
-    <div class="mt-4 flex flex-wrap justify-between gap-2 border-t border-brand-border pt-4">
-      <AdminButton
-        variant="danger"
-        :aria-label="`Eliminar ${project.name}`"
-        @click="emit('remove')"
-      >
-        Eliminar
-      </AdminButton>
-      <AdminButton :aria-label="`Editar ${project.name}`" @click="emit('edit')">Editar</AdminButton>
-    </div>
   </article>
 </template>
