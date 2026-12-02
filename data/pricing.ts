@@ -43,8 +43,8 @@ export const pricingTerms = (settings: SiteSettings = DEFAULT_SITE_SETTINGS): Pr
 ]
 
 /**
- * Con precios en pesos el dólar es solo una referencia. Texto en borrador, pendiente de revisión legal; va
- * junto a los precios.
+ * Con precios en pesos el dólar es solo una referencia. Texto vigente, pendiente de validación por un abogado
+ * colombiano; va junto a los precios.
  */
 export const PRICING_COP_NOTICE =
   'Precios en pesos colombianos (COP). El equivalente en dólares (USD) es solo de referencia, calculado con la TRM de la fecha indicada en cada precio según la Superintendencia Financiera; el cobro se hace en pesos al precio en COP de la propuesta aceptada. El valor definitivo consta en la propuesta.'

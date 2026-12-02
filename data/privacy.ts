@@ -1,5 +1,5 @@
 // Política de tratamiento de datos personales (Ley 1581 de 2012 y Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015).
-// BORRADOR: debe ser revisado por una persona con conocimiento legal antes de publicarse.
+// Versión vigente. Pendiente de validación por un abogado colombiano; no es asesoría legal.
 import type { LegalSection } from '~/types/legal'
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '~/utils/siteSettings'
 import {
