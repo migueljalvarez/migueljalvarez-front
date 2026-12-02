@@ -24,7 +24,9 @@
     offerFormDefaults,
     offerFormSchema,
     slugifyOfferTitle,
-    type ServiceOfferRecord
+    describeTrmSync,
+    type ServiceOfferRecord,
+    type TrmSyncResult
   } from '~/utils/admin/serviceOffers'
   import { formatCop, formatUsd } from '~/utils/pricing'
 
@@ -84,6 +86,30 @@
         ? `Precio de lanzamiento de «${offer.title}» apagado.`
         : `Precio de lanzamiento de «${offer.title}» encendido.`
     )
+
+  // --- TRM oficial: primero se revisa (la API no escribe) y solo después se aplica.
+  const hasCopOffers = computed(() => offers.value.some(offer => offer.priceFromCop != null))
+  const trmBusy = ref<'' | 'check' | 'apply'>('')
+  const trmError = ref('')
+  const trmResult = ref<TrmSyncResult | null>(null)
+  const trmView = computed(() => (trmResult.value ? describeTrmSync(trmResult.value) : null))
+  const runTrmSync = async (apply: boolean) => {
+    trmBusy.value = apply ? 'apply' : 'check'
+    trmError.value = ''
+    try {
+      trmResult.value = await api.post<TrmSyncResult>(
+        `service-offers/trm-sync?dryRun=${apply ? 'false' : 'true'}`
+      )
+      if (apply && trmResult.value.outcome === 'updated') {
+        await refresh()
+        announce('TRM de las ofertas actualizada.')
+      }
+    } catch (error) {
+      trmError.value = toAdminApiError(error).message
+    } finally {
+      trmBusy.value = ''
+    }
+  }
 
   // --- Crear y editar
   const formOpen = ref(false)
@@ -202,6 +228,45 @@
     <AdminNotice tone="success" :message="status" />
     <AdminNotice tone="error" :message="quickError" />
     <AdminNotice tone="warning" :message="noPublishedWarning" />
+
+    <section
+      v-if="isReady && hasCopOffers"
+      class="mb-4 rounded-2xl border border-brand-border bg-brand-surface-card p-4"
+      aria-labelledby="trm-sync-title"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="trm-sync-title" class="text-base font-semibold text-brand-ink">TRM oficial</h2>
+          <p class="mt-1 text-sm text-brand-muted">
+            Cada día a las 7:00 se compara con la TRM de la Superfinanciera y las ofertas se
+            actualizan solas si cambió un 5 % o más. Aquí puedes revisarla cuando quieras.
+          </p>
+        </div>
+        <AdminButton
+          :loading="trmBusy === 'check'"
+          loading-label="Consultando…"
+          :disabled="trmBusy === 'apply'"
+          @click="runTrmSync(false)"
+        >
+          <Icon name="mdi:refresh" size="20" aria-hidden="true" />
+          Revisar TRM oficial
+        </AdminButton>
+      </div>
+      <AdminNotice
+        gap="top"
+        :tone="trmView?.tone ?? 'success'"
+        :message="trmError || trmView?.text || ''"
+      >
+        <AdminButton
+          v-if="trmView?.canApply && !trmError"
+          :loading="trmBusy === 'apply'"
+          loading-label="Actualizando…"
+          @click="runTrmSync(true)"
+        >
+          Actualizar ahora
+        </AdminButton>
+      </AdminNotice>
+    </section>
 
     <AdminSkeleton
       v-if="isLoading"

@@ -223,3 +223,60 @@ export const offerFormDefaults = (
   sortOrder: String(offer?.sortOrder ?? order),
   isPublished: offer?.isPublished ?? false
 })
+
+/** Respuesta de `POST service-offers/trm-sync` (la API compara la TRM oficial con la guardada en las ofertas). */
+export type TrmSyncResult = {
+  dryRun: boolean
+  outcome: 'updated' | 'unchanged' | 'failed' | 'no-offers'
+  threshold: number
+  official: { value: number; date: string } | null
+  stored: { value: number; date: string | null } | null
+  diffPercent: number | null
+  offers: number
+}
+
+const formatTrm = (value: number) =>
+  value.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+/** Texto del panel para el resultado de la sincronización. `canApply`: la prueba dice que habría cambio. */
+export const describeTrmSync = (
+  result: TrmSyncResult
+): { tone: 'success' | 'warning' | 'error'; text: string; canApply: boolean } => {
+  if (result.outcome === 'failed') {
+    return {
+      tone: 'error',
+      text: 'No se pudo consultar la TRM oficial ahora. Se conserva la guardada y no se cambió nada; inténtalo más tarde.',
+      canApply: false
+    }
+  }
+  if (result.outcome === 'no-offers' || !result.official) {
+    return {
+      tone: 'warning',
+      text: 'No hay ofertas con precio en pesos, así que no hay TRM que actualizar.',
+      canApply: false
+    }
+  }
+  const official = formatTrm(result.official.value)
+  if (result.outcome === 'updated' && !result.dryRun) {
+    return {
+      tone: 'success',
+      text: `TRM actualizada a ${official} en ${result.offers} ${result.offers === 1 ? 'oferta' : 'ofertas'}.`,
+      canApply: false
+    }
+  }
+  const threshold = Math.round(result.threshold * 10_000) / 100
+  const stored = result.stored ? formatTrm(result.stored.value) : 'sin valor'
+  const diff = result.diffPercent === null ? 'n/d' : `${result.diffPercent} %`
+  if (result.outcome === 'unchanged') {
+    return {
+      tone: 'success',
+      text: `La TRM oficial es ${official} y la guardada ${stored} (diferencia ${diff}). Está bajo el ${threshold} %: no hace falta actualizar.`,
+      canApply: false
+    }
+  }
+  return {
+    tone: 'warning',
+    text: `La TRM oficial es ${official} y la guardada ${stored} (diferencia ${diff}, desde el ${threshold} %). Al actualizar se recalculan ${result.offers} ${result.offers === 1 ? 'oferta' : 'ofertas'}.`,
+    canApply: true
+  }
+}
