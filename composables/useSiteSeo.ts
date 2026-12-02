@@ -40,7 +40,9 @@ export const usePageSeo = (options: PageSeoOptions) => {
     ogDescription: options.description,
     ogUrl: url,
     ogImage: imageUrl,
-    ogImageAlt: options.imageAlt ?? 'Miguel Álvarez, desarrollo de software',
+    ogImageAlt: options.imageAlt ?? 'Miguel Álvarez, consultoría y desarrollo de software',
+    // La imagen por defecto mide 1200 × 630; las propias de cada ficha no declaran medidas.
+    ...(options.image ? {} : { ogImageWidth: 1200, ogImageHeight: 630 }),
     twitterCard: 'summary_large_image',
     twitterTitle: options.title,
     twitterDescription: options.description,
