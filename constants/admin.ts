@@ -130,6 +130,14 @@ export const ADMIN_NAV: AdminNavItem[] = [
     ]
   },
   {
+    label: 'Datos de cobro',
+    to: '/admin/payment',
+    icon: 'mdi:bank-outline',
+    group: 'management',
+    summary: 'Banco, cuenta y teléfono para tus cuentas de cobro. Son privados.',
+    planned: []
+  },
+  {
     label: 'Documentos',
     to: '/admin/documents',
     icon: 'mdi:file-sign',
