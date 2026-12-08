@@ -190,6 +190,12 @@ export default defineNuxtConfig({
         'Content-Security-Policy': ADMIN_CONTENT_SECURITY_POLICY
       }
     },
+    // Única ruta con cámara (prueba de lectura de códigos de barras).
+    '/admin/scan': {
+      headers: {
+        'Permissions-Policy': 'camera=(self), microphone=(), geolocation=(), payment=()'
+      }
+    },
     // Enlaces antiguos del panel viejo.
     '/dashboard/**': { redirect: '/admin' },
     // Pantallas del panel que se unieron a otra (los marcadores llevan a la sección dentro de la pantalla nueva).

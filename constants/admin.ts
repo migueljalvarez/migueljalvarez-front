@@ -164,6 +164,14 @@ export const ADMIN_NAV: AdminNavItem[] = [
     summary:
       'Lo que escriben los usuarios de la app Mi Despensa: ideas, problemas y otros comentarios.',
     planned: []
+  },
+  {
+    label: 'Prueba de cámara',
+    to: '/admin/scan',
+    icon: 'mdi:barcode-scan',
+    group: 'more',
+    summary: 'Lee códigos de barras con la cámara y copia la lista.',
+    planned: []
   }
 ]
 
