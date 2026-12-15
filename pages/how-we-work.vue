@@ -7,8 +7,7 @@
 
   usePageSeo({
     title: 'Cómo trabajo: código y accesos tuyos',
-    description:
-      'Mis compromisos, lo que no hago y cómo trabajamos juntos: acuerdos claros, código y accesos tuyos, y respuestas a las preguntas frecuentes.',
+    description: 'Mis compromisos, lo que no hago, cómo trabajamos y las preguntas frecuentes.',
     path: '/como-trabajo'
   })
   useBreadcrumbJsonLd([{ name: 'Cómo trabajo', path: '/como-trabajo' }])

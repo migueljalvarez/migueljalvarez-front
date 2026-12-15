@@ -66,8 +66,8 @@ export const HOME_COPY = {
     heading: 'La tecnología es importante. Entender el problema, todavía más.',
     descriptionStart:
       'Mi trabajo no empieza escogiendo un framework. Empieza entendiendo qué quieres lograr, qué tienes hoy, y qué es',
-    viable: 'viable con tu presupuesto y tus tiempos',
-    descriptionEnd: '— no todo lo que suena bien técnicamente es lo correcto para tu negocio.',
+    viable: 'viable con tu presupuesto y tus tiempos.',
+    descriptionEnd: 'Lo que suena bien en lo técnico no siempre le sirve a tu negocio.',
     prompt: '¿En qué punto estás?',
     detailsCta: 'Ver detalle',
     detailLabels: {
@@ -83,8 +83,8 @@ export const HOME_COPY = {
       'Según lo que necesites, entro en una o varias de estas etapas. Si el proyecto lo pide, sumo colaboradores de confianza; yo sigo siendo tu único interlocutor.'
   },
   portfolio: {
-    heading: 'Proyectos que generan impacto',
-    description: 'Tecnología aplicada a necesidades concretas, para construir herramientas útiles.',
+    heading: 'Lo que he construido',
+    description: 'Dos productos propios, en beta.',
     allLabel: 'Portafolio completo',
     allHeading: '¿Buscas algo más?',
     allDescription: 'Explora más proyectos y conoce el contexto detrás de cada uno.',
@@ -94,7 +94,7 @@ export const HOME_COPY = {
     eyebrow: 'Sobre mí',
     heading: 'Un poco más sobre mí',
     role: 'Desarrollador de software',
-    tagline: 'Desarrollo de software que parte de tu necesidad y está listo para crecer.',
+    tagline: 'Software que parte de tu necesidad.',
     name: 'Miguel Álvarez',
     interests: ['Cultura geek', 'Café & charlas', 'Aprendizaje continuo'],
     principleLabel: 'Principio clave',
@@ -163,7 +163,7 @@ export const HOME_COPY = {
   },
   work: {
     eyebrow: 'Cómo trabajo',
-    heading: 'Acuerdos claros para construir con confianza',
+    heading: 'Lo que acordamos antes de empezar',
     cta: 'Ver cómo trabajo'
   }
 }
@@ -191,12 +191,11 @@ export const DEVELOPMENT_PHASES = [
   },
   {
     title: 'Planificación y arquitectura',
-    description: 'Priorizamos el alcance y elegimos la tecnología y la arquitectura adecuadas.'
+    description: 'Priorizamos el alcance y elegimos tecnología y arquitectura.'
   },
   {
     title: 'Diseño de experiencia',
-    description:
-      'Organizamos los flujos y la interfaz para que el producto sea fácil de entender y de usar.'
+    description: 'Organizamos flujos e interfaz para que se entienda sin explicación.'
   },
   {
     title: 'Desarrollo e integración',
@@ -204,7 +203,7 @@ export const DEVELOPMENT_PHASES = [
   },
   {
     title: 'Pruebas y validación',
-    description: 'Comprobamos que todo funcione y cumpla los objetivos acordados.'
+    description: 'Comprobamos que funcione como se acordó.'
   },
   {
     title: 'Despliegue y evolución',
