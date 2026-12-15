@@ -19,3 +19,10 @@ export const isAllowedOrigin = (
   }
   return true
 }
+
+// Para el conteo de clics se exige además que venga al menos uno de los dos encabezados.
+export const isTrackOriginAllowed = (
+  origin: string | undefined,
+  referer: string | undefined,
+  allowed: string[]
+): boolean => Boolean(origin || referer) && isAllowedOrigin(origin, referer, allowed)
