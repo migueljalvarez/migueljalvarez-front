@@ -80,7 +80,7 @@ export const HOME_COPY = {
   process: {
     heading: 'Cómo avanzamos, etapa por etapa',
     description:
-      'Según lo que necesites, entro en una o varias de estas etapas. Si el proyecto lo pide, sumo colaboradores de confianza; yo sigo siendo tu único interlocutor.'
+      'Entro en una o varias etapas, según lo que necesites. Si el proyecto lo pide, sumo colaboradores de confianza; sigo siendo tu único interlocutor.'
   },
   portfolio: {
     heading: 'Lo que he construido',
