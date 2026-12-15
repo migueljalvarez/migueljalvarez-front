@@ -2,6 +2,7 @@
   import { Button, Heading } from '~/components/atoms'
   import ProjectDetail from '~/components/templates/ProjectDetail/ProjectDetail.vue'
   import type { PortfolioType } from '~/types/common'
+  import { serializeJsonLd } from '~/utils/jsonLd'
   import {
     absoluteUrl,
     buildBreadcrumbList,
@@ -69,7 +70,7 @@
         ? [
             {
               type: 'application/ld+json',
-              innerHTML: JSON.stringify(
+              innerHTML: serializeJsonLd(
                 buildBreadcrumbList(siteUrl, [
                   { name: 'Portafolio', path: '/portafolio' },
                   { name: project.value.title, path: `/portafolio/${slug.value}` }
@@ -78,7 +79,7 @@
             },
             {
               type: 'application/ld+json',
-              innerHTML: JSON.stringify(buildProjectSchema(siteUrl, project.value))
+              innerHTML: serializeJsonLd(buildProjectSchema(siteUrl, project.value))
             }
           ]
         : []

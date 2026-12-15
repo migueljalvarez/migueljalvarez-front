@@ -1,3 +1,4 @@
+import { serializeJsonLd } from '~/utils/jsonLd'
 import { buildBreadcrumbList, type BreadcrumbItem } from '~/utils/seo'
 
 // El nombre lleva versión: LinkedIn, WhatsApp y Facebook guardan la imagen por dirección. Al cambiarla, se cambia el nombre.
@@ -62,7 +63,7 @@ export const useBreadcrumbJsonLd = (items: BreadcrumbItem[]) => {
     script: [
       {
         type: 'application/ld+json',
-        innerHTML: JSON.stringify(buildBreadcrumbList(siteUrl, items))
+        innerHTML: serializeJsonLd(buildBreadcrumbList(siteUrl, items))
       }
     ]
   })

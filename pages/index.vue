@@ -2,6 +2,7 @@
   import Main from '~/components/templates/Main/Main.vue'
   import { Section } from '~/components/organisms'
   import { META, MY_SOCIAL_MEDIA } from '~/constants/common'
+  import { serializeJsonLd } from '~/utils/jsonLd'
   import { lazySection } from '~/utils/lazySection'
 
   // Solo el hero es crítico; el resto se hidrata al acercarse (ver utils/lazySection.ts).
@@ -29,7 +30,7 @@
     script: [
       {
         type: 'application/ld+json',
-        innerHTML: JSON.stringify({
+        innerHTML: serializeJsonLd({
           '@context': 'https://schema.org',
           '@graph': [
             {

@@ -39,3 +39,9 @@ export const verifyFormToken = (
   if (age > maxAgeMs) return 'expired'
   return 'ok'
 }
+
+export type TokenPolicy = 'enforce' | 'skip' | 'closed'
+
+// En producción sin clave el formulario falla cerrado; fuera de producción el token es opcional.
+export const tokenPolicy = (secret: string | undefined, isProduction: boolean): TokenPolicy =>
+  secret ? 'enforce' : isProduction ? 'closed' : 'skip'
