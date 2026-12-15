@@ -106,7 +106,7 @@ export const HOME_COPY = {
       'Un proyecto que no se piensa a futuro termina en reprocesos y en módulos que nadie entiende por separado. Por eso dimensiono antes de construir.',
     howIWorkTitle: 'Cómo pienso mi trabajo',
     howIWork:
-      'He trabajado con equipos internacionales de habla hispana en IoT, LegalTech, consultoría e identidad digital. Cambiar de sector tantas veces me enseñó a reconocer los errores que casi nadie nota hasta que ya duelen.',
+      'He trabajado con equipos internacionales de habla hispana en IoT, LegalTech, consultoría e identidad digital, y hoy también construyo mis propios productos. Cambiar de sector tantas veces me enseñó a reconocer los errores que casi nadie nota hasta que ya duelen.',
     beyondWorkTitle: 'Fuera del trabajo',
     beyondWork:
       'Soy relajado y tranquilo, apasionado de la tecnología y la cultura geek. Me gusta salir a caminar y olvidarme un poco de las cosas, los días de pizza, las salidas con amigos y compartir siempre un buen café. También relajarme viendo películas y series, y estar siempre buscando algo nuevo que aprender.',
