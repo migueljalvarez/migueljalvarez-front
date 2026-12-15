@@ -135,7 +135,7 @@
         :aria-selected="active === index"
         :aria-controls="`${uid}-panel-${index}`"
         :tabindex="active === index ? 0 : -1"
-        class="min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white motion-reduce:transition-none"
+        class="min-h-11 cursor-pointer rounded-lg border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white motion-reduce:transition-none"
         :class="
           active === index
             ? 'border-brand-warm/60 bg-brand-warm/12 text-brand-text-strong'
@@ -194,7 +194,7 @@
               :class="rowOn(index, rowIndex) ? 'is-on' : ''"
             >
               <span
-                class="grid size-7 place-items-center rounded-lg bg-brand-blue/20 text-brand-blue-light"
+                class="grid size-7 place-items-center rounded-lg bg-brand-warm/20 text-brand-warm"
                 aria-hidden="true"
               >
                 <Icon :name="row.icon" size="16" />

@@ -22,7 +22,7 @@
 </script>
 
 <template>
-  <dl class="m-0 grid rounded-xl border border-brand-border bg-brand-surface" :class="columns">
+  <dl class="m-0 grid rounded-2xl border border-brand-border bg-brand-surface" :class="columns">
     <!-- La etiqueta va primero en el DOM (término) y la cifra se ve arriba (flex-col-reverse). -->
     <div
       v-for="(item, index) in items"

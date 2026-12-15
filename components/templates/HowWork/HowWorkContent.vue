@@ -52,7 +52,7 @@
           :key="item.question"
           as="details"
           tone="light"
-          class="group rounded-xl px-5 py-4"
+          class="group rounded-2xl px-5 py-4"
         >
           <summary
             class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand-ink marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"

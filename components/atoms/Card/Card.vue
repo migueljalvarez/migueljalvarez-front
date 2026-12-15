@@ -18,7 +18,7 @@
       props.tone === 'light' &&
         'rounded-2xl border-brand-border bg-brand-surface-card text-brand-ink',
       props.tone === 'soft' &&
-        'rounded-xl border-brand-border bg-brand-surface-soft text-brand-ink',
+        'rounded-2xl border-brand-border bg-brand-surface-soft text-brand-ink',
       props.tone === 'dark' &&
         'rounded-2xl border-brand-border-strong/70 bg-brand-surface-panel text-brand-text-strong',
       props.elevated && 'shadow-card',

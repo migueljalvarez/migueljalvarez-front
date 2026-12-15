@@ -21,7 +21,7 @@
     class="inline-flex items-center border text-xs font-medium"
     :class="[
       tones[tone],
-      pill ? 'rounded-full' : 'rounded-md',
+      'rounded-lg',
       size === 'md' ? 'px-2.5 py-1' : 'px-2 py-0.5',
       uppercase ? 'font-semibold uppercase tracking-wide' : ''
     ]"
