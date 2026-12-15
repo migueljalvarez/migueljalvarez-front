@@ -48,7 +48,7 @@
           <span
             v-for="tag in tags"
             :key="tag"
-            class="rounded-full bg-brand-surface-soft px-3 py-1 text-xs font-semibold text-brand-accent-text"
+            class="rounded-lg bg-brand-surface-soft px-3 py-1 text-xs font-semibold text-brand-accent-text"
           >
             {{ tag }}
           </span>
@@ -100,7 +100,7 @@
       :height="720"
       loading="eager"
       fetchpriority="high"
-      class="relative aspect-video w-full rounded-[1.25rem] md:aspect-auto md:h-140"
+      class="relative aspect-video w-full rounded-2xl md:aspect-auto md:h-140"
     />
 
     <ProjectStory
@@ -132,7 +132,7 @@
     </section>
 
     <aside
-      class="flex flex-col gap-6 rounded-[1.25rem] bg-surface-inverse p-7 text-brand-text-strong md:flex-row md:items-center md:justify-between md:p-12"
+      class="flex flex-col gap-6 rounded-2xl bg-surface-inverse p-7 text-brand-text-strong md:flex-row md:items-center md:justify-between md:p-12"
       aria-labelledby="project-cta-heading"
     >
       <div class="max-w-xl">

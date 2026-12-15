@@ -1,5 +1,8 @@
 import { createPublicApiClient } from '../utils/publicApiClient'
 import { createRateLimiter } from '../utils/rateLimit'
+import { isTrackOriginAllowed } from '../utils/sameOrigin'
+import { logRejection } from '../utils/securityLog'
+import { siteOrigins } from '../utils/siteOrigins'
 import {
   forwardTrack,
   hashIp,
@@ -20,6 +23,14 @@ export default defineEventHandler(async event => {
   const done = () => {
     setResponseStatus(event, 204)
     return null
+  }
+
+  // Solo desde nuestro propio sitio: exige Origin o Referer propio (no cuenta el evento si falta o no coincide).
+  const origin = getRequestHeader(event, 'origin')
+  const referer = getRequestHeader(event, 'referer')
+  if (!isTrackOriginAllowed(origin, referer, siteOrigins(event))) {
+    logRejection('track', 'bad_origin_track')
+    throw createError({ statusCode: 400, statusMessage: 'Solicitud no válida' })
   }
 
   // Rastreadores conocidos: se ignoran sin guardar el user agent.

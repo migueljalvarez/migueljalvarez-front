@@ -16,8 +16,6 @@ export type PortfolioListProps = {
   showFilters?: boolean
   /** Enlace «Ver todos los proyectos» (home). */
   showViewAll?: boolean
-  /** Animación de entrada al hacerse visible. */
-  reveal?: boolean
 }
 
 export type ProjectDetailProps = {

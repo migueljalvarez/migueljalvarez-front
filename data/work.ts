@@ -41,12 +41,12 @@ export const WORK_POLICY_BLOCKS: WorkPolicyBlock[] = [
   {
     id: 'codigo',
     title: 'El código',
-    text: 'El repositorio vive en tu cuenta desde el primer día. Al completar el pago, los derechos patrimoniales del código desarrollado para ti pasan a ser tuyos, por contrato. Mis librerías y herramientas previas, y el software open source, conservan su licencia original. Lo escribo pensando en su propósito y legibilidad, para que otros puedan mantenerlo.'
+    text: 'El repositorio vive en tu cuenta desde el primer día. Al completar el pago, los derechos patrimoniales del código desarrollado para ti pasan a ser tuyos, por contrato. Mis librerías y herramientas previas, y el software open source, conservan su licencia original. Lo escribo para que otra persona pueda mantenerlo.'
   },
   {
     id: 'lanzamiento',
     title: 'Después del lanzamiento',
-    text: 'Publicar es un comienzo, no el final. Podemos definir soporte y evolución según las necesidades reales del producto, con responsabilidades y tiempos acordados.'
+    text: 'Después de publicar hay trabajo: podemos acordar soporte y mejoras, con alcance y tiempos acordados.'
   },
   {
     id: 'ia',

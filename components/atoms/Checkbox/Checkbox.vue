@@ -30,7 +30,7 @@
       :disabled="disabled"
       :aria-invalid="invalid || undefined"
       :aria-describedby="describedby"
-      class="app-checkbox mt-0.5 size-5 shrink-0 cursor-pointer rounded-md border-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed motion-reduce:transition-none"
+      class="app-checkbox mt-0.5 size-5 shrink-0 cursor-pointer rounded-lg border-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed motion-reduce:transition-none"
       :class="
         tone === 'light'
           ? [

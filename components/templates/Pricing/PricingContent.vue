@@ -15,7 +15,6 @@
   <Section id="como-cobro" class="gap-8 bg-brand-surface px-4 py-12 md:gap-10 md:py-16">
     <div class="mx-auto w-full max-w-7xl">
       <SectionHeader
-        :eyebrow="PRICING_COPY.eyebrow"
         :heading="PRICING_COPY.heading"
         :description="PRICING_COPY.description"
         level="h1"
@@ -47,7 +46,7 @@
 
     <div class="mx-auto w-full max-w-7xl">
       <aside
-        class="flex flex-col gap-6 rounded-[1.25rem] bg-surface-inverse p-7 text-brand-text-strong md:flex-row md:items-center md:justify-between md:p-12"
+        class="flex flex-col gap-6 rounded-2xl bg-surface-inverse p-7 text-brand-text-strong md:flex-row md:items-center md:justify-between md:p-12"
         aria-labelledby="pricing-cta-heading"
       >
         <div class="max-w-xl">

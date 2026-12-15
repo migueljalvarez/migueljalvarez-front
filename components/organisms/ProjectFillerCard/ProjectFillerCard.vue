@@ -1,29 +1,39 @@
 <script lang="ts" setup>
-  import { Button } from '~/components/atoms'
-  import { WHATSAPP_URL } from '~/constants/common'
-  import type { ProjectFillerCardProps } from '../organism'
+  import { computed } from 'vue'
+  import { Button, HexMarker } from '~/components/atoms'
+  import { contactBenefits, HOME_COPY, WHATSAPP_CTA_LABEL, WHATSAPP_URL } from '~/constants/common'
+  import { nextProjectSteps } from '~/utils/portfolioList'
 
-  // «Siguiente proyecto»: tarjeta que NO es un proyecto (no cuenta para el orden ni para el SEO). El listado la
-  // pone al final del grid solo mientras haya menos de 3 proyectos publicados.
-  withDefaults(defineProps<ProjectFillerCardProps>(), { headingLevel: 'h2' })
+  // Invitación bajo los proyectos; no es un proyecto (no cuenta para el orden ni el SEO).
+  const { settings } = useSiteSettings()
+  const steps = computed(() => nextProjectSteps(settings.value.freeFirstConsultation))
+  // El primer beneficio lleva el plazo del panel; el punto final se añade aquí para no tocar contactBenefits.
+  const responseNote = computed(() => `${contactBenefits(settings.value)[0]}.`)
 </script>
 
 <template>
+  <!-- Los textos viven aquí y no en constants: «cuéntame» ya llega al tope de copyQuality allí. -->
   <aside
-    class="flex min-w-0 flex-col justify-center gap-4 rounded-[1.25rem] border-2 border-dashed border-logo-blue/40 bg-tint p-8 text-brand-ink md:p-10"
+    class="flex min-w-0 flex-col gap-5 rounded-2xl border border-solid border-brand-border bg-brand-surface-card p-6 text-brand-ink md:p-8"
     aria-label="Siguiente proyecto"
   >
-    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-logo-blue">
-      Siguiente proyecto
-    </p>
-    <component :is="headingLevel" class="text-2xl font-semibold leading-tight md:text-3xl">
-      Aquí puede ir el tuyo.
-    </component>
-    <p class="max-w-md text-base leading-7 text-brand-muted">
-      Estoy tomando nuevos proyectos. Cuéntame qué problema quieres resolver y lo definimos juntos
-      antes de escribir una línea de código.
-    </p>
-    <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    <div class="flex flex-col gap-2">
+      <p class="text-xs font-semibold uppercase tracking-wider text-logo-blue">
+        Siguiente proyecto
+      </p>
+      <p class="text-2xl font-semibold leading-tight">Tu proyecto puede ser el siguiente</p>
+    </div>
+    <ol class="flex flex-col gap-4">
+      <li v-for="(step, index) in steps" :key="step.title" class="flex items-start gap-3">
+        <HexMarker :label="String(index + 1)" compact />
+        <div class="min-w-0">
+          <p class="text-base font-semibold leading-6">{{ step.title }}</p>
+          <p class="text-sm leading-6 text-brand-muted">{{ step.support }}</p>
+        </div>
+      </li>
+    </ol>
+    <p class="text-sm leading-6 text-brand-muted">{{ responseNote }}</p>
+    <div class="mt-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
       <Button
         as="a"
         :href="WHATSAPP_URL"
@@ -32,18 +42,17 @@
         theme="whatsapp"
         icon="mdi:whatsapp"
         icon-position="left"
-        class="sm:w-fit"
+        class="sm:w-fit sm:shrink-0"
       >
-        Hablemos por WhatsApp
+        {{ WHATSAPP_CTA_LABEL }}
       </Button>
-      <Button
-        v-track="{ id: 'cta_ver_como_trabajo' }"
+      <NuxtLink
         to="/como-trabajo"
-        theme="secondary"
-        class="border-brand-accent text-brand-accent hover:bg-brand-white/60 sm:w-fit"
+        class="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-logo-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-logo-blue"
       >
-        Ver cómo trabajo
-      </Button>
+        {{ HOME_COPY.work.cta }}
+        <Icon name="mdi:arrow-right" size="16" aria-hidden="true" />
+      </NuxtLink>
     </div>
   </aside>
 </template>

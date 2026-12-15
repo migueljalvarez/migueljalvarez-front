@@ -6,7 +6,12 @@
   import { HOME_COPY } from '~/constants/common'
   import type { PortfolioFilter } from '~/types/portfolio'
   import { getAvailablePortfolioFilters } from '~/utils/portfolioFilters'
-  import { filterPortfolioCards, showFillerCard, splitFeatured } from '~/utils/portfolioList'
+  import {
+    fillerSpansFullWidth,
+    filterPortfolioCards,
+    showFillerCard,
+    splitFeatured
+  } from '~/utils/portfolioList'
   import type { PortfolioListProps } from '../template'
 
   // Portafolio público (`/portafolio` y la home): destacado a ancho completo, resto en grid de 2 columnas y, con
@@ -14,17 +19,12 @@
   const props = withDefaults(defineProps<PortfolioListProps>(), {
     eyebrow: 'Portafolio',
     heading: 'Lo que he construido y por qué',
-    description:
-      'Una selección de productos, plataformas y sistemas construidos para resolver problemas concretos.',
+    description: 'Productos propios construidos para resolver problemas concretos.',
     headingLevel: 'h1',
     sectionId: 'portfolio-page',
     showFilters: true,
-    showViewAll: false,
-    reveal: false
+    showViewAll: false
   })
-
-  const sectionRef = ref<HTMLElement | null>(null)
-  if (props.reveal) useSectionReveal(sectionRef, 0.14)
 
   // Bajo el h1 de la página los títulos de tarjeta son h2; bajo el h2 de la home, h3.
   const cardHeadingLevel = computed(() => (props.headingLevel === 'h1' ? 'h2' : 'h3'))
@@ -48,8 +48,7 @@
 <template>
   <section
     :id="sectionId"
-    ref="sectionRef"
-    class="portfolio-reveal mx-auto w-full max-w-7xl"
+    class="mx-auto w-full max-w-7xl"
     :aria-labelledby="`${sectionId}-heading`"
   >
     <header class="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
@@ -108,32 +107,11 @@
           :project="project"
           :heading-level="cardHeadingLevel"
         />
-        <ProjectFillerCard v-if="showFiller" :heading-level="cardHeadingLevel" />
+        <ProjectFillerCard
+          v-if="showFiller"
+          :class="{ 'md:col-span-2': fillerSpansFullWidth(split.rest.length) }"
+        />
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-  .portfolio-reveal.is-reveal-pending {
-    opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity 0.5s ease,
-      transform 0.5s ease;
-  }
-
-  .portfolio-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .portfolio-reveal,
-    .portfolio-reveal.is-reveal-pending {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
-</style>

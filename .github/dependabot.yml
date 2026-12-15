@@ -18,6 +18,9 @@ updates:
       # @nuxt/image 2.2 exige Nuxt 4 y estree-walker 2 es necesario a propósito (ver AGENTS.md).
       - dependency-name: estree-walker
         update-types: ['version-update:semver-major']
+      # ESLint 10 es incompatible con eslint-plugin-import 2.32.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /

@@ -14,9 +14,8 @@
   <Section id="como-trabajo" class="gap-8 bg-brand-surface px-4 py-12 md:gap-10 md:py-16">
     <div class="mx-auto w-full max-w-7xl">
       <SectionHeader
-        eyebrow="Cómo trabajo"
-        heading="Acuerdos claros para construir con confianza"
-        description="Una colaboración funciona mejor cuando sabemos qué esperar, cómo tomamos decisiones y qué pasa después de entregar."
+        heading="Lo que acordamos antes de empezar"
+        description="Qué esperar de mí y qué pasa después de entregar."
         level="h1"
         class="max-w-3xl"
       />
@@ -53,7 +52,7 @@
           :key="item.question"
           as="details"
           tone="light"
-          class="group rounded-xl px-5 py-4"
+          class="group rounded-2xl px-5 py-4"
         >
           <summary
             class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand-ink marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"

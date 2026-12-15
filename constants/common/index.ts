@@ -15,6 +15,29 @@ export const contactBenefits = (settings: SiteSettings = DEFAULT_SITE_SETTINGS) 
 export const contactCompactDescription = (settings: SiteSettings = DEFAULT_SITE_SETTINGS) =>
   `Escríbeme; procuro responder en menos de ${settings.responseHours} horas hábiles.`
 
+export const CONTACT_COMPACT_COPY = {
+  legal: { heading: '¿Tienes dudas sobre este documento?' },
+  portfolio: { heading: '¿Viste algo parecido a lo que necesitas?' }
+}
+
+export const contactPortfolioDescription = (settings: SiteSettings = DEFAULT_SITE_SETTINGS) =>
+  `Escríbeme y vemos si encaja; procuro responder en menos de ${settings.responseHours} horas hábiles.`
+
+/** Título y frase del pie compacto; sin variante (o desconocida) queda el texto legal. */
+export const contactCompactCopy = (
+  variant?: unknown,
+  settings: SiteSettings = DEFAULT_SITE_SETTINGS
+) =>
+  variant === 'portfolio'
+    ? {
+        heading: CONTACT_COMPACT_COPY.portfolio.heading,
+        description: contactPortfolioDescription(settings)
+      }
+    : {
+        heading: CONTACT_COMPACT_COPY.legal.heading,
+        description: contactCompactDescription(settings)
+      }
+
 export const HOME_HERO_COPY = {
   /** Quién soy. */
   eyebrow: 'Miguel Álvarez · Desarrollador de software',
@@ -35,15 +58,16 @@ export const HOME_HERO_COPY = {
 }
 export const HOME_COPY = {
   hero: {
-    availability: 'Disponible para nuevos proyectos y consultoría técnica'
+    availability: 'Disponible para nuevos proyectos y consultoría técnica',
+    proofPrefix: 'Disponible'
   },
   services: {
     eyebrow: 'Antes de construir',
     heading: 'La tecnología es importante. Entender el problema, todavía más.',
     descriptionStart:
       'Mi trabajo no empieza escogiendo un framework. Empieza entendiendo qué quieres lograr, qué tienes hoy, y qué es',
-    viable: 'viable con tu presupuesto y tus tiempos',
-    descriptionEnd: '— no todo lo que suena bien técnicamente es lo correcto para tu negocio.',
+    viable: 'viable con tu presupuesto y tus tiempos.',
+    descriptionEnd: 'Lo que suena bien en lo técnico no siempre le sirve a tu negocio.',
     prompt: '¿En qué punto estás?',
     detailsCta: 'Ver detalle',
     detailLabels: {
@@ -54,14 +78,13 @@ export const HOME_COPY = {
     }
   },
   process: {
-    eyebrow: 'Proceso',
     heading: 'Cómo avanzamos, etapa por etapa',
     description:
       'Según lo que necesites, entro en una o varias de estas etapas. Si el proyecto lo pide, sumo colaboradores de confianza; yo sigo siendo tu único interlocutor.'
   },
   portfolio: {
-    heading: 'Proyectos que generan impacto',
-    description: 'Tecnología aplicada a necesidades concretas, para construir herramientas útiles.',
+    heading: 'Lo que he construido',
+    description: 'Dos productos propios, en beta.',
     allLabel: 'Portafolio completo',
     allHeading: '¿Buscas algo más?',
     allDescription: 'Explora más proyectos y conoce el contexto detrás de cada uno.',
@@ -71,19 +94,19 @@ export const HOME_COPY = {
     eyebrow: 'Sobre mí',
     heading: 'Un poco más sobre mí',
     role: 'Desarrollador de software',
-    tagline: 'Desarrollo de software que parte de tu necesidad y está listo para crecer.',
+    tagline: 'Software que parte de tu necesidad.',
     name: 'Miguel Álvarez',
     interests: ['Cultura geek', 'Café & charlas', 'Aprendizaje continuo'],
     principleLabel: 'Principio clave',
     location: 'Medellín, Colombia',
     remote: 'Trabajo en remoto',
     intro:
-      'Soy Miguel y llevo más de {años} años haciendo software. Hoy trabajo con emprendedores y negocios para convertir una necesidad en una herramienta que sí se use. Te explico cada decisión en palabras sencillas y te digo cuando algo no te conviene.',
+      'Soy Miguel y hago software. Hoy trabajo con emprendedores y negocios para convertir una necesidad en una herramienta que sí se use. Te explico cada decisión en palabras sencillas y te digo cuando algo no te conviene.',
     quote:
       'Un proyecto que no se piensa a futuro termina en reprocesos y en módulos que nadie entiende por separado. Por eso dimensiono antes de construir.',
     howIWorkTitle: 'Cómo pienso mi trabajo',
     howIWork:
-      'He trabajado con equipos internacionales de habla hispana en IoT, LegalTech, consultoría e identidad digital. Cambiar de sector tantas veces me enseñó a reconocer los errores que casi nadie nota hasta que ya duelen.',
+      'He trabajado con equipos internacionales de habla hispana en IoT, LegalTech, consultoría e identidad digital, y hoy también construyo mis propios productos. Cambiar de sector tantas veces me enseñó a reconocer los errores que casi nadie nota hasta que ya duelen.',
     beyondWorkTitle: 'Fuera del trabajo',
     beyondWork:
       'Soy relajado y tranquilo, apasionado de la tecnología y la cultura geek. Me gusta salir a caminar y olvidarme un poco de las cosas, los días de pizza, las salidas con amigos y compartir siempre un buen café. También relajarme viendo películas y series, y estar siempre buscando algo nuevo que aprender.',
@@ -103,7 +126,7 @@ export const HOME_COPY = {
       'No necesitas tener un documento técnico ni todos los requisitos definidos. Cuéntame qué quieres hacer, qué problema tienes o qué quieres mejorar. Primero hablamos; después vemos si puedo ayudarte.',
     benefits: contactBenefits(),
     compact: {
-      heading: '¿Tienes dudas sobre este documento?',
+      heading: CONTACT_COMPACT_COPY.legal.heading,
       description: contactCompactDescription(),
       cta: 'Escríbeme'
     },
@@ -140,7 +163,7 @@ export const HOME_COPY = {
   },
   work: {
     eyebrow: 'Cómo trabajo',
-    heading: 'Acuerdos claros para construir con confianza',
+    heading: 'Lo que acordamos antes de empezar',
     cta: 'Ver cómo trabajo'
   }
 }
@@ -168,12 +191,11 @@ export const DEVELOPMENT_PHASES = [
   },
   {
     title: 'Planificación y arquitectura',
-    description: 'Priorizamos el alcance y elegimos la tecnología y la arquitectura adecuadas.'
+    description: 'Priorizamos el alcance y elegimos tecnología y arquitectura.'
   },
   {
     title: 'Diseño de experiencia',
-    description:
-      'Organizamos los flujos y la interfaz para que el producto sea fácil de entender y de usar.'
+    description: 'Organizamos flujos e interfaz para que se entienda sin explicación.'
   },
   {
     title: 'Desarrollo e integración',
@@ -181,7 +203,7 @@ export const DEVELOPMENT_PHASES = [
   },
   {
     title: 'Pruebas y validación',
-    description: 'Comprobamos que todo funcione y cumpla los objetivos acordados.'
+    description: 'Comprobamos que funcione como se acordó.'
   },
   {
     title: 'Despliegue y evolución',

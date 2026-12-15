@@ -34,7 +34,7 @@
   <!-- Tarjeta de grid: clicable entera hacia la ficha con el enlace «Ver detalle» extendido (::after);
        el enlace externo va por encima (z-20) para no anidar enlaces. -->
   <article
-    class="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[1.25rem] bg-brand-surface-card text-brand-ink has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-logo-blue"
+    class="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl bg-brand-surface-card text-brand-ink has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-logo-blue"
     :class="[
       featured ? 'shadow-card-lg lg:flex-row' : 'shadow-card',
       !featured && detailHref ? 'cursor-pointer' : ''
@@ -54,13 +54,13 @@
       />
       <span
         v-if="firstTag"
-        class="absolute left-4 top-4 z-10 max-w-[70%] truncate rounded-full bg-brand-white px-3 py-1.5 text-xs font-semibold text-brand-ink shadow-card"
+        class="absolute left-4 top-4 z-10 max-w-[70%] truncate rounded-lg bg-brand-white px-3 py-1.5 text-xs font-semibold text-brand-ink shadow-card"
       >
         {{ firstTag }}
       </span>
       <span
         v-if="inDevelopment"
-        class="absolute right-4 top-4 z-10 rounded-full bg-brand-warm px-3 py-1.5 text-xs font-semibold text-brand-navy"
+        class="absolute right-4 top-4 z-10 rounded-lg bg-brand-warm px-3 py-1.5 text-xs font-semibold text-brand-navy"
       >
         En desarrollo
       </span>

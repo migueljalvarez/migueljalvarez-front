@@ -5,11 +5,13 @@ import { processContact } from '../../utils/contactFlow'
 import { consentRecord, contactSchema, SUBJECT_LABELS } from '../../utils/contactSchema'
 import { checkEmailPolicy, countLinks, emailDomain, MAX_LINKS } from '../../utils/contactValidation'
 import { checkMailDomain } from '../../utils/emailDomain'
-import { deriveFormKey, verifyFormToken } from '../../utils/formToken'
+import { deriveFormKey, tokenPolicy, verifyFormToken } from '../../utils/formToken'
 import { saveLead } from '../../utils/leadIntake'
 import { createPublicApiClient } from '../../utils/publicApiClient'
 import { createRateLimiter } from '../../utils/rateLimit'
 import { isAllowedOrigin } from '../../utils/sameOrigin'
+import { logRejection, type RejectionCode } from '../../utils/securityLog'
+import { siteOrigins } from '../../utils/siteOrigins'
 
 const escapeHtml = (value: string) =>
   value
@@ -53,8 +55,16 @@ const globalLimiter = createRateLimiter({ max: 40, windowMs: RATE_LIMIT_WINDOW_M
 const MAX_BODY_BYTES = 20_000
 
 /** Error con un código estable que el formulario traduce a un mensaje claro (nunca el detalle interno). */
-const refuse = (statusCode: number, code: string, statusMessage: string, extra = {}) =>
-  createError({ statusCode, statusMessage, data: { code, ...extra } })
+const refuse = (
+  statusCode: number,
+  code: string,
+  statusMessage: string,
+  extra = {},
+  logCode?: RejectionCode
+) => {
+  logRejection('contact', logCode ?? (code as RejectionCode))
+  return createError({ statusCode, statusMessage, data: { code, ...extra } })
+}
 
 export default defineEventHandler(async event => {
   const ip = getClientIp(event)
@@ -64,13 +74,11 @@ export default defineEventHandler(async event => {
   }
 
   // Solo desde nuestro propio sitio y solo JSON de tamaño razonable.
-  const requestOrigin = getRequestURL(event, { xForwardedHost: true, xForwardedProto: true }).origin
-  const allowedOrigins = [requestOrigin, String(useRuntimeConfig(event).public.baseUrl || '')]
   if (
     !isAllowedOrigin(
       getRequestHeader(event, 'origin'),
       getRequestHeader(event, 'referer'),
-      allowedOrigins
+      siteOrigins(event)
     )
   ) {
     throw refuse(403, 'forbidden_origin', 'Origen no permitido')
@@ -98,15 +106,23 @@ export default defineEventHandler(async event => {
 
   // Bot detectado: respondemos igual que en un envío correcto para no dar pistas.
   if (website) {
+    logRejection('contact', 'honeypot')
     return { success: true }
   }
 
   // Token firmado: sin él, vencido o demasiado reciente hay que volver a pulsar Enviar. Si fuera «demasiado
   // rápido» y respondiéramos éxito, un mensaje real se perdería mientras el formulario dice «enviado».
   const tokenSecret = getServerSecret('intakeApiKey', event)
+  const policy = tokenPolicy(tokenSecret, process.env.NODE_ENV === 'production')
+  if (policy === 'closed') {
+    throw refuse(503, 'unavailable', 'Servicio no disponible', {}, 'config_missing')
+  }
   if (tokenSecret) {
     const check = verifyFormToken(deriveFormKey(tokenSecret), formToken)
-    if (check !== 'ok') throw refuse(400, 'form_expired', 'Formulario vencido')
+    if (check !== 'ok') {
+      const logCode = check === 'invalid' || check === 'missing' ? 'token_invalid' : 'form_expired'
+      throw refuse(400, 'form_expired', 'Formulario vencido', {}, logCode)
+    }
   }
 
   // Tope global solo con solicitudes que ya pasaron origen, formato y token: el tráfico basura no lo agota.

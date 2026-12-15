@@ -19,11 +19,7 @@
 </script>
 
 <template>
-  <Card
-    :id="offering.id"
-    as="article"
-    class="flex h-full flex-col p-5 transition-shadow hover:shadow-card motion-reduce:transition-none md:p-6"
-  >
+  <Card :id="offering.id" as="article" class="flex h-full flex-col p-5 md:p-6">
     <p class="min-h-10 text-sm font-normal leading-5 text-brand-muted">
       {{ offering.situation }}
     </p>

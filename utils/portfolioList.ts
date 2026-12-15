@@ -31,3 +31,20 @@ export const columnsFor = (count: number, max = 3): number => Math.min(Math.max(
 
 /** Galería: 3 columnas, o 2 si hay una o dos imágenes. */
 export const galleryColumns = (count: number): 2 | 3 => (count >= 3 ? 3 : 2)
+
+export type NextProjectStep = { title: string; support: string }
+
+/** Pasos de la tarjeta «Siguiente proyecto»; el paso 2 no promete gratuidad si el panel la desactiva. */
+export const nextProjectSteps = (freeFirstConsultation: boolean): NextProjectStep[] => [
+  {
+    title: 'El problema, en tus palabras',
+    support: 'Sin documento técnico ni requisitos definidos.'
+  },
+  freeFirstConsultation
+    ? { title: 'Primera consulta sin costo', support: 'Entre 15 y 30 minutos, sin compromiso.' }
+    : { title: 'Primera consulta', support: 'Entre 15 y 30 minutos.' },
+  { title: 'Propuesta con alcance', support: 'Qué entra y qué no, por escrito.' }
+]
+
+/** Con cantidad par de tarjetas en el grid no hay hueco que llenar: la tarjeta ocupa el ancho completo. */
+export const fillerSpansFullWidth = (gridCount: number): boolean => gridCount % 2 === 0

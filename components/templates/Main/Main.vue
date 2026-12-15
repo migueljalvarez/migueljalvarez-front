@@ -22,7 +22,11 @@
 
   const proofLine = computed(() => {
     const [firstStat] = props.content.stats
-    return [firstStat && `${firstStat.value} ${firstStat.label}`, props.content.location]
+    return [
+      settings.value.availableForProjects && HOME_COPY.hero.proofPrefix,
+      firstStat && `${firstStat.value} ${firstStat.label}`,
+      props.content.location
+    ]
       .filter(Boolean)
       .join(' · ')
   })
@@ -38,23 +42,11 @@
     <div
       class="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center"
     >
-      <p
-        v-if="settings.availableForProjects"
-        class="hero-rise inline-flex w-fit items-center gap-2 rounded-2xl border border-brand-border-strong bg-brand-surface-contrast/90 px-4 py-2 text-xs font-semibold text-brand-text-soft sm:rounded-full lg:col-start-1"
-        style="--hero-delay: 50ms"
-      >
-        <span
-          class="hero-dot relative size-2.5 rounded-full bg-brand-whatsapp"
-          aria-hidden="true"
-        />
-        {{ HOME_COPY.hero.availability }}
-      </p>
-
       <div class="lg:col-start-1">
         <p class="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-brand-text-soft sm:tracking-[0.14em]">
           {{ HOME_HERO_COPY.eyebrow }}
         </p>
-        <!-- El titular está en el HTML del servidor desde el primer instante: solo cambia el color del acento. -->
+        <!-- El titular está en el HTML del servidor desde el primer instante: con los acentos ya en su color final. -->
         <h1
           class="max-w-full text-[clamp(2.5rem,4.4vw,4rem)] font-bold leading-[1.05] tracking-[-0.05em] text-brand-text-strong"
         >
@@ -63,7 +55,7 @@
         </h1>
       </div>
 
-      <div class="hero-rise max-w-[34rem] lg:col-start-1" style="--hero-delay: 450ms">
+      <div class="max-w-[34rem] lg:col-start-1">
         <p class="text-lg leading-7 text-brand-text-strong md:text-xl md:leading-8">
           {{ HOME_HERO_COPY.lead.before }}
           <!-- prettier-ignore -->
@@ -75,8 +67,7 @@
       </div>
 
       <div
-        class="hero-rise flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 lg:col-start-1"
-        style="--hero-delay: 600ms"
+        class="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 lg:col-start-1"
       >
         <Button
           v-track="'wa_hero'"
@@ -108,13 +99,12 @@
 
       <!-- Tarjeta: debajo de los botones en móvil; a la derecha, centrada en vertical, desde lg. -->
       <div
-        class="hero-rise relative mt-4 w-full max-w-[32rem] lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:max-w-none"
-        style="--hero-delay: 500ms"
+        class="relative mt-4 w-full max-w-[32rem] lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:max-w-none"
       >
         <HeroBriefCard />
       </div>
 
-      <div class="hero-rise mt-1 lg:col-start-1" style="--hero-delay: 750ms">
+      <div class="mt-1 lg:col-start-1">
         <CheckList :items="contactBenefits(settings)" tone="dark" inline />
       </div>
     </div>
@@ -151,79 +141,11 @@
     );
   }
 
-  /* Entrada escalonada (solo opacity y transform). El h1 no entra animado: debe estar visible al instante. */
-  .hero-rise {
-    animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--hero-delay, 0ms) both;
-  }
-
-  .hero-muted {
-    animation: hero-muted 0.8s ease 0.95s both;
-  }
-
-  .hero-accent {
-    animation: hero-accent 0.6s ease 1.05s both;
-  }
-
-  .hero-dot::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 9999px;
-    border: 1px solid var(--color-brand-whatsapp);
-    animation: hero-ping 2.4s ease-out infinite;
-  }
-
-  @keyframes hero-rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-  }
-
-  @keyframes hero-muted {
-    from {
-      color: var(--color-brand-text-strong);
-    }
-    to {
-      color: var(--color-brand-text-dim);
-    }
-  }
-
-  @keyframes hero-accent {
-    from {
-      color: var(--color-brand-text-strong);
-    }
-    to {
-      color: var(--color-brand-warm);
-    }
-  }
-
-  @keyframes hero-ping {
-    0% {
-      transform: scale(0.6);
-      opacity: 0.9;
-    }
-    100% {
-      transform: scale(1.7);
-      opacity: 0;
-    }
-  }
-
-  /* Sin la animación el color final ya es el definitivo. */
   .hero-muted {
     color: var(--color-brand-text-dim);
   }
 
   .hero-accent {
     color: var(--color-brand-warm);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-rise,
-    .hero-muted,
-    .hero-accent,
-    .hero-dot::after {
-      animation: none;
-    }
   }
 </style>

@@ -6,7 +6,7 @@
 </script>
 
 <template>
-  <figure class="m-0 rounded-xl border border-brand-warm/50 bg-brand-warm/10 p-4 @lg:p-5">
+  <figure class="m-0 rounded-2xl border border-brand-warm/50 bg-brand-warm/10 p-4 @lg:p-5">
     <figcaption
       v-if="label"
       class="mb-2 text-xs font-semibold tracking-[0.14em] text-brand-accent-text uppercase"

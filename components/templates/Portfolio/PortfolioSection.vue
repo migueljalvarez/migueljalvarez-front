@@ -4,7 +4,7 @@
   import PortfolioList from '../PortfolioList/PortfolioList.vue'
 
   // Portafolio de la home: las mismas tarjetas que `/portafolio` (PortfolioList) con el título de la sección en
-  // h2, la animación de entrada y el enlace «Ver todos los proyectos». Este archivo conserva su nombre porque el
+  // h2 y el enlace «Ver todos los proyectos». Este archivo conserva su nombre porque el
   // hook `build:manifest` de nuxt.config.ts (prefetch) depende del chunk `PortfolioSection`.
   defineProps<{ title: string; projects: PortfolioCardProject[] }>()
 </script>
@@ -19,6 +19,5 @@
     section-id="portfolio"
     :show-filters="false"
     show-view-all
-    reveal
   />
 </template>
