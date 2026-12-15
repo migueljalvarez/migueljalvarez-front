@@ -9,7 +9,6 @@ export type ExperienceCase = {
 }
 
 export const EXPERIENCE_COPY = {
-  eyebrow: 'Experiencia',
   heading: 'Situaciones que ya he resuelto',
   description: 'Problemas reales de mi experiencia, resumidos para que reconozcas el tuyo.',
   prompt: '¿Te suena alguna?',

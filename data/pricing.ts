@@ -7,7 +7,6 @@ import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '../utils/siteSettings.
  * mismas ofertas, SIN precios (se cotizan según el alcance), para no mostrar un monto que ya no sea el vigente.
  */
 export const PRICING_COPY = {
-  eyebrow: 'Cómo cobro',
   heading: 'Precios claros desde la primera conversación',
   description:
     'Empieza con un servicio acotado y de precio conocido. Si después quieres construir, ya sabemos cómo trabajamos y cuánto cuesta cada paso.',

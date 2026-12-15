@@ -58,7 +58,8 @@ export const HOME_HERO_COPY = {
 }
 export const HOME_COPY = {
   hero: {
-    availability: 'Disponible para nuevos proyectos y consultoría técnica'
+    availability: 'Disponible para nuevos proyectos y consultoría técnica',
+    proofPrefix: 'Disponible'
   },
   services: {
     eyebrow: 'Antes de construir',
@@ -77,7 +78,6 @@ export const HOME_COPY = {
     }
   },
   process: {
-    eyebrow: 'Proceso',
     heading: 'Cómo avanzamos, etapa por etapa',
     description:
       'Según lo que necesites, entro en una o varias de estas etapas. Si el proyecto lo pide, sumo colaboradores de confianza; yo sigo siendo tu único interlocutor.'
@@ -101,7 +101,7 @@ export const HOME_COPY = {
     location: 'Medellín, Colombia',
     remote: 'Trabajo en remoto',
     intro:
-      'Soy Miguel y llevo más de {años} años haciendo software. Hoy trabajo con emprendedores y negocios para convertir una necesidad en una herramienta que sí se use. Te explico cada decisión en palabras sencillas y te digo cuando algo no te conviene.',
+      'Soy Miguel y hago software. Hoy trabajo con emprendedores y negocios para convertir una necesidad en una herramienta que sí se use. Te explico cada decisión en palabras sencillas y te digo cuando algo no te conviene.',
     quote:
       'Un proyecto que no se piensa a futuro termina en reprocesos y en módulos que nadie entiende por separado. Por eso dimensiono antes de construir.',
     howIWorkTitle: 'Cómo pienso mi trabajo',
