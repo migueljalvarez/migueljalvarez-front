@@ -15,6 +15,29 @@ export const contactBenefits = (settings: SiteSettings = DEFAULT_SITE_SETTINGS) 
 export const contactCompactDescription = (settings: SiteSettings = DEFAULT_SITE_SETTINGS) =>
   `Escríbeme; procuro responder en menos de ${settings.responseHours} horas hábiles.`
 
+export const CONTACT_COMPACT_COPY = {
+  legal: { heading: '¿Tienes dudas sobre este documento?' },
+  portfolio: { heading: '¿Viste algo parecido a lo que necesitas?' }
+}
+
+export const contactPortfolioDescription = (settings: SiteSettings = DEFAULT_SITE_SETTINGS) =>
+  `Escríbeme y vemos si encaja; procuro responder en menos de ${settings.responseHours} horas hábiles.`
+
+/** Título y frase del pie compacto; sin variante (o desconocida) queda el texto legal. */
+export const contactCompactCopy = (
+  variant?: unknown,
+  settings: SiteSettings = DEFAULT_SITE_SETTINGS
+) =>
+  variant === 'portfolio'
+    ? {
+        heading: CONTACT_COMPACT_COPY.portfolio.heading,
+        description: contactPortfolioDescription(settings)
+      }
+    : {
+        heading: CONTACT_COMPACT_COPY.legal.heading,
+        description: contactCompactDescription(settings)
+      }
+
 export const HOME_HERO_COPY = {
   /** Quién soy. */
   eyebrow: 'Miguel Álvarez · Desarrollador de software',
@@ -103,7 +126,7 @@ export const HOME_COPY = {
       'No necesitas tener un documento técnico ni todos los requisitos definidos. Cuéntame qué quieres hacer, qué problema tienes o qué quieres mejorar. Primero hablamos; después vemos si puedo ayudarte.',
     benefits: contactBenefits(),
     compact: {
-      heading: '¿Tienes dudas sobre este documento?',
+      heading: CONTACT_COMPACT_COPY.legal.heading,
       description: contactCompactDescription(),
       cta: 'Escríbeme'
     },

@@ -21,10 +21,6 @@ export type ProjectListCardProps = {
   headingLevel?: 'h2' | 'h3'
 }
 
-export type ProjectFillerCardProps = {
-  headingLevel?: 'h2' | 'h3'
-}
-
 export type ProjectStoryProps = {
   problem?: string
   decision?: string

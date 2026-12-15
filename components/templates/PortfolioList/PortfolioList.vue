@@ -93,18 +93,15 @@
         featured
       />
 
-      <div
-        v-if="split.rest.length || showFiller"
-        class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8"
-      >
+      <div v-if="split.rest.length" class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
         <ProjectListCard
           v-for="project in split.rest"
           :key="project.id"
           :project="project"
           :heading-level="cardHeadingLevel"
         />
-        <ProjectFillerCard v-if="showFiller" :heading-level="cardHeadingLevel" />
       </div>
+      <ProjectFillerCard v-if="showFiller" />
     </div>
   </section>
 </template>

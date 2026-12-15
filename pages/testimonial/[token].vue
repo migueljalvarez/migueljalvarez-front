@@ -4,7 +4,7 @@
 
   // URL pública en español por SEO/claridad; el archivo va en inglés. Enlace único del correo: no se
   // indexa, no envía el referrer y el token nunca entra en el canonical ni en Open Graph.
-  definePageMeta({ path: '/testimonio/:token' })
+  definePageMeta({ path: '/testimonio/:token', contact: 'legal' })
   useSeoMeta({ title: 'Tu testimonio', robots: 'noindex, nofollow' })
   useHead({ meta: [{ name: 'referrer', content: 'no-referrer' }] })
 
