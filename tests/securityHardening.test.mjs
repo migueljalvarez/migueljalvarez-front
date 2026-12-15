@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { tokenPolicy } from '../server/utils/formToken.ts'
 import { isTrackOriginAllowed } from '../server/utils/sameOrigin.ts'
 import { logRejection, rejectionLine } from '../server/utils/securityLog.ts'
 import { serializeJsonLd } from '../utils/jsonLd.ts'
@@ -33,4 +34,11 @@ test('registro de rechazos: una línea con solo el código, sin datos personales
   assert.equal(lines[0], rejectionLine('contact', 'rate_limited'))
   assert.match(lines[0], /^\[security\] rejected route=\w+ code=[a-z_]+$/)
   assert.ok(!/@|\d+\.\d+\.\d+\.\d+/.test(lines[0]))
+})
+
+test('token del formulario: producción sin clave falla cerrado; con clave exige; desarrollo sin clave lo omite', () => {
+  assert.equal(tokenPolicy('', true), 'closed')
+  assert.equal(tokenPolicy(undefined, true), 'closed')
+  assert.equal(tokenPolicy('a'.repeat(32), true), 'enforce')
+  assert.equal(tokenPolicy('', false), 'skip')
 })

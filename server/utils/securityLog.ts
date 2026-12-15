@@ -9,6 +9,7 @@ export type RejectionCode =
   | 'email_domain'
   | 'too_many_links'
   | 'bad_origin_track'
+  | 'config_missing'
 
 // Una línea por rechazo y solo el código: nunca IP, correo, nombre ni contenido.
 export const rejectionLine = (route: string, code: RejectionCode) =>

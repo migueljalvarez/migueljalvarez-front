@@ -5,7 +5,7 @@ import { processContact } from '../../utils/contactFlow'
 import { consentRecord, contactSchema, SUBJECT_LABELS } from '../../utils/contactSchema'
 import { checkEmailPolicy, countLinks, emailDomain, MAX_LINKS } from '../../utils/contactValidation'
 import { checkMailDomain } from '../../utils/emailDomain'
-import { deriveFormKey, verifyFormToken } from '../../utils/formToken'
+import { deriveFormKey, tokenPolicy, verifyFormToken } from '../../utils/formToken'
 import { saveLead } from '../../utils/leadIntake'
 import { createPublicApiClient } from '../../utils/publicApiClient'
 import { createRateLimiter } from '../../utils/rateLimit'
@@ -113,6 +113,10 @@ export default defineEventHandler(async event => {
   // Token firmado: sin él, vencido o demasiado reciente hay que volver a pulsar Enviar. Si fuera «demasiado
   // rápido» y respondiéramos éxito, un mensaje real se perdería mientras el formulario dice «enviado».
   const tokenSecret = getServerSecret('intakeApiKey', event)
+  const policy = tokenPolicy(tokenSecret, process.env.NODE_ENV === 'production')
+  if (policy === 'closed') {
+    throw refuse(503, 'unavailable', 'Servicio no disponible', {}, 'config_missing')
+  }
   if (tokenSecret) {
     const check = verifyFormToken(deriveFormKey(tokenSecret), formToken)
     if (check !== 'ok') {
