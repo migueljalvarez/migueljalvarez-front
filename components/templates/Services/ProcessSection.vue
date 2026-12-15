@@ -22,7 +22,7 @@
 
     <!-- La línea une los centros de los marcadores (44 px): vertical en móvil, horizontal en xl. -->
     <ol
-      class="relative mx-auto flex w-full max-w-7xl flex-col gap-7 before:absolute before:top-[22px] before:bottom-[22px] before:left-[21px] before:w-0.5 before:bg-brand-border-strong xl:grid xl:grid-cols-6 xl:gap-0 xl:before:inset-x-[22px] xl:before:top-[21px] xl:before:bottom-auto xl:before:left-auto xl:before:h-0.5 xl:before:w-auto"
+      class="relative mx-auto flex w-full max-w-7xl flex-col gap-7 before:absolute before:top-[22px] before:bottom-[22px] before:left-[21px] before:w-0.5 before:bg-white/15 xl:grid xl:grid-cols-6 xl:gap-0 xl:before:top-[21px] xl:before:right-[22px] xl:before:bottom-auto xl:before:left-[22px] xl:before:h-0.5 xl:before:w-auto"
     >
       <li
         v-for="(phase, index) in DEVELOPMENT_PHASES"
