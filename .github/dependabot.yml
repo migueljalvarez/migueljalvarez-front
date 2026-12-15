@@ -21,6 +21,11 @@ updates:
       # ESLint 10 es incompatible con eslint-plugin-import 2.32.
       - dependency-name: eslint
         update-types: ['version-update:semver-major']
+      # Sin typecheck en CI y los tipos de Node no coinciden con el runtime del despliegue.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
