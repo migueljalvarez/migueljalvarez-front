@@ -54,7 +54,7 @@
         <p class="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-brand-text-soft sm:tracking-[0.14em]">
           {{ HOME_HERO_COPY.eyebrow }}
         </p>
-        <!-- El titular está en el HTML del servidor desde el primer instante: solo cambia el color del acento. -->
+        <!-- El titular está en el HTML del servidor desde el primer instante: con los acentos ya en su color final. -->
         <h1
           class="max-w-full text-[clamp(2.5rem,4.4vw,4rem)] font-bold leading-[1.05] tracking-[-0.05em] text-brand-text-strong"
         >
@@ -63,7 +63,7 @@
         </h1>
       </div>
 
-      <div class="hero-rise max-w-[34rem] lg:col-start-1" style="--hero-delay: 450ms">
+      <div class="max-w-[34rem] lg:col-start-1">
         <p class="text-lg leading-7 text-brand-text-strong md:text-xl md:leading-8">
           {{ HOME_HERO_COPY.lead.before }}
           <!-- prettier-ignore -->
@@ -75,8 +75,7 @@
       </div>
 
       <div
-        class="hero-rise flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 lg:col-start-1"
-        style="--hero-delay: 600ms"
+        class="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 lg:col-start-1"
       >
         <Button
           v-track="'wa_hero'"
@@ -108,13 +107,12 @@
 
       <!-- Tarjeta: debajo de los botones en móvil; a la derecha, centrada en vertical, desde lg. -->
       <div
-        class="hero-rise relative mt-4 w-full max-w-[32rem] lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:max-w-none"
-        style="--hero-delay: 500ms"
+        class="relative mt-4 w-full max-w-[32rem] lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:max-w-none"
       >
         <HeroBriefCard />
       </div>
 
-      <div class="hero-rise mt-1 lg:col-start-1" style="--hero-delay: 750ms">
+      <div class="mt-1 lg:col-start-1">
         <CheckList :items="contactBenefits(settings)" tone="dark" inline />
       </div>
     </div>
@@ -151,17 +149,9 @@
     );
   }
 
-  /* Entrada escalonada (solo opacity y transform). El h1 no entra animado: debe estar visible al instante. */
+  /* Solo la pastilla de disponibilidad entra animada; el resto del hero está visible desde el primer cuadro. */
   .hero-rise {
     animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--hero-delay, 0ms) both;
-  }
-
-  .hero-muted {
-    animation: hero-muted 0.8s ease 0.95s both;
-  }
-
-  .hero-accent {
-    animation: hero-accent 0.6s ease 1.05s both;
   }
 
   .hero-dot::after {
@@ -180,24 +170,6 @@
     }
   }
 
-  @keyframes hero-muted {
-    from {
-      color: var(--color-brand-text-strong);
-    }
-    to {
-      color: var(--color-brand-text-dim);
-    }
-  }
-
-  @keyframes hero-accent {
-    from {
-      color: var(--color-brand-text-strong);
-    }
-    to {
-      color: var(--color-brand-warm);
-    }
-  }
-
   @keyframes hero-ping {
     0% {
       transform: scale(0.6);
@@ -209,7 +181,6 @@
     }
   }
 
-  /* Sin la animación el color final ya es el definitivo. */
   .hero-muted {
     color: var(--color-brand-text-dim);
   }
@@ -220,8 +191,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .hero-rise,
-    .hero-muted,
-    .hero-accent,
     .hero-dot::after {
       animation: none;
     }
