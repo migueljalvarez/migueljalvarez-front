@@ -6,7 +6,12 @@
   import { HOME_COPY } from '~/constants/common'
   import type { PortfolioFilter } from '~/types/portfolio'
   import { getAvailablePortfolioFilters } from '~/utils/portfolioFilters'
-  import { filterPortfolioCards, showFillerCard, splitFeatured } from '~/utils/portfolioList'
+  import {
+    fillerSpansFullWidth,
+    filterPortfolioCards,
+    showFillerCard,
+    splitFeatured
+  } from '~/utils/portfolioList'
   import type { PortfolioListProps } from '../template'
 
   // Portafolio público (`/portafolio` y la home): destacado a ancho completo, resto en grid de 2 columnas y, con
@@ -92,15 +97,21 @@
         featured
       />
 
-      <div v-if="split.rest.length" class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+      <div
+        v-if="split.rest.length || showFiller"
+        class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8"
+      >
         <ProjectListCard
           v-for="project in split.rest"
           :key="project.id"
           :project="project"
           :heading-level="cardHeadingLevel"
         />
+        <ProjectFillerCard
+          v-if="showFiller"
+          :class="{ 'md:col-span-2': fillerSpansFullWidth(split.rest.length) }"
+        />
       </div>
-      <ProjectFillerCard v-if="showFiller" />
     </div>
   </section>
 </template>

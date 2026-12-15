@@ -4,7 +4,9 @@ import test from 'node:test'
 import {
   columnsFor,
   filterPortfolioCards,
+  fillerSpansFullWidth,
   galleryColumns,
+  nextProjectSteps,
   showFillerCard,
   splitFeatured
 } from '../utils/portfolioList.ts'
@@ -89,4 +91,20 @@ test('cada sección de la ficha se omite entera cuando no tiene datos', () => {
   }
   for (const [file, pattern] of Object.entries(guards))
     assert.match(readFileSync(file, 'utf8'), pattern, file)
+})
+
+test('el paso 2 de «Siguiente proyecto» sigue al ajuste de primera consulta sin costo', () => {
+  const on = nextProjectSteps(true)
+  const off = nextProjectSteps(false)
+  assert.equal(on.length, 3)
+  assert.equal(on[1].title, 'Primera consulta sin costo')
+  assert.equal(off[1].title, 'Primera consulta')
+  assert.doesNotMatch(`${off[1].title} ${off[1].support}`, /sin costo|sin compromiso/)
+  assert.deepEqual([off[0], off[2]], [on[0], on[2]])
+})
+
+test('la tarjeta ocupa el ancho completo solo si no hay hueco en el grid', () => {
+  assert.equal(fillerSpansFullWidth(0), true)
+  assert.equal(fillerSpansFullWidth(1), false)
+  assert.equal(fillerSpansFullWidth(2), true)
 })
