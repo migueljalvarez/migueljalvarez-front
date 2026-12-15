@@ -1,108 +1,46 @@
 <script lang="ts" setup>
-  import { Card, HexMarker } from '~/components/atoms'
+  import { HexMarker } from '~/components/atoms'
   import { SectionHeader } from '~/components/molecules'
   import { Section } from '~/components/organisms'
   import { DEVELOPMENT_PHASES, HOME_COPY } from '~/constants/common'
   import HowWorkTeaser from '~/components/templates/HowWork/HowWorkTeaser.vue'
-
-  const backgroundRef = ref<HTMLElement | null>(null)
-  let sectionElement: HTMLElement | null = null
-  let animationFrame: number | null = null
-
-  const updateBackgroundPosition = () => {
-    animationFrame = null
-    if (!sectionElement || !backgroundRef.value) return
-
-    const { top, height } = sectionElement.getBoundingClientRect()
-    const progress = (window.innerHeight - top) / (window.innerHeight + height)
-    const offset = (progress - 0.5) * 80
-    backgroundRef.value.style.transform = `translate3d(0, ${offset}px, 0) scale(1.15)`
-  }
-
-  const handleScroll = () => {
-    if (animationFrame !== null) return
-    animationFrame = window.requestAnimationFrame(updateBackgroundPosition)
-  }
-
-  onMounted(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    sectionElement = backgroundRef.value?.closest<HTMLElement>('#proceso') ?? null
-    if (!sectionElement) return
-
-    updateBackgroundPosition()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', handleScroll, { passive: true })
-  })
-
-  onBeforeUnmount(() => {
-    window.removeEventListener('scroll', handleScroll)
-    window.removeEventListener('resize', handleScroll)
-    if (animationFrame !== null) {
-      window.cancelAnimationFrame(animationFrame)
-    }
-  })
 </script>
 
 <template>
   <Section
     id="proceso"
     aria-labelledby="process-heading"
-    class="process-section relative isolate gap-8 overflow-hidden px-4 py-12 md:gap-10 md:py-16"
+    class="gap-8 bg-brand-surface-panel px-4 py-12 md:gap-10 md:py-16"
   >
-    <div
-      ref="backgroundRef"
-      class="process-background pointer-events-none absolute inset-x-0 top-[-10%] bottom-[-10%] z-0"
-      aria-hidden="true"
-    />
     <SectionHeader
       :heading="HOME_COPY.process.heading"
       :description="HOME_COPY.process.description"
       heading-id="process-heading"
       tone="dark"
-      class="relative z-10 mx-auto w-full max-w-7xl"
+      class="mx-auto w-full max-w-7xl"
     />
 
+    <!-- La línea une los centros de los marcadores (44 px): vertical en móvil, horizontal en xl. -->
     <ol
-      class="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+      class="relative mx-auto flex w-full max-w-7xl flex-col gap-7 before:absolute before:top-[22px] before:bottom-[22px] before:left-[21px] before:w-0.5 before:bg-brand-border-strong xl:grid xl:grid-cols-6 xl:gap-0 xl:before:inset-x-[22px] xl:before:top-[21px] xl:before:bottom-auto xl:before:left-auto xl:before:h-0.5 xl:before:w-auto"
     >
-      <li v-for="(phase, index) in DEVELOPMENT_PHASES" :key="phase.title" class="min-w-0">
-        <Card
+      <li
+        v-for="(phase, index) in DEVELOPMENT_PHASES"
+        :key="phase.title"
+        class="relative min-w-0 pl-15 xl:pr-6 xl:pl-0"
+      >
+        <HexMarker
+          :label="String(index + 1).padStart(2, '0')"
           tone="dark"
-          as="article"
-          class="h-full bg-brand-surface-panel/95 p-5 backdrop-blur-sm md:p-6"
-        >
-          <div class="mb-4 flex items-center gap-3">
-            <HexMarker :label="String(index + 1).padStart(2, '0')" tone="dark" />
-            <h3 class="text-base font-semibold text-brand-text-strong">{{ phase.title }}</h3>
-          </div>
-
-          <p class="text-sm leading-6 text-brand-text-subtle">{{ phase.description }}</p>
-        </Card>
+          class="absolute top-0 left-0"
+        />
+        <h3 class="pt-2.5 text-base font-semibold text-brand-text-strong xl:pt-14">
+          {{ phase.title }}
+        </h3>
+        <p class="mt-2 text-sm leading-6 text-brand-text-subtle">{{ phase.description }}</p>
       </li>
     </ol>
 
     <HowWorkTeaser />
   </Section>
 </template>
-
-<style scoped>
-  .process-background {
-    background-image:
-      linear-gradient(
-        color-mix(in srgb, var(--color-brand-project-overlay) 82%, transparent),
-        color-mix(in srgb, var(--color-brand-project-overlay) 86%, transparent)
-      ),
-      url('/testimonial-bg.webp');
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    will-change: transform;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .process-background {
-      will-change: auto;
-    }
-  }
-</style>
