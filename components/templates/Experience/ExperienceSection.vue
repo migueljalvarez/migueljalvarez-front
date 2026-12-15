@@ -13,7 +13,6 @@
   >
     <div class="mx-auto w-full max-w-7xl">
       <SectionHeader
-        :eyebrow="EXPERIENCE_COPY.eyebrow"
         :heading="EXPERIENCE_COPY.heading"
         :description="EXPERIENCE_COPY.description"
         heading-id="experience-heading"

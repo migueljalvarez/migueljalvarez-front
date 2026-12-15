@@ -56,7 +56,6 @@
       aria-hidden="true"
     />
     <SectionHeader
-      :eyebrow="HOME_COPY.process.eyebrow"
       :heading="HOME_COPY.process.heading"
       :description="HOME_COPY.process.description"
       heading-id="process-heading"

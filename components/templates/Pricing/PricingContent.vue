@@ -15,7 +15,6 @@
   <Section id="como-cobro" class="gap-8 bg-brand-surface px-4 py-12 md:gap-10 md:py-16">
     <div class="mx-auto w-full max-w-7xl">
       <SectionHeader
-        :eyebrow="PRICING_COPY.eyebrow"
         :heading="PRICING_COPY.heading"
         :description="PRICING_COPY.description"
         level="h1"
