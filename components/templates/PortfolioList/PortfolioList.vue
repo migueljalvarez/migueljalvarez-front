@@ -14,8 +14,7 @@
   const props = withDefaults(defineProps<PortfolioListProps>(), {
     eyebrow: 'Portafolio',
     heading: 'Lo que he construido y por qué',
-    description:
-      'Una selección de productos, plataformas y sistemas construidos para resolver problemas concretos.',
+    description: 'Productos propios construidos para resolver problemas concretos.',
     headingLevel: 'h1',
     sectionId: 'portfolio-page',
     showFilters: true,

@@ -14,8 +14,8 @@
   <Section id="como-trabajo" class="gap-8 bg-brand-surface px-4 py-12 md:gap-10 md:py-16">
     <div class="mx-auto w-full max-w-7xl">
       <SectionHeader
-        heading="Acuerdos claros para construir con confianza"
-        description="Una colaboración funciona mejor cuando sabemos qué esperar, cómo tomamos decisiones y qué pasa después de entregar."
+        heading="Lo que acordamos antes de empezar"
+        description="Qué esperar de mí y qué pasa después de entregar."
         level="h1"
         class="max-w-3xl"
       />
