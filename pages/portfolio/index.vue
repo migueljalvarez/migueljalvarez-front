@@ -7,7 +7,9 @@
   definePageMeta({
     path: '/portafolio',
     layout: 'default',
-    title: 'Portafolio'
+    title: 'Portafolio',
+    contact: 'compact',
+    contactCopy: 'portfolio'
   })
 
   usePageSeo({

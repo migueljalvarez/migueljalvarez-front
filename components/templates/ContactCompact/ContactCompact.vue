@@ -2,13 +2,16 @@
   import { Button, Eyebrow } from '~/components/atoms'
   import { LegalFooter } from '~/components/organisms'
   import {
-    contactCompactDescription,
+    contactCompactCopy,
     HOME_COPY,
     WHATSAPP_CTA_LABEL,
     WHATSAPP_URL
   } from '~/constants/common'
 
+  // `copy` elige el texto (p. ej. 'portfolio'); sin valor queda el legal.
+  const props = defineProps<{ copy?: unknown }>()
   const { settings } = useSiteSettings()
+  const text = computed(() => contactCompactCopy(props.copy, settings.value))
 </script>
 
 <template>
@@ -23,10 +26,10 @@
         id="contact-compact-heading"
         class="text-2xl font-semibold leading-tight text-brand-text-strong md:text-3xl"
       >
-        {{ HOME_COPY.contact.compact.heading }}
+        {{ text.heading }}
       </h2>
       <p class="mt-3 max-w-2xl text-sm leading-6 text-brand-text-subtle md:text-base md:leading-7">
-        {{ contactCompactDescription(settings) }}
+        {{ text.description }}
       </p>
       <div class="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
         <Button to="/#contact" theme="primary" size="md" on-dark class="whitespace-nowrap">
