@@ -8,7 +8,7 @@
 
 <template>
   <div
-    class="flex w-fit max-w-full items-center gap-1 rounded-xl border border-brand-border-strong/50 bg-brand-surface-soft p-1"
+    class="flex w-fit max-w-full items-center gap-1 rounded-2xl border border-brand-border-strong/50 bg-brand-surface-soft p-1"
     role="group"
     aria-label="Filtrar proyectos"
   >

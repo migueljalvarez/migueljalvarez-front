@@ -17,7 +17,7 @@
 <template>
   <section
     v-if="items.length"
-    class="rounded-[1.25rem] bg-surface-inverse p-7 text-brand-text-strong md:p-12"
+    class="rounded-2xl bg-surface-inverse p-7 text-brand-text-strong md:p-12"
     aria-labelledby="project-highlights-heading"
   >
     <h2

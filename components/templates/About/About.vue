@@ -97,7 +97,7 @@
             </p>
             <p
               v-if="place"
-              class="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-muted @lg:text-sm"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-muted @lg:text-sm"
             >
               <Icon
                 name="mdi:map-marker"
