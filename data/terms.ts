@@ -101,10 +101,11 @@ export const getTermsSections = (
     },
     {
       id: 'confidencialidad',
-      title: 'Confidencialidad',
+      title: 'Confidencialidad y uso de IA',
       paragraphs: [
         'Trato como confidencial por defecto lo que compartas conmigo; si necesitas un acuerdo de confidencialidad firmado, lo suscribo a solicitud antes de ver tu información.',
-        'Modalidad reforzada: acuerdo firmado antes de ver nada, sin herramientas de IA externas, entorno controlado, sin copias fuera del entorno acordado y borrado de tu material al terminar, con confirmación escrita, salvo lo que la ley exija conservar, y de las copias de respaldo en su rotación ordinaria, máximo 30 días.'
+        'Modalidad reforzada: acuerdo firmado antes de ver nada, sin herramientas de IA externas, entorno controlado, sin copias fuera del entorno acordado y borrado de tu material al terminar, con confirmación escrita, salvo lo que la ley exija conservar, y de las copias de respaldo en su rotación ordinaria, máximo 30 días.',
+        'Uso una herramienta de IA como apoyo en mi trabajo y reviso todo lo que produce antes de entregarlo. Cuando el servicio lo requiere, puedo usarla con código o información tuya; en ese caso mantengo apagado su ajuste de entrenamiento y no envío como retroalimentación código ni información de clientes. La modalidad reforzada excluye las herramientas de IA externas. Esta cláusula describe solo mi práctica de trabajo; el tratamiento que haga el proveedor de la herramienta se rige por sus propios términos.'
       ]
     },
     {
