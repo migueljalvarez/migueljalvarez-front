@@ -3,6 +3,7 @@
   import AdminInput from '~/components/admin/AdminInput.vue'
   import AdminNotice from '~/components/admin/AdminNotice.vue'
   import {
+    ADJUSTMENT_WINDOW_DAYS,
     MILESTONE_PRESETS,
     STANDARD_EXCLUSIONS,
     currencyFor,
@@ -17,6 +18,12 @@
   const props = defineProps<{ errors: Record<string, string>; rates: RateRecord[] }>()
   const form = defineModel<AssessmentForm>({ required: true })
 
+  const adjustmentWindow = computed({
+    get: () => Boolean(form.value.warrantyDays),
+    set: on => {
+      form.value.warrantyDays = on ? String(ADJUSTMENT_WINDOW_DAYS) : ''
+    }
+  })
   const currency = computed(() => currencyFor(form.value.country))
   const totals = computed(() => estimate(form.value))
   const money = (value: number | null) =>
@@ -209,9 +216,9 @@
         />
         <AdminInput
           id="assessment-warranty"
-          v-model="form.warrantyDays"
-          label="Garantía (días)"
-          inputmode="numeric"
+          v-model="adjustmentWindow"
+          type="checkbox"
+          :label="`Ventana de ajustes (${ADJUSTMENT_WINDOW_DAYS} días hábiles)`"
         />
         <AdminInput
           id="assessment-approval"

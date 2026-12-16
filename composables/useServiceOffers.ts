@@ -1,6 +1,6 @@
 import type { ServiceOfferView } from '~/types/pricing'
 
-/** Ofertas de `/como-cobro`: API (panel) con respaldo en `data/pricing.ts` (mismas ofertas, sin precios). */
+/** Ofertas del panel; `/como-cobro` toma de ellas el precio de cada nivel y, si faltan, el respaldo de `data/pricing.ts`. */
 export const useServiceOffers = async () => {
   const { data } = await useFetch<ServiceOfferView[]>('/api/service-offers', {
     key: 'service-offers',

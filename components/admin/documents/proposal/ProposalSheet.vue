@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import AppLogo from '~/components/atoms/AppLogo/AppLogo.vue'
-  import { formatAmount, milestoneAmounts } from '~/utils/admin/assessment'
+  import { ADJUSTMENT_WINDOW_DAYS, formatAmount, milestoneAmounts } from '~/utils/admin/assessment'
   import { formatDocumentDate, type LegalDocumentRecord } from '~/utils/admin/legalDocuments'
   import type { ProposalView } from '~/utils/admin/proposal'
 
@@ -158,8 +158,10 @@
           Tienes {{ proposal.terms.approvalDays }} días hábiles para revisar y aprobar cada entrega.
         </li>
         <li v-if="proposal.terms.warrantyDays">
-          Garantía de {{ proposal.terms.warrantyDays }} días calendario desde la entrega final para
-          corregir, sin costo, defectos de lo entregado dentro del alcance acordado.
+          Ventana de ajustes: {{ ADJUSTMENT_WINDOW_DAYS }} días hábiles desde la entrega final para
+          correcciones y ajustes sin costo dentro de lo pactado en esta propuesta. Todo cambio fuera
+          de lo pactado se cotiza y se aprueba por escrito antes de empezar. No es una garantía de
+          resultados de negocio.
         </li>
         <li v-if="proposal.terms.vatNote">{{ proposal.terms.vatNote }}</li>
       </ul>

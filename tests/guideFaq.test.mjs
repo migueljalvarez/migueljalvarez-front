@@ -9,9 +9,9 @@ test('la guía «¿Rehacer o mejorar?» trae preguntas frecuentes completas y si
   for (const item of faq) {
     assert.ok(item.question.startsWith('¿') && item.question.endsWith('?'), item.question)
     assert.ok(item.answer.length > 40, item.question)
-    // Única cifra permitida: la duración de la primera conversación (15 a 30 minutos).
+    // Única cifra permitida: la duración de la primera conversación (hasta 30 minutos).
     assert.ok(
-      !/\d/.test(item.answer.replace('entre 15 y 30 minutos', '')),
+      !/\d/.test(item.answer.replace('hasta 30 minutos', '')),
       `sin cifras: ${item.question}`
     )
   }

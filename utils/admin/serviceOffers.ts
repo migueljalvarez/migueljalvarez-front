@@ -10,7 +10,6 @@ export const OFFER_SUMMARY_MAX = 300
 export const OFFER_INCLUDE_MAX = 160
 export const OFFER_INCLUDES_LIMIT = 8
 export const OFFER_DURATION_MAX = 60
-export const OFFER_NOTE_MAX = 80
 export const OFFER_SLUG_MAX = 60
 export const OFFER_PRICE_MAX = 1_000_000
 export const OFFER_ORDER_MAX = 9999
@@ -23,13 +22,9 @@ export type ServiceOfferRecord = {
   includes: string[]
   duration: string
   priceFromUsd: number
-  launchPriceFromUsd: number | null
   priceFromCop: number | null
-  launchPriceFromCop: number | null
   trmReference: number | null
   trmReferenceDate: string | null
-  launchEnabled: boolean
-  launchNote: string
   sortOrder: number
   isPublished: boolean
   createdAt: string
@@ -123,9 +118,7 @@ export const offerFormSchema = z
     duration: z.string().trim().max(OFFER_DURATION_MAX, `Máximo ${OFFER_DURATION_MAX} caracteres.`),
     // En dólares solo si no hay precio en pesos; con pesos, el dólar se calcula en la API.
     priceFromUsd: optionalField(priceField('Precio')),
-    launchPriceFromUsd: optionalField(priceField('Precio de lanzamiento')),
     priceFromCop: optionalField(copField('Precio en pesos')),
-    launchPriceFromCop: optionalField(copField('Precio de lanzamiento en pesos')),
     trmReference: optionalField(trmField),
     trmReferenceDate: z
       .string()
@@ -135,8 +128,6 @@ export const offerFormSchema = z
       .pipe(
         z.union([z.null(), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Elige la fecha de la TRM.')])
       ),
-    launchEnabled: z.boolean(),
-    launchNote: z.string().trim().max(OFFER_NOTE_MAX, `Máximo ${OFFER_NOTE_MAX} caracteres.`),
     sortOrder: z
       .string()
       .trim()
@@ -153,36 +144,19 @@ export const offerFormSchema = z
         issue('trmReference', 'Con precio en pesos escribe la TRM de referencia.')
       if (offer.trmReferenceDate === null)
         issue('trmReferenceDate', 'Con precio en pesos elige la fecha de la TRM.')
-      if (offer.launchPriceFromCop !== null && offer.launchPriceFromCop >= offer.priceFromCop!) {
-        issue('launchPriceFromCop', 'El precio de lanzamiento debe ser menor que el precio normal.')
-      }
-      if (offer.launchEnabled && offer.launchPriceFromCop === null) {
-        issue('launchPriceFromCop', 'Para activar el lanzamiento escribe su precio.')
-      }
       return
-    }
-    if (offer.launchPriceFromCop !== null) {
-      issue('launchPriceFromCop', 'El lanzamiento en pesos necesita el precio en pesos.')
     }
     if (offer.priceFromUsd === null) {
       issue('priceFromCop', 'Escribe el precio en pesos (o, si no, el precio en dólares).')
-      return
-    }
-    if (offer.launchPriceFromUsd !== null && offer.launchPriceFromUsd >= offer.priceFromUsd) {
-      issue('launchPriceFromUsd', 'El precio de lanzamiento debe ser menor que el precio normal.')
-    }
-    if (offer.launchEnabled && offer.launchPriceFromUsd === null) {
-      issue('launchPriceFromUsd', 'Para activar el lanzamiento escribe su precio.')
     }
   })
   // En pesos, el dólar lo calcula la API: no se envía. En dólares se limpian los campos de pesos.
   .transform(offer =>
     offer.priceFromCop !== null
-      ? (({ priceFromUsd: _usd, launchPriceFromUsd: _launchUsd, ...rest }) => rest)(offer)
+      ? (({ priceFromUsd: _usd, ...rest }) => rest)(offer)
       : {
           ...offer,
           priceFromCop: null,
-          launchPriceFromCop: null,
           trmReference: null,
           trmReferenceDate: null
         }
@@ -210,16 +184,9 @@ export const offerFormDefaults = (
   duration: offer?.duration ?? '',
   // Con precio en pesos, el dólar es solo una referencia calculada: no se edita.
   priceFromUsd: offer && offer.priceFromCop == null ? String(offer.priceFromUsd) : '',
-  launchPriceFromUsd:
-    offer && offer.priceFromCop == null && offer.launchPriceFromUsd !== null
-      ? String(offer.launchPriceFromUsd)
-      : '',
   priceFromCop: offer?.priceFromCop == null ? '' : String(offer.priceFromCop),
-  launchPriceFromCop: offer?.launchPriceFromCop == null ? '' : String(offer.launchPriceFromCop),
   trmReference: String(offer?.trmReference ?? trm?.copPerUsd ?? ''),
   trmReferenceDate: offer?.trmReferenceDate ?? trm?.rateDate ?? '',
-  launchEnabled: offer?.launchEnabled ?? false,
-  launchNote: offer?.launchNote ?? '',
   sortOrder: String(offer?.sortOrder ?? order),
   isPublished: offer?.isPublished ?? false
 })

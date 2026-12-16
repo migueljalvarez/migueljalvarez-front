@@ -10,7 +10,7 @@ import {
   type LegalHolder
 } from '~/utils/legalHolder'
 
-export const PRIVACY_UPDATED_AT = '2026-12-02'
+export const PRIVACY_UPDATED_AT = '2026-12-17'
 
 export type PrivacySection = LegalSection
 
@@ -102,7 +102,8 @@ export const getPrivacySections = (
       id: 'clientes-uso',
       title: 'Datos de tus clientes o de tu equipo',
       paragraphs: [
-        'Si para el trabajo accedo a datos personales de tus clientes o de tu equipo, tú sigues siendo el responsable de esos datos y yo los trato solo según tus instrucciones y para prestar el servicio, como lo acordamos por escrito.'
+        'Si para el trabajo accedo a datos personales de tus clientes o de tu equipo, tú sigues siendo el responsable de esos datos y yo los trato solo según tus instrucciones y para prestar el servicio, como lo acordamos por escrito.',
+        'Quien me comparte datos personales de terceros (sus clientes, su equipo u otras personas) declara que cuenta con la autorización de los titulares o con otra base legal para entregármelos y para que yo los trate para el servicio. Trato esos datos solo para el servicio acordado. Si para el trabajo uso una herramienta de IA con esa información, aplican las condiciones de la sección de IA. Te pido no compartirme datos sensibles de terceros, salvo que lo acordemos por escrito antes.'
       ]
     },
     {
@@ -131,8 +132,17 @@ export const getPrivacySections = (
       title: 'Proveedores que intervienen',
       paragraphs: [
         'Para prestar el servicio utilizo proveedores tecnológicos que tratan datos en mi nombre, solo para lo que les encargo: Netlify (alojamiento del sitio), Resend (correos del formulario y de las solicitudes de testimonio) y Cloudflare (almacenamiento de imágenes y protección del acceso a mi servidor). Los mensajes del formulario y la información del panel de gestión los guardo en un servidor propio, en Colombia.',
-        'Netlify, Resend y Cloudflare operan fuera de Colombia, por lo que tus datos pueden ser transmitidos o transferidos a otros países, entre ellos Estados Unidos. Procuro elegir proveedores con medidas de seguridad adecuadas.',
+        'Estos proveedores operan fuera de Colombia, entre ellos en Estados Unidos. Cuando actúan como encargados que tratan datos en mi nombre, la entrega es una transmisión y la regulo con un contrato de transmisión de datos (Decreto 1377 de 2013, arts. 24 y 25; compilado en el Decreto 1074 de 2015). La transferencia a países sin nivel adecuado de protección solo la hago cuando la Ley 1581 de 2012, art. 26, lo permite, por ejemplo con tu autorización expresa e inequívoca o cuando es necesaria para ejecutar un contrato contigo.',
         'Si me escribes por WhatsApp, esa conversación se rige además por los términos y la política de privacidad de WhatsApp (Meta). Yo solo trato lo que me compartas por ese medio para las mismas finalidades descritas en esta política.'
+      ]
+    },
+    {
+      id: 'ia',
+      title: 'Uso de herramientas de inteligencia artificial',
+      paragraphs: [
+        'Cuando el servicio lo requiere, uso una herramienta de inteligencia artificial de un proveedor externo con información de proyectos y de clientes, con el entrenamiento con tus datos desactivado. Lo informo aquí y en los Términos. Si prefieres que no se use con tu información, existe la modalidad reforzada, que excluye las herramientas de IA externas.',
+        'Entregar datos a ese proveedor es una transmisión de datos (Decreto 1377 de 2013, arts. 24 y 25) y aplican las condiciones de la sección «Proveedores que intervienen».',
+        'No envío datos sensibles (Ley 1581 de 2012, art. 5) a esa herramienta y te pido que no me los compartas, salvo que lo acordemos por escrito antes. Si existe ese acuerdo, se aplica la modalidad reforzada o la condición escrita en la propuesta.'
       ]
     },
     {

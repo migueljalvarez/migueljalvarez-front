@@ -15,7 +15,6 @@
     OFFER_DURATION_MAX,
     OFFER_INCLUDES_LIMIT,
     OFFER_INCLUDE_MAX,
-    OFFER_NOTE_MAX,
     OFFER_ORDER_MAX,
     OFFER_SLUG_MAX,
     OFFER_SUMMARY_MAX,
@@ -50,7 +49,7 @@
   const isLoading = computed(() => !data.value)
   const isReady = computed(() => !!data.value?.items)
 
-  // --- Cambios rápidos desde la lista (publicar y lanzamiento), sin abrir el formulario
+  // --- Cambios rápidos desde la lista (publicar), sin abrir el formulario
   const busyId = ref('')
   const quickError = ref('')
   const quickPatch = async (
@@ -77,14 +76,6 @@
       offer.isPublished
         ? `«${offer.title}» ya no se muestra en Cómo cobro.`
         : `«${offer.title}» ya se muestra en Cómo cobro.`
-    )
-  const toggleLaunch = (offer: ServiceOfferRecord) =>
-    quickPatch(
-      offer,
-      { launchEnabled: !offer.launchEnabled },
-      offer.launchEnabled
-        ? `Precio de lanzamiento de «${offer.title}» apagado.`
-        : `Precio de lanzamiento de «${offer.title}» encendido.`
     )
 
   // --- TRM oficial: primero se revisa (la API no escribe) y solo después se aplica.
@@ -215,7 +206,7 @@
   <div>
     <AdminPageHeader
       title="Ofertas"
-      description="Tus servicios con precio «desde», que se muestran en Cómo cobro (/como-cobro). El precio de lanzamiento solo se ve mientras esté encendido."
+      description="Tus servicios con precio «desde», que se muestran en Cómo cobro (/como-cobro)."
     >
       <template #actions>
         <AdminButton v-if="offers.length" variant="primary" @click="openForm(null)">
@@ -310,13 +301,6 @@
               >
                 {{ offer.isPublished ? 'Publicada' : 'Sin publicar' }}
               </AdminBadge>
-              <AdminBadge
-                v-if="offer.launchPriceFromUsd !== null"
-                :tone="offer.launchEnabled ? 'success' : 'neutral'"
-                icon="mdi:tag-outline"
-              >
-                {{ offer.launchEnabled ? 'Lanzamiento encendido' : 'Lanzamiento apagado' }}
-              </AdminBadge>
             </div>
           </div>
           <div class="flex shrink-0 gap-1">
@@ -325,13 +309,6 @@
               :label="`${offer.isPublished ? 'Ocultar' : 'Publicar'} ${offer.title}`"
               :disabled="busyId === offer.id"
               @click="togglePublished(offer)"
-            />
-            <AdminIconButton
-              v-if="offer.launchPriceFromUsd !== null"
-              :icon="offer.launchEnabled ? 'mdi:tag-off-outline' : 'mdi:tag-plus-outline'"
-              :label="`${offer.launchEnabled ? 'Apagar' : 'Encender'} el lanzamiento de ${offer.title}`"
-              :disabled="busyId === offer.id"
-              @click="toggleLaunch(offer)"
             />
             <AdminIconButton
               icon="mdi:pencil-outline"
@@ -349,19 +326,11 @@
 
         <p class="mt-3 text-sm text-brand-ink tabular-nums">
           <template v-if="offer.priceFromCop != null">
-            Desde {{ formatCop(offer.priceFromCop) }}
-            <template v-if="offer.launchPriceFromCop != null">
-              · lanzamiento {{ formatCop(offer.launchPriceFromCop) }}
-            </template>
-            · referencia ≈ {{ formatUsd(offer.priceFromUsd) }} (TRM {{ offer.trmReference }} del
+            Desde {{ formatCop(offer.priceFromCop) }} · referencia ≈
+            {{ formatUsd(offer.priceFromUsd) }} (TRM {{ offer.trmReference }} del
             {{ offer.trmReferenceDate }})
           </template>
-          <template v-else>
-            Desde {{ formatUsd(offer.priceFromUsd) }}
-            <template v-if="offer.launchPriceFromUsd !== null">
-              · lanzamiento {{ formatUsd(offer.launchPriceFromUsd) }}
-            </template>
-          </template>
+          <template v-else>Desde {{ formatUsd(offer.priceFromUsd) }}</template>
         </p>
         <p class="mt-2 line-clamp-2 text-sm leading-6 text-brand-muted">{{ offer.summary }}</p>
       </li>
@@ -440,16 +409,6 @@
             :error="form.errors.value.priceFromCop"
           />
           <AdminInput
-            id="offer-launch-price-cop"
-            v-model="form.values.launchPriceFromCop"
-            label="Precio de lanzamiento (COP)"
-            inputmode="numeric"
-            autocomplete="off"
-            :maxlength="12"
-            hint="Opcional. Debe ser menor que el precio normal."
-            :error="form.errors.value.launchPriceFromCop"
-          />
-          <AdminInput
             id="offer-trm"
             v-model="form.values.trmReference"
             label="TRM de referencia (COP por USD)"
@@ -475,33 +434,6 @@
             required
             :maxlength="7"
             :error="form.errors.value.priceFromUsd"
-          />
-          <AdminInput
-            id="offer-launch-price"
-            v-model="form.values.launchPriceFromUsd"
-            label="Precio de lanzamiento (USD)"
-            inputmode="numeric"
-            autocomplete="off"
-            :maxlength="7"
-            hint="Opcional. Debe ser menor que el precio normal."
-            :error="form.errors.value.launchPriceFromUsd"
-          />
-          <AdminInput
-            id="offer-launch-note"
-            v-model="form.values.launchNote"
-            class="sm:col-span-2"
-            label="Nota del lanzamiento"
-            :maxlength="OFFER_NOTE_MAX"
-            autocomplete="off"
-            hint="Opcional, p. ej. «Primeros 3 clientes»."
-            :error="form.errors.value.launchNote"
-          />
-          <AdminInput
-            id="offer-launch-enabled"
-            v-model="form.values.launchEnabled"
-            type="checkbox"
-            label="Mostrar el precio de lanzamiento"
-            hint="Apágalo cuando termine la promoción: el sitio vuelve a mostrar solo el precio normal."
           />
           <AdminInput
             id="offer-order"

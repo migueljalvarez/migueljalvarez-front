@@ -30,7 +30,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     id: 'mejorar-un-producto',
     situation: 'Ya tengo algo y necesito que funcione mejor',
     title: 'Un sistema más ordenado, sin parar tu operación.',
-    tags: ['Revisión de código', 'Ordenar lo que ya existe'],
+    tags: ['Diagnóstico técnico', 'Ordenar lo que ya existe'],
     audience: 'Para empresas y equipos con un sistema en marcha que se volvió difícil de cambiar.',
     approach: 'Reviso el sistema, señalo los riesgos y arreglo primero lo que más duele.',
     deliverables: 'Hallazgos priorizados y mejoras con pruebas.',

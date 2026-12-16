@@ -98,7 +98,7 @@ export const mapApiPolicy = (policy: ApiPolicy, index: number): PolicyBlock => (
 
 // --- Ofertas de servicio (/como-cobro) ----------------------------------------------------------
 
-/** Forma de `GET /api/service-offers` de la API (precio de lanzamiento y nota solo si está activo). */
+/** Forma de `GET /api/service-offers` de la API; sus campos de lanzamiento, si llegan, se ignoran. */
 export type ApiServiceOffer = {
   slug: string
   title: string
@@ -106,10 +106,7 @@ export type ApiServiceOffer = {
   includes: string[]
   duration?: string
   priceFromUsd: number
-  launchPriceFromUsd?: number
-  launchNote?: string
   priceFromCop?: number
-  launchPriceFromCop?: number
   trmReference?: number
   trmReferenceDate?: string
 }
@@ -118,8 +115,8 @@ const isPositiveInt = (value: unknown): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value > 0
 
 /**
- * Convierte la respuesta de la API en ofertas del sitio. Descarta lo inválido en lugar de romper la página, y
- * ignora un precio de lanzamiento que no sea menor que el normal (no se muestra un «descuento» incoherente).
+ * Convierte la respuesta de la API en ofertas del sitio. Descarta lo inválido en lugar de romper la página;
+ * un solo precio por oferta (el lanzamiento que traiga la API no se copia).
  */
 export const mapApiServiceOffers = (raw: unknown): ServiceOfferView[] => {
   if (!Array.isArray(raw)) return []
@@ -134,10 +131,6 @@ export const mapApiServiceOffers = (raw: unknown): ServiceOfferView[] => {
     ) {
       return []
     }
-    const launch =
-      isPositiveInt(offer.launchPriceFromUsd) && offer.launchPriceFromUsd < offer.priceFromUsd
-        ? offer.launchPriceFromUsd
-        : undefined
     // El precio en pesos solo se acepta completo: con su TRM de referencia y su fecha.
     const hasCop =
       isPositiveInt(offer.priceFromCop) &&
@@ -146,12 +139,6 @@ export const mapApiServiceOffers = (raw: unknown): ServiceOfferView[] => {
       typeof offer.trmReferenceDate === 'string' &&
       /^\d{4}-\d{2}-\d{2}$/.test(offer.trmReferenceDate) &&
       !Number.isNaN(Date.parse(`${offer.trmReferenceDate}T00:00:00Z`))
-    const launchCop =
-      hasCop &&
-      isPositiveInt(offer.launchPriceFromCop) &&
-      offer.launchPriceFromCop < (offer.priceFromCop as number)
-        ? offer.launchPriceFromCop
-        : undefined
     return [
       {
         id: offer.slug,
@@ -163,15 +150,9 @@ export const mapApiServiceOffers = (raw: unknown): ServiceOfferView[] => {
           : [],
         duration: offer.duration || undefined,
         priceFromUsd: offer.priceFromUsd,
-        launchPriceFromUsd: launch,
-        launchNote:
-          (launch !== undefined || launchCop !== undefined) && offer.launchNote
-            ? offer.launchNote
-            : undefined,
         ...(hasCop
           ? {
               priceFromCop: offer.priceFromCop,
-              launchPriceFromCop: launchCop,
               trmReference: offer.trmReference,
               trmReferenceDate: offer.trmReferenceDate
             }
