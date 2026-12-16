@@ -69,7 +69,7 @@ export const getTermsSections = (
       paragraphs: [
         'Después de la primera conversación gratuita puedes reservar una consulta de pago: de 30 minutos (COP 40.000), que es solo conversación y no incluye resultado escrito, o de 1 hora (COP 81.000), que incluye un resultado escrito de hasta 2 páginas. Antes de pagar te confirmo por escrito el plazo de entrega de ese resultado. Puedes tomar una segunda sesión al mismo precio.',
         'Pagas la consulta completa antes de la sesión. Lo pagado se abona una sola vez al primer servicio o proyecto que contrates dentro de los 15 días calendario siguientes a la entrega de su resultado. En la consulta de 30 minutos, que no tiene entrega, el plazo cuenta desde la sesión. El abono no es reembolsable (salvo cancelación o retracto, según la cláusula correspondiente) ni transferible, y no se convierte en dinero ni en saldo a favor.',
-        'Lo pagado por "Definir tu proyecto" y por el Diagnóstico técnico se descuenta del proyecto de desarrollo que contrates dentro de los 30 días calendario siguientes a la entrega, por su valor de lista, no por lo que hayas pagado en neto. Cada pago se abona una sola vez y en el orden en que se hizo; ningún abono supera el precio del servicio al que se aplica. La propuesta del proyecto muestra el valor de lista, los abonos aplicados y el saldo a pagar.'
+        'Lo pagado por "Definir tu proyecto" y por el Diagnóstico técnico se descuenta del proyecto de desarrollo (incluida la mejora o reconstrucción) que contrates dentro de los 30 días calendario siguientes a la entrega de ese servicio, por su valor de lista, no por lo que hayas pagado en neto. Pasado ese plazo, el abono vence y no se convierte en dinero ni en saldo a favor. Cada pago se abona una sola vez y en el orden en que se hizo; ningún abono supera el precio del servicio al que se aplica. La propuesta del proyecto muestra el valor de lista, los abonos aplicados y el saldo a pagar.'
       ]
     },
     {
@@ -104,7 +104,7 @@ export const getTermsSections = (
       title: 'Confidencialidad',
       paragraphs: [
         'Trato como confidencial por defecto lo que compartas conmigo; si necesitas un acuerdo de confidencialidad firmado, lo suscribo a solicitud antes de ver tu información.',
-        'Modalidad reforzada: acuerdo firmado antes de ver nada, sin herramientas de IA externas, entorno controlado, sin copias fuera del entorno acordado y borrado al terminar.'
+        'Modalidad reforzada: acuerdo firmado antes de ver nada, sin herramientas de IA externas, entorno controlado, sin copias fuera del entorno acordado y borrado de tu material al terminar, con confirmación escrita, salvo lo que la ley exija conservar, y de las copias de respaldo en su rotación ordinaria, máximo 30 días.'
       ]
     },
     {
