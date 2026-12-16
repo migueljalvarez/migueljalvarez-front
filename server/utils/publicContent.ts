@@ -1,6 +1,5 @@
 import { PORTFOLIO_PROJECTS } from '~/constants/portfolio'
 import { ABOUT_FALLBACK, MY_SOCIAL_MEDIA } from '~/constants/common'
-import { PRICING_FALLBACK_OFFERS } from '~/data/pricing'
 import { WORK_POLICY_BLOCKS } from '~/data/work'
 import type { AboutContent } from '~/types/about'
 import type { PortfolioType, SocialMediaType } from '~/types/common'
@@ -58,15 +57,9 @@ export const getPolicyBlocks = async (): Promise<PolicyBlock[]> => {
   )
 }
 
-/**
- * Ofertas de `/como-cobro`. Los precios solo salen de la API (panel); el respaldo del código trae las mismas
- * ofertas sin precio para no publicar un monto que ya no sea el vigente.
- */
-export const getServiceOffers = async (): Promise<ServiceOfferView[]> => {
-  const offers = mapApiServiceOffers(await apiClient().get<unknown>('/api/service-offers'))
-  if (offers.length > 0) return offers
-  return PRICING_FALLBACK_OFFERS.map(offer => ({ ...offer, includes: [...offer.includes] }))
-}
+/** Ofertas del panel; la página las cruza por slug con el catálogo de respaldo (`data/pricing.ts`). */
+export const getServiceOffers = async (): Promise<ServiceOfferView[]> =>
+  mapApiServiceOffers(await apiClient().get<unknown>('/api/service-offers'))
 
 /** "Sobre mí": el publicado en la API (404 = sin publicar) o, si no hay o es inválido, el respaldo. */
 export const getAbout = async (): Promise<AboutContent> => {

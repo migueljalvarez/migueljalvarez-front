@@ -1,8 +1,15 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { describeOfferPrice, formatTrmDate, formatUsd } from '../utils/pricing.ts'
+import { applyApiPrices, describeOfferPrice, formatTrmDate, formatUsd } from '../utils/pricing.ts'
 import { mapApiServiceOffers } from '../utils/publicContent.ts'
-import { PRICING_FALLBACK_OFFERS, PRICING_TERMS } from '../data/pricing.ts'
+import {
+  PRICING_ADJUST,
+  PRICING_CATALOG,
+  PRICING_COP_NOTICE,
+  PRICING_COPY,
+  PRICING_CREDIT,
+  PRICING_PAY
+} from '../data/pricing.ts'
 
 const apiOffer = (overrides = {}) => ({
   slug: 'code-review',
@@ -92,21 +99,81 @@ test('mapApiServiceOffers descarta elementos inválidos y respuestas que no son 
   assert.deepEqual(mapApiServiceOffers({ error: true }), [])
 })
 
-test('el respaldo del código trae las ofertas SIN precio', () => {
-  assert.ok(PRICING_FALLBACK_OFFERS.length >= 4)
-  for (const offer of PRICING_FALLBACK_OFFERS) {
-    assert.equal(offer.priceFromUsd, undefined, offer.slug)
-    assert.ok(offer.title && offer.summary && offer.includes.length > 0, offer.slug)
-  }
-  assert.equal(
-    new Set(PRICING_FALLBACK_OFFERS.map(offer => offer.slug)).size,
-    PRICING_FALLBACK_OFFERS.length
+test('el catálogo de respaldo trae 4 servicios y el proyecto, en pesos y sin inventar el dólar', () => {
+  assert.deepEqual(
+    PRICING_CATALOG.map(offer => offer.title),
+    [
+      'Primera consulta',
+      'Consulta de pago',
+      'Diagnóstico técnico',
+      'Definir tu proyecto',
+      'Proyecto de desarrollo'
+    ]
   )
+  assert.equal(new Set(PRICING_CATALOG.map(offer => offer.slug)).size, PRICING_CATALOG.length)
+  const tiers = PRICING_CATALOG.flatMap(offer => offer.tiers ?? [])
+  for (const tier of tiers) assert.equal(tier.priceFromUsd, undefined, tier.label)
+  const prices = Object.fromEntries(
+    tiers.filter(tier => tier.slug).map(tier => [tier.slug, tier.priceFromCop])
+  )
+  assert.deepEqual(prices, {
+    'consultation-30': 40000,
+    'consultation-60': 81000,
+    'diagnosis-essential': 1130000,
+    'diagnosis-complete': 2100000,
+    'define-essential': 810000,
+    'define-complete': 2180000
+  })
 })
 
-test('las condiciones de cobro no llevan montos en el código', () => {
-  assert.ok(PRICING_TERMS.length > 0)
-  for (const term of PRICING_TERMS) assert.ok(!/USD\s*\d|\$\s*\d/.test(term.text), term.title)
+test('«Desde» solo en los niveles de los paquetes; las consultas con precio fijo', () => {
+  const fromBySlug = Object.fromEntries(
+    PRICING_CATALOG.flatMap(offer => offer.tiers ?? [])
+      .filter(tier => tier.slug)
+      .map(tier => [tier.slug, Boolean(tier.from)])
+  )
+  assert.deepEqual(fromBySlug, {
+    'consultation-30': false,
+    'consultation-60': false,
+    'diagnosis-essential': true,
+    'diagnosis-complete': true,
+    'define-essential': true,
+    'define-complete': true
+  })
+  assert.equal(
+    describeOfferPrice({ priceFromCop: 40000 }, { from: false }).label,
+    'COP 40.000'
+  )
+  assert.equal(describeOfferPrice({ priceFromCop: 810000 }).label, 'Desde COP 810.000')
+})
+
+test('applyApiPrices toma el precio y el dólar de la API por slug; sin coincidencia queda el respaldo', () => {
+  const [, consulta, diagnostico] = applyApiPrices(PRICING_CATALOG, [
+    {
+      slug: 'consultation-30',
+      priceFromCop: 42000,
+      priceFromUsd: 12,
+      trmReferenceDate: '2026-12-17'
+    },
+    { slug: 'diagnosis-essential', priceFromUsd: 322 },
+    { slug: 'code-review', priceFromCop: 1, priceFromUsd: 1 }
+  ])
+  assert.equal(consulta.tiers[0].priceFromCop, 42000)
+  assert.equal(consulta.tiers[0].priceFromUsd, 12)
+  assert.equal(consulta.tiers[0].trmReferenceDate, '2026-12-17')
+  assert.equal(consulta.tiers[1].priceFromCop, 81000)
+  assert.equal(consulta.tiers[1].priceFromUsd, undefined)
+  // Una oferta de la API sin precio en pesos no sustituye al respaldo.
+  assert.equal(diagnostico.tiers[0].priceFromCop, 1130000)
+  assert.equal(diagnostico.tiers[0].priceFromUsd, undefined)
+})
+
+test('las condiciones de cobro no llevan montos en dólares ni textos retirados', () => {
+  const text = JSON.stringify(PRICING_PAY)
+  assert.equal(PRICING_PAY.lines.length, 4)
+  assert.ok(!/USD\s*\d|\$\s*\d/.test(text))
+  const all = JSON.stringify([PRICING_COPY, PRICING_CATALOG, PRICING_CREDIT, PRICING_ADJUST])
+  assert.ok(!/lanzamiento|90 minutos|una vez pagado|TRM del día/i.test(text + all))
 })
 
 test('con precio en pesos, el precio es COP y el dólar solo una referencia con fecha', () => {
@@ -140,8 +207,7 @@ test('mapApiServiceOffers acepta el precio en pesos solo completo', () => {
 })
 
 test('las condiciones en pesos no hablan de convertir a la TRM del día de pago', async () => {
-  const { PRICING_TERMS_COP, PRICING_COP_NOTICE } = await import('../data/pricing.ts')
-  const text = JSON.stringify(PRICING_TERMS_COP)
+  const text = JSON.stringify(PRICING_PAY)
   assert.ok(!/TRM oficial del día/.test(text))
   assert.match(text, /sin conversión posterior/)
   assert.match(PRICING_COP_NOTICE, /solo de referencia/)
