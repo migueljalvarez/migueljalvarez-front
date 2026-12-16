@@ -166,7 +166,6 @@ export const HOME_COPY = {
     }
   },
   work: {
-    eyebrow: 'Cómo trabajo',
     heading: 'Lo que acordamos antes de empezar',
     cta: 'Ver cómo trabajo'
   }
