@@ -36,6 +36,3 @@ export type ServiceOfferView = {
   /** YYYY-MM-DD */
   trmReferenceDate?: string
 }
-
-/** Condición de cobro que acompaña a las ofertas (anticipo, moneda, cotización de proyectos). */
-export type PricingTerm = { title: string; text: string }
