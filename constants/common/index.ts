@@ -80,7 +80,7 @@ export const HOME_COPY = {
   process: {
     heading: 'Cómo avanzamos, etapa por etapa',
     description:
-      'Según lo que necesites, entro en una o varias de estas etapas. Si el proyecto lo pide, sumo colaboradores de confianza; yo sigo siendo tu único interlocutor.'
+      'Entro en una o varias etapas, según lo que necesites. Si el proyecto lo pide, sumo colaboradores de confianza; sigo siendo tu único interlocutor.'
   },
   portfolio: {
     heading: 'Lo que he construido',
@@ -104,9 +104,9 @@ export const HOME_COPY = {
       'Soy Miguel y hago software. Hoy trabajo con emprendedores y negocios para convertir una necesidad en una herramienta que sí se use. Te explico cada decisión en palabras sencillas y te digo cuando algo no te conviene.',
     quote:
       'Un proyecto que no se piensa a futuro termina en reprocesos y en módulos que nadie entiende por separado. Por eso dimensiono antes de construir.',
-    howIWorkTitle: 'Cómo pienso mi trabajo',
+    howIWorkTitle: 'Mi criterio al empezar un proyecto',
     howIWork:
-      'He trabajado con equipos internacionales de habla hispana en IoT, LegalTech, consultoría e identidad digital, y hoy también construyo mis propios productos. Cambiar de sector tantas veces me enseñó a reconocer los errores que casi nadie nota hasta que ya duelen.',
+      'Lo primero que reviso no es la tecnología: es qué parte del sistema va a doler en seis meses. Lo aprendí trabajando en sectores distintos entre sí, con equipos en varios países, y lo sigo aplicando al construir mis propios productos de principio a fin.',
     beyondWorkTitle: 'Fuera del trabajo',
     beyondWork:
       'Soy relajado y tranquilo, apasionado de la tecnología y la cultura geek. Me gusta salir a caminar y olvidarme un poco de las cosas, los días de pizza, las salidas con amigos y compartir siempre un buen café. También relajarme viendo películas y series, y estar siempre buscando algo nuevo que aprender.',

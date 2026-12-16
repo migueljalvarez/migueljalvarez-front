@@ -74,13 +74,13 @@
     <Main :content="about" />
 
     <Services />
-    <ProcessSection />
     <ExperienceSection />
     <Section id="portfolio-background" class="gap-4 bg-brand-surface px-4 py-12 md:py-16">
       <div class="mx-auto w-full max-w-7xl">
         <PortfolioSection title="Portafolio" :projects="portfolioProjects" />
       </div>
     </Section>
-    <About :content="about" />
+    <ProcessSection />
+    <About :content="about" compact />
   </div>
 </template>
