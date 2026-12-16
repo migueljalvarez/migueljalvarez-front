@@ -326,13 +326,11 @@
 
         <p class="mt-3 text-sm text-brand-ink tabular-nums">
           <template v-if="offer.priceFromCop != null">
-            Desde {{ formatCop(offer.priceFromCop) }}
-            · referencia ≈ {{ formatUsd(offer.priceFromUsd) }} (TRM {{ offer.trmReference }} del
+            Desde {{ formatCop(offer.priceFromCop) }} · referencia ≈
+            {{ formatUsd(offer.priceFromUsd) }} (TRM {{ offer.trmReference }} del
             {{ offer.trmReferenceDate }})
           </template>
-          <template v-else>
-            Desde {{ formatUsd(offer.priceFromUsd) }}
-          </template>
+          <template v-else>Desde {{ formatUsd(offer.priceFromUsd) }}</template>
         </p>
         <p class="mt-2 line-clamp-2 text-sm leading-6 text-brand-muted">{{ offer.summary }}</p>
       </li>
