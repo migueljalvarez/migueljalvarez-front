@@ -62,12 +62,11 @@ export const HOME_COPY = {
     proofPrefix: 'Disponible'
   },
   services: {
-    eyebrow: 'Antes de construir',
+    eyebrow: 'Qué hago y cómo pienso',
     heading: 'La tecnología es importante. Entender el problema, todavía más.',
     descriptionStart:
-      'Mi trabajo no empieza escogiendo un framework. Empieza entendiendo qué quieres lograr, qué tienes hoy, y qué es',
+      'Mi trabajo no empieza escogiendo un framework. Empieza por entender qué quieres lograr, qué tienes hoy y qué es',
     viable: 'viable con tu presupuesto y tus tiempos.',
-    descriptionEnd: 'Lo que suena bien en lo técnico no siempre le sirve a tu negocio.',
     prompt: '¿En qué punto estás?',
     detailsCta: 'Ver detalle',
     detailLabels: {

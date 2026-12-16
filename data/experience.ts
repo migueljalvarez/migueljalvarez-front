@@ -10,7 +10,7 @@ export type ExperienceCase = {
 
 export const EXPERIENCE_COPY = {
   heading: 'Situaciones que ya he resuelto',
-  description: 'Problemas reales de mi experiencia, resumidos para que reconozcas el tuyo.',
+  description: 'Casos reales de mi experiencia, por si reconoces el tuyo.',
   prompt: '¿Te suena alguna?',
   cta: 'Ver cómo empezamos y cuánto cuesta'
 }

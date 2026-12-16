@@ -21,7 +21,6 @@
       >
         {{ HOME_COPY.services.descriptionStart }}
         <span class="text-brand-accent-text">{{ HOME_COPY.services.viable }}</span>
-        {{ HOME_COPY.services.descriptionEnd }}
       </SectionHeader>
     </Card>
 
