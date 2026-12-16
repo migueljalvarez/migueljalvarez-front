@@ -60,8 +60,20 @@ export const getTermsSections = (
           : []),
         'Si después de esa primera conversación necesitas un análisis más a fondo, una estrategia o una propuesta, ese trabajo es consultoría y se paga, aunque decidas no avanzar con el proyecto o hacerlo con otra persona. Empiezo cuando aceptes por escrito el valor, el alcance y la fecha de entrega.',
         'Solo cobro lo que está en la consulta o en la propuesta que aceptaste por escrito. La consulta de pago se paga completa antes de la sesión; los paquetes, 50 % al empezar y 50 % al entregar. Entrego el resultado de la consulta en el plazo acordado una vez recibido el pago, y el de un paquete cuando se cumplen las condiciones de pago pactadas en la propuesta.',
-        `Procuro responder en menos de ${settings.responseHours} horas hábiles, sin que esto sea una garantía.`,
-        'Los cambios de alcance se acuerdan por escrito antes de ejecutarse.'
+        `Procuro responder en menos de ${settings.responseHours} horas hábiles, sin que esto sea una garantía.`
+      ]
+    },
+    {
+      id: 'ventana',
+      title: 'Ventana de ajustes y control de cambios',
+      paragraphs: [
+        'Después de la entrega final de un proyecto de desarrollo, tienes 10 días hábiles, contados desde que te aviso por escrito de la entrega, para probar el trabajo y pedirme correcciones y ajustes sin costo, siempre dentro de lo pactado en la propuesta aceptada. Una solicitud enviada dentro de la ventana se atiende aunque su resolución termine después.'
+      ],
+      items: [
+        'Ajuste (sin costo): algo que no funciona como se pactó, un error, un texto o botón mal puesto, o un detalle visual dentro de lo ya aprobado. Cambio (se cotiza): una pantalla, función o integración nueva, una regla de negocio distinta, rehacer algo ya aprobado, un cambio de alcance, o un problema causado por cambios tuyos o de terceros después de la entrega. Si dudamos de qué es, decide lo que diga la propuesta aceptada.',
+        'Todo cambio se cotiza antes y empiezo solo con tu aprobación por escrito.',
+        'La ventana no es una garantía comercial ni de resultados de negocio, y no extiende mi trabajo más allá de lo pactado. Tampoco limita los derechos que la ley te reconozca. No aplica a las consultas.',
+        'En los paquetes rige lo que diga cada servicio: una ronda de aclaraciones sobre el informe, o las rondas de ajuste de "Definir tu proyecto".'
       ]
     },
     {
