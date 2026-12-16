@@ -14,7 +14,7 @@ import { moveItem } from './siteContent.ts'
 export const ABOUT_LIMITS = {
   eyebrow: 30,
   heading: 80,
-  intro: 400,
+  intro: 600,
   role: 60,
   tagline: 160,
   name: 60,
