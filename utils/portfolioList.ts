@@ -41,8 +41,8 @@ export const nextProjectSteps = (freeFirstConsultation: boolean): NextProjectSte
     support: 'Sin documento técnico ni requisitos definidos.'
   },
   freeFirstConsultation
-    ? { title: 'Primera consulta sin costo', support: 'Entre 15 y 30 minutos, sin compromiso.' }
-    : { title: 'Primera consulta', support: 'Entre 15 y 30 minutos.' },
+    ? { title: 'Primera consulta sin costo', support: 'Hasta 30 minutos, sin compromiso.' }
+    : { title: 'Primera consulta', support: 'Hasta 30 minutos.' },
   { title: 'Propuesta con alcance', support: 'Qué entra y qué no, por escrito.' }
 ]
 

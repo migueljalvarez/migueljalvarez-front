@@ -10,7 +10,7 @@ import {
   type LegalHolder
 } from '~/utils/legalHolder'
 
-export const TERMS_UPDATED_AT = '2026-12-02'
+export const TERMS_UPDATED_AT = '2026-12-16'
 
 export type TermsSection = LegalSection
 
@@ -55,7 +55,7 @@ export const getTermsSections = (
       items: [
         ...(settings.freeFirstConsultation
           ? [
-              'La primera consulta es sin costo, dura entre 15 y 30 minutos, no incluye análisis ni documentos y no genera ninguna obligación para ninguna de las partes.'
+              'La primera consulta es sin costo, dura hasta 30 minutos, es solo una conversación (no incluye análisis, documentos ni entregables durante la sesión) y no genera ninguna obligación para ninguna de las partes.'
             ]
           : []),
         'Si después de esa primera conversación necesitas un análisis más a fondo, una estrategia o una propuesta, ese trabajo es consultoría y se paga, aunque decidas no avanzar con el proyecto o hacerlo con otra persona. Empiezo cuando aceptes por escrito el valor, el alcance y la fecha de entrega, y entrego el resultado una vez pagado. No cobro nada que no hayas aceptado.',
