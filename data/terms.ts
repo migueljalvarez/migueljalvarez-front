@@ -100,6 +100,21 @@ export const getTermsSections = (
       ]
     },
     {
+      id: 'confidencialidad',
+      title: 'Confidencialidad',
+      paragraphs: [
+        'Trato como confidencial por defecto lo que compartas conmigo; si necesitas un acuerdo de confidencialidad firmado, lo suscribo a solicitud antes de ver tu información.',
+        'Modalidad reforzada: acuerdo firmado antes de ver nada, sin herramientas de IA externas, entorno controlado, sin copias fuera del entorno acordado y borrado al terminar.'
+      ]
+    },
+    {
+      id: 'limites',
+      title: 'Límites de lo prometido',
+      paragraphs: [
+        'Mi trabajo se hace con diligencia profesional y cumple lo pactado en la propuesta aceptada. No garantizo resultados de negocio, porque dependen también de factores fuera de mi control. El precio y el plazo definitivos constan en la propuesta. El soporte posterior es el que diga cada servicio: la ventana de ajustes de 10 días hábiles en proyectos, o una ronda de aclaraciones en los informes. Nada de esto limita la responsabilidad por dolo, culpa grave ni por la diligencia debida, ni lo que la ley no permite excluir.'
+      ]
+    },
+    {
       id: 'propiedad',
       title: 'Propiedad intelectual',
       paragraphs: [
