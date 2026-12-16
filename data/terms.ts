@@ -10,7 +10,7 @@ import {
   type LegalHolder
 } from '~/utils/legalHolder'
 
-export const TERMS_UPDATED_AT = '2026-12-16'
+export const TERMS_UPDATED_AT = '2026-12-17'
 
 export type TermsSection = LegalSection
 
@@ -69,7 +69,8 @@ export const getTermsSections = (
       paragraphs: [
         'Después de la primera conversación gratuita puedes reservar una consulta de pago: de 30 minutos (COP 40.000), que es solo conversación y no incluye resultado escrito, o de 1 hora (COP 81.000), que incluye un resultado escrito de hasta 2 páginas. Antes de pagar te confirmo por escrito el plazo de entrega de ese resultado. Puedes tomar una segunda sesión al mismo precio.',
         'Pagas la consulta completa antes de la sesión. Lo pagado se abona una sola vez al primer servicio o proyecto que contrates dentro de los 15 días calendario siguientes a la entrega de su resultado. En la consulta de 30 minutos, que no tiene entrega, el plazo cuenta desde la sesión. El abono no es reembolsable (salvo cancelación o retracto, según la cláusula correspondiente) ni transferible, y no se convierte en dinero ni en saldo a favor.',
-        'Lo pagado por "Definir tu proyecto" y por el Diagnóstico técnico se descuenta del proyecto de desarrollo (incluida la mejora o reconstrucción) que contrates dentro de los 30 días calendario siguientes a la entrega de ese servicio, por su valor de lista, no por lo que hayas pagado en neto. Pasado ese plazo, el abono vence y no se convierte en dinero ni en saldo a favor. Cada pago se abona una sola vez y en el orden en que se hizo; ningún abono supera el precio del servicio al que se aplica. La propuesta del proyecto muestra el valor de lista, los abonos aplicados y el saldo a pagar.'
+        'Lo pagado por "Definir tu proyecto" y por el Diagnóstico técnico se descuenta del proyecto de desarrollo (incluida la mejora o reconstrucción) que contrates dentro de los 30 días calendario siguientes a la entrega de ese servicio, por su valor de lista, no por lo que hayas pagado en neto. Pasado ese plazo, el abono vence y no se convierte en dinero ni en saldo a favor. Cada pago se abona una sola vez y en el orden en que se hizo; ningún abono supera el precio del servicio al que se aplica. La propuesta del proyecto muestra el valor de lista, los abonos aplicados y el saldo a pagar.',
+        'Al reservar y pagar una consulta me pides expresamente que la sesión se realice en la fecha acordada, y con ello la prestación del servicio empieza con tu acuerdo. Antes de pagar confirmas esa solicitud por escrito (por el formulario o por mensaje). Si me avisas del retracto antes de que la sesión se realice, te devuelvo lo pagado en máximo 15 días calendario. Una vez realizada la sesión, ya no aplica el retracto.'
       ]
     },
     {
@@ -83,7 +84,15 @@ export const getTermsSections = (
       id: 'cancelacion',
       title: 'Cancelación, reembolso y retracto',
       paragraphs: [
-        'Si cancelas con 24 horas o más de anticipación, reprogramamos o te reembolso. Si avisas con menos de 24 horas pero antes de la sesión, tienes una reprogramación. Si no te presentas y no avisas, se pierde la sesión. Si yo cancelo, te reembolso o reprogramamos. Si eres consumidor persona natural (compras para uso personal y no para tu actividad empresarial), puedes tener derecho de retracto según el artículo 47 de la Ley 1480 de 2011, en las condiciones y con las excepciones que esa ley establece.'
+        'Si cancelas con 24 horas o más de anticipación, reprogramamos o te reembolso. Si avisas con menos de 24 horas pero antes de la sesión, tienes una reprogramación. Si no te presentas y no avisas, se pierde la sesión. Si yo cancelo, te reembolso o reprogramamos. Si eres consumidor, es decir, persona natural o jurídica que adquiere el servicio como destinatario final para una necesidad propia, privada, familiar o doméstica, o empresarial cuando no esté ligada intrínsecamente a su actividad económica (Ley 1480 de 2011, art. 5 num. 3), tienes derecho de retracto en los términos del artículo 47 de esa ley.',
+        'Si contrataste a distancia (por el sitio o por mensajes), puedes retractarte dentro de los 5 días hábiles siguientes a la celebración del contrato, avisándome por el canal de contacto. Si te retractas, te devuelvo lo pagado en máximo 15 días calendario (Ley 2439 de 2024). No hay retracto cuando la prestación del servicio ya empezó con tu acuerdo. Si un servicio pagado no se ejecuta, en todo o en parte, por causa mía, te reintegro lo correspondiente (Ley 1480, art. 43 num. 5).'
+      ]
+    },
+    {
+      id: 'comunicaciones',
+      title: 'Comunicaciones y aceptación',
+      paragraphs: [
+        'Las comunicaciones, ofertas, propuestas y aceptaciones entre nosotros pueden hacerse por mensaje de datos (correo, formulario o mensajería) y tienen la validez que les da la Ley 527 de 1999. Cada propuesta indica la versión y la fecha de estos términos que aplica.'
       ]
     },
     {
@@ -178,7 +187,7 @@ export const getTermsSections = (
       id: 'cambios',
       title: 'Cambios en estos términos',
       paragraphs: [
-        'Puedo actualizar estos términos cuando cambien el sitio, mis servicios o la normativa. Publicaré la nueva versión en esta misma página con su fecha de actualización; seguir usando el sitio después implica aceptar la versión vigente.'
+        'Puedo actualizar estos términos cuando cambien el sitio, mis servicios o la normativa. Publicaré la nueva versión en esta misma página con su fecha de actualización. Los cambios rigen solo para contrataciones posteriores; lo ya contratado se rige por la versión citada en tu propuesta.'
       ]
     },
     {
