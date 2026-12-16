@@ -12,6 +12,7 @@
     PRICING_GUIDE,
     PRICING_PAY,
     PRICING_PROMISE,
+    PRICING_REINFORCED,
     TERMS_LINK
   } from '~/data/pricing'
   import type { PricingContentProps } from '../template'
@@ -125,6 +126,16 @@
         </Card>
       </div>
       <p class="mt-4 max-w-3xl text-sm leading-6 text-brand-muted">{{ PRICING_ADJUST.scope }}</p>
+    </div>
+
+    <div class="mx-auto w-full max-w-7xl">
+      <h2 class="text-2xl font-semibold text-brand-ink">{{ PRICING_REINFORCED.title }}</h2>
+      <Card as="div" class="mt-5 p-5 md:p-6">
+        <p class="max-w-4xl text-sm leading-6 text-brand-muted">
+          {{ PRICING_REINFORCED.body }}
+          <NuxtLink :to="TERMS_LINK.to" :class="linkClass">{{ TERMS_LINK.label }}</NuxtLink>
+        </p>
+      </Card>
     </div>
 
     <div class="mx-auto w-full max-w-7xl">

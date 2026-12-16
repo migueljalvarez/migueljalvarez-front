@@ -71,6 +71,11 @@ export const PRICING_ADJUST = {
     'La ventana es solo para proyectos de desarrollo. En los paquetes rige lo que dice cada servicio: el Diagnóstico técnico lleva una ronda de aclaraciones y Definir tu proyecto, sus rondas de ajuste. Las consultas no incluyen ventana.'
 }
 
+export const PRICING_REINFORCED = {
+  title: 'Confidencialidad reforzada',
+  body: 'Si tu proyecto es de alta sensibilidad, puedes pedir la modalidad reforzada, desde +30 % sobre el servicio, confirmada en la propuesta. Firmamos un acuerdo de confidencialidad antes de que yo vea nada, trabajo sin herramientas de IA externas y en un entorno controlado, sin copias fuera de él. Al terminar borro tu material de mi entorno y te lo confirmo por escrito; lo que la ley me obliga a conservar (como mis registros de facturación) se limita a eso.'
+}
+
 export const PRICING_PROMISE = {
   title: 'Lo que no prometo',
   body: 'No puedo garantizarte resultados de negocio. Sí te prometo un análisis hecho con diligencia profesional. El precio y el plazo definitivos quedan en la propuesta que aceptas. Para lo que pase después de entregar, vale lo que dice cada servicio; lo demás lo acordamos aparte. Esto no limita los derechos que la ley te reconoce.'

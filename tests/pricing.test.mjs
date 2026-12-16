@@ -8,8 +8,14 @@ import {
   PRICING_COP_NOTICE,
   PRICING_COPY,
   PRICING_CREDIT,
-  PRICING_PAY
+  PRICING_PAY,
+  PRICING_REINFORCED
 } from '../data/pricing.ts'
+
+test('la modalidad reforzada lleva su sobreprecio y la mención de herramientas externas', () => {
+  assert.match(PRICING_REINFORCED.body, /desde \+30 % sobre el servicio/)
+  assert.match(PRICING_REINFORCED.body, /sin herramientas de IA externas/)
+})
 
 const apiOffer = (overrides = {}) => ({
   slug: 'code-review',
