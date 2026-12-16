@@ -82,8 +82,8 @@ export const PRICING_PROMISE = {
 }
 
 export const PRICING_CONFIDENTIALITY = {
-  title: 'Confidencialidad',
-  body: 'Trato con reserva lo que me cuentas y no lo comparto con nadie sin tu permiso, salvo que la ley o una autoridad me lo exija. Si quieres, lo firmamos en un acuerdo.'
+  title: 'Confidencialidad y uso de IA',
+  body: 'Trato con reserva lo que me cuentas y no lo comparto con nadie sin tu permiso, salvo que la ley o una autoridad me lo exija. Si quieres, lo firmamos en un acuerdo. Uso una herramienta de IA como apoyo y reviso todo lo que produce. Tiene el entrenamiento con tus datos apagado, y no envío código ni información de clientes como retroalimentación. Si necesitas cero IA externa, existe la modalidad reforzada.'
 }
 
 /**
