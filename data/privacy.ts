@@ -10,7 +10,7 @@ import {
   type LegalHolder
 } from '~/utils/legalHolder'
 
-export const PRIVACY_UPDATED_AT = '2026-12-17'
+export const PRIVACY_UPDATED_AT = '2026-12-16'
 
 export type PrivacySection = LegalSection
 
