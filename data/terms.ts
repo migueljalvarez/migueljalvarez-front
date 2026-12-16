@@ -64,6 +64,22 @@ export const getTermsSections = (
       ]
     },
     {
+      id: 'consulta',
+      title: 'Consulta de pago y abono',
+      paragraphs: [
+        'Después de la primera conversación gratuita puedes reservar una consulta de pago: de 30 minutos (COP 40.000), que es solo conversación y no incluye resultado escrito, o de 1 hora (COP 81.000), que incluye un resultado escrito de hasta 2 páginas. Antes de pagar te confirmo por escrito el plazo de entrega de ese resultado. Puedes tomar una segunda sesión al mismo precio.',
+        'Pagas la consulta completa antes de la sesión. Lo pagado se abona una sola vez al primer servicio o proyecto que contrates dentro de los 15 días calendario siguientes a la entrega de su resultado. En la consulta de 30 minutos, que no tiene entrega, el plazo cuenta desde la sesión. El abono no es reembolsable (salvo cancelación o retracto, según la cláusula correspondiente) ni transferible, y no se convierte en dinero ni en saldo a favor.',
+        'Lo pagado por "Definir tu proyecto" y por el Diagnóstico técnico se descuenta del proyecto de desarrollo que contrates dentro de los 30 días calendario siguientes a la entrega, por su valor de lista, no por lo que hayas pagado en neto. Cada pago se abona una sola vez y en el orden en que se hizo; ningún abono supera el precio del servicio al que se aplica. La propuesta del proyecto muestra el valor de lista, los abonos aplicados y el saldo a pagar.'
+      ]
+    },
+    {
+      id: 'paquetes',
+      title: 'Paquetes y horas',
+      paragraphs: [
+        'El catálogo es: primera consulta, consulta de pago, Diagnóstico técnico y Definir tu proyecto (niveles Esencial y Completo), y los proyectos de desarrollo que se cotizan aparte. Cada nivel incluye un máximo de horas. Si hacen falta más, te aviso antes de superarlas y se cobran a COP 80.700 por hora solo con tu aprobación escrita. Los plazos van en días hábiles desde que me das acceso y se detienen mientras espero tu respuesta. El precio y la estimación valen 30 días.'
+      ]
+    },
+    {
       id: 'ventana',
       title: 'Ventana de ajustes y control de cambios',
       paragraphs: [
