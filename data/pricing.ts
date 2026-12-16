@@ -25,7 +25,7 @@ export const pricingTerms = (settings: SiteSettings = DEFAULT_SITE_SETTINGS): Pr
   },
   {
     title: 'Primera conversación y consultoría',
-    text: 'La primera conversación es gratis, dura entre 15 y 30 minutos y no incluye análisis ni documentos. Después, un análisis a fondo, una estrategia o una propuesta es consultoría y se paga aunque decidas no avanzar. Empiezo cuando aceptas el valor por escrito y entrego el resultado una vez pagado.'
+    text: 'La primera conversación es gratis, dura hasta 30 minutos y no incluye análisis ni documentos. Después, un análisis a fondo, una estrategia o una propuesta es consultoría y se paga aunque decidas no avanzar. Empiezo cuando aceptas el valor por escrito y entrego el resultado una vez pagado.'
   },
   {
     title: 'El dólar es la referencia',
