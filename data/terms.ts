@@ -58,7 +58,8 @@ export const getTermsSections = (
               'La primera consulta es sin costo, dura hasta 30 minutos, es solo una conversación (no incluye análisis, documentos ni entregables durante la sesión) y no genera ninguna obligación para ninguna de las partes.'
             ]
           : []),
-        'Si después de esa primera conversación necesitas un análisis más a fondo, una estrategia o una propuesta, ese trabajo es consultoría y se paga, aunque decidas no avanzar con el proyecto o hacerlo con otra persona. Empiezo cuando aceptes por escrito el valor, el alcance y la fecha de entrega, y entrego el resultado una vez pagado. No cobro nada que no hayas aceptado.',
+        'Si después de esa primera conversación necesitas un análisis más a fondo, una estrategia o una propuesta, ese trabajo es consultoría y se paga, aunque decidas no avanzar con el proyecto o hacerlo con otra persona. Empiezo cuando aceptes por escrito el valor, el alcance y la fecha de entrega.',
+        'Solo cobro lo que está en la consulta o en la propuesta que aceptaste por escrito. La consulta de pago se paga completa antes de la sesión; los paquetes, 50 % al empezar y 50 % al entregar. Entrego el resultado de la consulta en el plazo acordado una vez recibido el pago, y el de un paquete cuando se cumplen las condiciones de pago pactadas en la propuesta.',
         `Procuro responder en menos de ${settings.responseHours} horas hábiles, sin que esto sea una garantía.`,
         'Los cambios de alcance se acuerdan por escrito antes de ejecutarse.'
       ]
