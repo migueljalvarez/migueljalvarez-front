@@ -85,7 +85,13 @@ test('las muletillas y palabras vigiladas no superan su tope', () => {
 
 test('ninguna palabra de contenido se repite 20 veces o más en los textos fijos', () => {
   const frequency = new Map()
-  for (const word of corpus.match(/[a-záéíóúñü]{6,}/g) ?? []) {
+  // Texto legal de Lex: repite «proyecto», «propuesta» y «trabajo» a propósito, sin dar pie a interpretaciones.
+  const prose = texts
+    .filter(item => item.file !== 'data/terms.ts')
+    .map(item => item.text)
+    .join('\n')
+    .toLowerCase()
+  for (const word of prose.match(/[a-záéíóúñü]{6,}/g) ?? []) {
     frequency.set(word, (frequency.get(word) ?? 0) + 1)
   }
   const excessive = [...frequency].filter(([, used]) => used >= 20)
