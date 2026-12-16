@@ -112,7 +112,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
     to: '/admin/offers',
     icon: 'mdi:tag-text-outline',
     group: 'site',
-    summary: 'Tus servicios con precio «desde» para Cómo cobro, y el precio de lanzamiento.',
+    summary: 'Tus servicios con precio «desde» para Cómo cobro.',
     planned: []
   },
   {
