@@ -58,9 +58,60 @@ export const getTermsSections = (
               'La primera consulta es sin costo, dura hasta 30 minutos, es solo una conversación (no incluye análisis, documentos ni entregables durante la sesión) y no genera ninguna obligación para ninguna de las partes.'
             ]
           : []),
-        'Si después de esa primera conversación necesitas un análisis más a fondo, una estrategia o una propuesta, ese trabajo es consultoría y se paga, aunque decidas no avanzar con el proyecto o hacerlo con otra persona. Empiezo cuando aceptes por escrito el valor, el alcance y la fecha de entrega, y entrego el resultado una vez pagado. No cobro nada que no hayas aceptado.',
-        `Procuro responder en menos de ${settings.responseHours} horas hábiles, sin que esto sea una garantía.`,
-        'Los cambios de alcance se acuerdan por escrito antes de ejecutarse.'
+        'Si después de esa primera conversación necesitas un análisis más a fondo, una estrategia o una propuesta, ese trabajo es consultoría y se paga, aunque decidas no avanzar con el proyecto o hacerlo con otra persona. Empiezo cuando aceptes por escrito el valor, el alcance y la fecha de entrega.',
+        'Solo cobro lo que está en la consulta o en la propuesta que aceptaste por escrito. La consulta de pago se paga completa antes de la sesión; los paquetes, 50 % al empezar y 50 % al entregar. Entrego el resultado de la consulta en el plazo acordado una vez recibido el pago, y el de un paquete cuando se cumplen las condiciones de pago pactadas en la propuesta.',
+        `Procuro responder en menos de ${settings.responseHours} horas hábiles, sin que esto sea una garantía.`
+      ]
+    },
+    {
+      id: 'consulta',
+      title: 'Consulta de pago y abono',
+      paragraphs: [
+        'Después de la primera conversación gratuita puedes reservar una consulta de pago: de 30 minutos (COP 40.000), que es solo conversación y no incluye resultado escrito, o de 1 hora (COP 81.000), que incluye un resultado escrito de hasta 2 páginas. Antes de pagar te confirmo por escrito el plazo de entrega de ese resultado. Puedes tomar una segunda sesión al mismo precio.',
+        'Pagas la consulta completa antes de la sesión. Lo pagado se abona una sola vez al primer servicio o proyecto que contrates dentro de los 15 días calendario siguientes a la entrega de su resultado. En la consulta de 30 minutos, que no tiene entrega, el plazo cuenta desde la sesión. El abono no es reembolsable (salvo cancelación o retracto, según la cláusula correspondiente) ni transferible, y no se convierte en dinero ni en saldo a favor.',
+        'Lo pagado por "Definir tu proyecto" y por el Diagnóstico técnico se descuenta del proyecto de desarrollo que contrates dentro de los 30 días calendario siguientes a la entrega, por su valor de lista, no por lo que hayas pagado en neto. Cada pago se abona una sola vez y en el orden en que se hizo; ningún abono supera el precio del servicio al que se aplica. La propuesta del proyecto muestra el valor de lista, los abonos aplicados y el saldo a pagar.'
+      ]
+    },
+    {
+      id: 'paquetes',
+      title: 'Paquetes y horas',
+      paragraphs: [
+        'El catálogo es: primera consulta, consulta de pago, Diagnóstico técnico y Definir tu proyecto (niveles Esencial y Completo), y los proyectos de desarrollo que se cotizan aparte. Cada nivel incluye un máximo de horas. Si hacen falta más, te aviso antes de superarlas y se cobran a COP 80.700 por hora solo con tu aprobación escrita. Los plazos van en días hábiles desde que me das acceso y se detienen mientras espero tu respuesta. El precio y la estimación valen 30 días.'
+      ]
+    },
+    {
+      id: 'cancelacion',
+      title: 'Cancelación, reembolso y retracto',
+      paragraphs: [
+        'Si cancelas con 24 horas o más de anticipación, reprogramamos o te reembolso. Si avisas con menos de 24 horas pero antes de la sesión, tienes una reprogramación. Si no te presentas y no avisas, se pierde la sesión. Si yo cancelo, te reembolso o reprogramamos. Si eres consumidor persona natural (compras para uso personal y no para tu actividad empresarial), puedes tener derecho de retracto según el artículo 47 de la Ley 1480 de 2011, en las condiciones y con las excepciones que esa ley establece.'
+      ]
+    },
+    {
+      id: 'ventana',
+      title: 'Ventana de ajustes y control de cambios',
+      paragraphs: [
+        'Después de la entrega final de un proyecto de desarrollo, tienes 10 días hábiles, contados desde que te aviso por escrito de la entrega, para probar el trabajo y pedirme correcciones y ajustes sin costo, siempre dentro de lo pactado en la propuesta aceptada. Una solicitud enviada dentro de la ventana se atiende aunque su resolución termine después.'
+      ],
+      items: [
+        'Ajuste (sin costo): algo que no funciona como se pactó, un error, un texto o botón mal puesto, o un detalle visual dentro de lo ya aprobado. Cambio (se cotiza): una pantalla, función o integración nueva, una regla de negocio distinta, rehacer algo ya aprobado, un cambio de alcance, o un problema causado por cambios tuyos o de terceros después de la entrega. Si dudamos de qué es, decide lo que diga la propuesta aceptada.',
+        'Todo cambio se cotiza antes y empiezo solo con tu aprobación por escrito.',
+        'La ventana no es una garantía comercial ni de resultados de negocio, y no extiende mi trabajo más allá de lo pactado. Tampoco limita los derechos que la ley te reconozca. No aplica a las consultas.',
+        'En los paquetes rige lo que diga cada servicio: una ronda de aclaraciones sobre el informe, o las rondas de ajuste de "Definir tu proyecto".'
+      ]
+    },
+    {
+      id: 'confidencialidad',
+      title: 'Confidencialidad',
+      paragraphs: [
+        'Trato como confidencial por defecto lo que compartas conmigo; si necesitas un acuerdo de confidencialidad firmado, lo suscribo a solicitud antes de ver tu información.',
+        'Modalidad reforzada: acuerdo firmado antes de ver nada, sin herramientas de IA externas, entorno controlado, sin copias fuera del entorno acordado y borrado al terminar.'
+      ]
+    },
+    {
+      id: 'limites',
+      title: 'Límites de lo prometido',
+      paragraphs: [
+        'Mi trabajo se hace con diligencia profesional y cumple lo pactado en la propuesta aceptada. No garantizo resultados de negocio, porque dependen también de factores fuera de mi control. El precio y el plazo definitivos constan en la propuesta. El soporte posterior es el que diga cada servicio: la ventana de ajustes de 10 días hábiles en proyectos, o una ronda de aclaraciones en los informes. Nada de esto limita la responsabilidad por dolo, culpa grave ni por la diligencia debida, ni lo que la ley no permite excluir.'
       ]
     },
     {
