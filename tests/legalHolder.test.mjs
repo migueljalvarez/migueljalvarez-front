@@ -6,6 +6,7 @@ import {
   isLegalHolderComplete,
   legalHolderSentence,
   legalContactSentence,
+  legalIdentityContact,
   legalIdText,
   normalizeLegalHolder,
   toPublicLegalHolder
@@ -115,6 +116,30 @@ test('dirección y teléfono se muestran solo si están cargados', () => {
   )
   assert.equal(pub.idNumber, '')
   assert.equal(pub.phone, '123')
+})
+
+test('identificación del proveedor: dirección, teléfono y correo solo si están cargados', () => {
+  const complete = normalizeLegalHolder({
+    ...full,
+    address: 'Calle 1 # 2-3, Ciudad',
+    phone: '123'
+  })
+  assert.equal(
+    legalIdentityContact(complete),
+    'Dirección de notificación judicial: Calle 1 # 2-3, Ciudad. Teléfono: 123. Correo: titular@example.com.'
+  )
+  assert.equal(
+    legalIdentityContact(normalizeLegalHolder({ ...full, phone: '123', email: '' })),
+    'Teléfono: 123.'
+  )
+  assert.equal(
+    legalIdentityContact(normalizeLegalHolder({ ...full, email: 'titular@example.com' })),
+    'Correo: titular@example.com.'
+  )
+  for (const empty of [undefined, { ...full, email: '' }]) {
+    const text = legalIdentityContact(normalizeLegalHolder(empty))
+    assert.equal(text, '')
+  }
 })
 
 test('sin correo, se remite al formulario del sitio y nunca a un correo de ejemplo', () => {
