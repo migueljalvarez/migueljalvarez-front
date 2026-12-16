@@ -374,3 +374,14 @@ test('about: las cifras del respaldo caben en los límites del panel (se pueden 
     assert.ok(label.length <= ABOUT_LIMITS.statLabel, `etiqueta demasiado larga: ${label}`)
   }
 })
+
+test('presentación: admite hasta 600 caracteres, con saltos de línea, y rechaza 601', () => {
+  assert.equal(ABOUT_LIMITS.intro, 600)
+  const body = 'a'.repeat(299)
+  const ok = validateAboutForm(form({ intro: `${body}\n\n${body}  ` }))
+  assert.equal(ok.valid, true)
+  assert.equal(ok.values.intro, `${body}\n\n${body}`)
+  assert.equal(validateAboutForm(form({ intro: 'a'.repeat(600) })).valid, true)
+  assert.ok(validateAboutForm(form({ intro: 'a'.repeat(601) })).errors.intro)
+  assert.equal(buildAboutPayload(form({ intro: 'Uno.\n\nDos.' })).intro, 'Uno.\n\nDos.')
+})
