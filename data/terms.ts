@@ -80,6 +80,13 @@ export const getTermsSections = (
       ]
     },
     {
+      id: 'cancelacion',
+      title: 'Cancelación, reembolso y retracto',
+      paragraphs: [
+        'Si cancelas con 24 horas o más de anticipación, reprogramamos o te reembolso. Si avisas con menos de 24 horas pero antes de la sesión, tienes una reprogramación. Si no te presentas y no avisas, se pierde la sesión. Si yo cancelo, te reembolso o reprogramamos. Si eres consumidor persona natural (compras para uso personal y no para tu actividad empresarial), puedes tener derecho de retracto según el artículo 47 de la Ley 1480 de 2011, en las condiciones y con las excepciones que esa ley establece.'
+      ]
+    },
+    {
       id: 'ventana',
       title: 'Ventana de ajustes y control de cambios',
       paragraphs: [
