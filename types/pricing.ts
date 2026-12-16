@@ -8,12 +8,8 @@ export type ServiceOfferView = {
   duration?: string
   /** Sin precio (respaldo del código): la tarjeta indica que se cotiza según el alcance. */
   priceFromUsd?: number
-  /** Solo mientras el interruptor de lanzamiento esté activo en el panel. */
-  launchPriceFromUsd?: number
-  launchNote?: string
   /** Precio que se cobra, en pesos. Si existe, el de USD es solo una referencia calculada con `trmReference`. */
   priceFromCop?: number
-  launchPriceFromCop?: number
   trmReference?: number
   /** YYYY-MM-DD */
   trmReferenceDate?: string
