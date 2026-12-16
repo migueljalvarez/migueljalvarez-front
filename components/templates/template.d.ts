@@ -2,7 +2,7 @@ import type { PortfolioType } from '~/types/common'
 import type { Guide } from '~/types/guide'
 import type { LegalSection } from '~/types/legal'
 import type { PortfolioCardProject } from '~/types/portfolio'
-import type { PricingTerm, ServiceOfferView } from '~/types/pricing'
+import type { ServiceOfferView } from '~/types/pricing'
 
 export type PortfolioListProps = {
   projects: PortfolioCardProject[]
@@ -24,7 +24,6 @@ export type ProjectDetailProps = {
 
 export type PricingContentProps = {
   offers: ServiceOfferView[]
-  terms: PricingTerm[]
 }
 
 export type GuideArticleProps = {

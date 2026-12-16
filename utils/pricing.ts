@@ -36,12 +36,13 @@ export type OfferPrice = {
 }
 
 // Un solo precio por oferta: los datos de lanzamiento que llegue a traer la API se ignoran.
-export const describeOfferPrice = (offer: {
-  priceFromUsd?: number
-  priceFromCop?: number
-  trmReferenceDate?: string
-}): OfferPrice => {
+// `from: false` es el precio fijo (consultas): sin «Desde».
+export const describeOfferPrice = (
+  offer: { priceFromUsd?: number; priceFromCop?: number; trmReferenceDate?: string },
+  { from = true }: { from?: boolean } = {}
+): OfferPrice => {
   const { priceFromUsd, priceFromCop } = offer
+  const prefix = from ? 'Desde ' : ''
   if (priceFromCop !== undefined) {
     // Precio en pesos: es el que se cobra. El dólar va aparte, como referencia con la fecha de su TRM.
     const regular = formatCop(priceFromCop)
@@ -50,9 +51,38 @@ export const describeOfferPrice = (offer: {
     const reference = regularRef
       ? `, equivalente de referencia ${regularRef}${refDate ? ` con la TRM del ${refDate}` : ''}`
       : ''
-    return { regular, regularRef, refDate, label: `Desde ${regular}${reference}` }
+    return { regular, regularRef, refDate, label: `${prefix}${regular}${reference}` }
   }
   if (priceFromUsd === undefined) return { label: 'Precio según el alcance' }
   const regular = formatUsd(priceFromUsd)
-  return { regular, label: `Desde ${regular}` }
+  return { regular, label: `${prefix}${regular}` }
 }
+
+type PricedTier = {
+  slug?: string
+  priceFromCop?: number
+  priceFromUsd?: number
+  trmReferenceDate?: string
+}
+
+/**
+ * Precio vigente de cada nivel: si la API trae una oferta con el slug del nivel y con su precio en pesos
+ * completo, manda ella (con el dólar de referencia y la fecha de su TRM); si no, queda el del respaldo, sin dólar.
+ */
+export const applyApiPrices = <T extends { tiers?: PricedTier[] }>(
+  catalog: T[],
+  apiOffers: PricedTier[]
+): T[] =>
+  catalog.map(offer => ({
+    ...offer,
+    tiers: offer.tiers?.map(tier => {
+      const api = tier.slug ? apiOffers.find(item => item.slug === tier.slug) : undefined
+      if (!api || api.priceFromCop === undefined) return tier
+      return {
+        ...tier,
+        priceFromCop: api.priceFromCop,
+        priceFromUsd: api.priceFromUsd,
+        trmReferenceDate: api.trmReferenceDate
+      }
+    })
+  }))
