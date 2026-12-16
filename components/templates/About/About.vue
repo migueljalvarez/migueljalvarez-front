@@ -18,7 +18,10 @@
   // Sin fotos, el carrusel muestra el placeholder de marca (si hay cargo o nombre; si no, se omite la tarjeta).
   // Solo recibe datos (la home los carga con `useAbout`; el panel pasa los del formulario). Todo bloque
   // sin datos se omite. El diseño responde al ancho del contenedor (`@container`).
-  const props = defineProps<{ content: AboutContent }>()
+  // `compact` (la home): sin "Principio clave" ni "Fuera del trabajo" y con menos aire; el panel los conserva.
+  const props = withDefaults(defineProps<{ content: AboutContent; compact?: boolean }>(), {
+    compact: false
+  })
 
   const place = computed(() =>
     [props.content.location, props.content.workMode].filter(Boolean).join(' · ')
@@ -30,7 +33,9 @@
   const showPhotoCard = computed(
     () => props.content.images.length > 0 || !!props.content.name || !!props.content.role
   )
-  const hasBeyondWork = computed(() => !!props.content.beyondWork || interests.value.length > 0)
+  const hasBeyondWork = computed(
+    () => !props.compact && (!!props.content.beyondWork || interests.value.length > 0)
+  )
   const cta = computed(() => props.content.cta)
   const isInternal = computed(() => !!cta.value && cta.value.href.startsWith('/'))
   const isWhatsapp = computed(() => /wa\.me|wa\.link|whatsapp/i.test(cta.value?.href ?? ''))
@@ -39,19 +44,30 @@
 <template>
   <section
     id="about"
-    class="@container relative w-full overflow-hidden bg-brand-surface px-4 py-12 text-brand-ink md:py-16"
+    class="@container relative w-full overflow-hidden bg-brand-surface px-4 text-brand-ink"
+    :class="compact ? 'py-8 md:py-10' : 'py-12 md:py-16'"
   >
-    <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-8 md:gap-10">
+    <div
+      class="relative z-10 mx-auto flex w-full max-w-7xl flex-col"
+      :class="compact ? 'gap-5 md:gap-6' : 'gap-8 md:gap-10'"
+    >
       <SectionHeader
         :eyebrow="content.eyebrow"
         :heading="content.heading"
-        class="border-b border-brand-border pb-6 md:pb-8"
+        class="border-b border-brand-border"
+        :class="compact ? 'pb-4' : 'pb-6 md:pb-8'"
       />
 
-      <div class="grid min-w-0 grid-cols-1 gap-6 @4xl:grid-cols-12">
+      <div
+        class="grid min-w-0 grid-cols-1 gap-6 @4xl:grid-cols-12"
+        :class="{ '@4xl:items-start': compact }"
+      >
         <Card
-          class="flex min-w-0 flex-col gap-6 p-5 md:p-8"
-          :class="showPhotoCard ? '@4xl:col-span-7' : '@4xl:col-span-12'"
+          class="flex min-w-0 flex-col"
+          :class="[
+            compact ? 'gap-4 p-5' : 'gap-6 p-5 md:p-8',
+            showPhotoCard ? '@4xl:col-span-7' : '@4xl:col-span-12'
+          ]"
         >
           <div>
             <p
@@ -81,7 +97,7 @@
           <InfoCard v-if="content.howIWork" :title="HOME_COPY.about.howIWorkTitle">
             {{ content.howIWork }}
           </InfoCard>
-          <QuoteBlock v-if="content.quote" :label="HOME_COPY.about.principleLabel">
+          <QuoteBlock v-if="content.quote && !compact" :label="HOME_COPY.about.principleLabel">
             {{ content.quote }}
           </QuoteBlock>
         </Card>
@@ -130,7 +146,8 @@
 
       <Card
         v-if="cta || content.availability"
-        class="flex flex-col items-start gap-4 p-5 md:p-6 @2xl:flex-row @2xl:items-center @2xl:justify-between"
+        class="flex flex-col items-start gap-4 @2xl:flex-row @2xl:items-center @2xl:justify-between"
+        :class="compact ? 'p-4' : 'p-5 md:p-6'"
       >
         <p
           v-if="content.availability"

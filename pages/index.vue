@@ -81,6 +81,6 @@
       </div>
     </Section>
     <ProcessSection />
-    <About :content="about" />
+    <About :content="about" compact />
   </div>
 </template>
