@@ -79,7 +79,12 @@ export const HOME_COPY = {
   process: {
     heading: 'Cómo avanzamos, etapa por etapa',
     description:
-      'Entro en una o varias etapas, según lo que necesites. Si el proyecto lo pide, sumo colaboradores de confianza; sigo siendo tu único interlocutor.'
+      'Entro en una o varias etapas, según lo que necesites. Si el proyecto lo pide, sumo colaboradores de confianza; sigo siendo tu único interlocutor.',
+    eyebrow: 'Cómo trabajo',
+    doLabel: 'Qué hacemos',
+    receiveLabel: 'Qué recibes',
+    receiveNote: 'Lo que recibes se acuerda al empezar cada proyecto.',
+    receiveShort: 'Recibes:'
   },
   portfolio: {
     heading: 'Lo que he construido',
@@ -161,7 +166,6 @@ export const HOME_COPY = {
     }
   },
   work: {
-    eyebrow: 'Cómo trabajo',
     heading: 'Lo que acordamos antes de empezar',
     cta: 'Ver cómo trabajo'
   }
@@ -186,27 +190,34 @@ export const MY_SOCIAL_MEDIA: SocialMediaType[] = [
 export const DEVELOPMENT_PHASES = [
   {
     title: 'Descubrimiento y análisis',
-    description: 'Definimos el problema, los usuarios y el alcance del producto.'
+    description: 'Definimos el problema, los usuarios y el alcance del producto.',
+    receives: 'Una síntesis del problema, los usuarios y el alcance.'
   },
   {
     title: 'Planificación y arquitectura',
-    description: 'Priorizamos el alcance y elegimos tecnología y arquitectura.'
+    description: 'Priorizamos el alcance y elegimos tecnología y arquitectura.',
+    receives: 'Una propuesta de alcance priorizado y de tecnología.'
   },
   {
     title: 'Diseño de experiencia',
-    description: 'Organizamos flujos e interfaz para que se entienda sin explicación.'
+    description: 'Organizamos flujos e interfaz para que se entienda sin explicación.',
+    receives: 'Un planteamiento de las pantallas clave, para tu revisión.'
   },
   {
     title: 'Desarrollo e integración',
-    description: 'Construimos el producto y conectamos sus componentes y servicios.'
+    description: 'Construimos el producto y conectamos sus componentes y servicios.',
+    receives:
+      'Una prueba de concepto, un MVP o un producto con cierta estabilidad, según el proyecto.'
   },
   {
     title: 'Pruebas y validación',
-    description: 'Comprobamos que funcione como se acordó.'
+    description: 'Comprobamos que funcione como se acordó.',
+    receives: 'Los resultados de las pruebas y los ajustes, con tu feedback.'
   },
   {
     title: 'Despliegue y evolución',
-    description: 'Publicamos el producto y lo mejoramos a partir de su uso real.'
+    description: 'Publicamos el producto y lo mejoramos a partir de su uso real.',
+    receives: 'La versión acordada, publicada, y los ajustes que salgan de tu feedback.'
   }
 ]
 

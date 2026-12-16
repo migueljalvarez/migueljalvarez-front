@@ -4,6 +4,8 @@
   import { Section } from '~/components/organisms'
   import { DEVELOPMENT_PHASES, HOME_COPY } from '~/constants/common'
   import HowWorkTeaser from '~/components/templates/HowWork/HowWorkTeaser.vue'
+
+  const process = HOME_COPY.process
 </script>
 
 <template>
@@ -13,40 +15,70 @@
     class="gap-6 bg-brand-surface-panel px-4 py-10 md:gap-6 md:py-8"
   >
     <SectionHeader
-      :heading="HOME_COPY.process.heading"
-      :description="HOME_COPY.process.description"
+      :eyebrow="process.eyebrow"
+      :heading="process.heading"
+      :description="process.description"
       heading-id="process-heading"
       tone="dark"
       class="mx-auto w-full max-w-7xl"
     />
 
-    <!-- La línea une los centros de los marcadores (44 px): vertical en móvil, horizontal en xl. -->
-    <ol
-      class="relative mx-auto flex w-full max-w-7xl flex-col gap-5 before:absolute before:top-[22px] before:bottom-[22px] before:left-[21px] before:w-0.5 before:bg-white/15 xl:grid xl:grid-cols-6 xl:gap-4 xl:before:top-[21px] xl:before:right-[22px] xl:before:bottom-auto xl:before:left-[22px] xl:before:h-0.5 xl:before:w-auto"
+    <!-- --ct = ancho de las dos primeras columnas y sus huecos; la franja de «Qué recibes» cubre la última. -->
+    <div
+      class="relative isolate mx-auto w-full max-w-7xl lg:[--ct:372px] lg:after:absolute lg:after:inset-y-0 lg:after:right-0 lg:after:-z-10 lg:after:w-[calc((100%-var(--ct))/2+16px)] lg:after:bg-brand-navy xl:[--ct:432px]"
     >
-      <li
-        v-for="(phase, index) in DEVELOPMENT_PHASES"
-        :key="phase.title"
-        class="relative min-w-0 pl-15 xl:grid xl:grid-cols-[auto_1fr] xl:content-start xl:gap-x-2.5 xl:gap-y-1 xl:pl-0"
+      <div
+        class="hidden gap-x-8 border-b border-white/20 py-2.5 text-xs font-bold tracking-[0.1em] text-brand-text-subtle uppercase lg:grid lg:grid-cols-[56px_220px_1fr_1fr] xl:grid-cols-[56px_280px_1fr_1fr]"
       >
-        <HexMarker
-          :label="String(index + 1).padStart(2, '0')"
-          tone="dark"
-          class="absolute top-0 left-0 xl:static xl:row-span-2"
-        />
-        <!-- En xl el fondo del título tapa la línea que cruza por el centro de los hexágonos. -->
-        <h3
-          class="pt-2.5 text-sm font-semibold text-brand-text-strong xl:relative xl:w-fit xl:self-center xl:bg-brand-surface-panel xl:py-0 xl:pr-2 xl:leading-5"
+        <span class="col-start-3">{{ process.doLabel }}</span>
+        <div class="pr-4">
+          <span>{{ process.receiveLabel }}</span>
+          <p class="mt-1 text-[13px] leading-5 font-normal tracking-normal normal-case">
+            {{ process.receiveNote }}
+          </p>
+        </div>
+      </div>
+
+      <!-- La línea une los centros de los hexágonos (44 px), en móvil y en escritorio. -->
+      <ol class="flex flex-col gap-7 lg:gap-0">
+        <li
+          v-for="(phase, index) in DEVELOPMENT_PHASES"
+          :key="phase.title"
+          class="relative min-w-0 pl-15 before:absolute before:top-0 before:-bottom-7 before:left-[21px] before:w-0.5 before:bg-white/15 first:before:top-[22px] last:before:bottom-auto last:before:h-[22px] lg:grid lg:before:bottom-0 lg:first:before:top-[46px] lg:last:before:h-[46px] lg:grid-cols-[56px_220px_1fr_1fr] lg:items-start lg:gap-x-8 lg:border-b lg:border-white/10 lg:py-6 lg:pl-0 lg:last:border-b-0 xl:grid-cols-[56px_280px_1fr_1fr]"
         >
-          {{ phase.title }}
-        </h3>
-        <p
-          class="mt-1 text-sm leading-5 text-brand-text-subtle xl:col-start-2 xl:mt-0 xl:text-[13px]"
-        >
-          {{ phase.description }}
-        </p>
-      </li>
-    </ol>
+          <HexMarker
+            :label="String(index + 1).padStart(2, '0')"
+            tone="dark"
+            class="absolute top-0 left-0 lg:relative"
+          />
+          <h3
+            class="pt-[9px] text-lg leading-[26px] font-bold text-brand-text-strong lg:pt-2 xl:text-xl"
+          >
+            {{ phase.title }}
+          </h3>
+          <p class="mt-2 text-base leading-6 text-brand-text-subtle lg:mt-0 lg:leading-[25px]">
+            <span
+              class="mb-0.5 block text-xs font-bold tracking-[0.1em] text-brand-text-subtle uppercase lg:hidden"
+            >
+              {{ process.doLabel }}
+            </span>
+            {{ phase.description }}
+          </p>
+          <p
+            class="mt-3 bg-brand-navy px-3.5 py-3 text-[15px] leading-[22px] text-brand-text-subtle lg:mt-0 lg:bg-transparent lg:p-0 lg:pr-4 lg:leading-[25px]"
+          >
+            <strong class="font-bold text-brand-text-strong lg:hidden">
+              {{ process.receiveShort }}
+            </strong>
+            {{ phase.receives }}
+          </p>
+        </li>
+      </ol>
+    </div>
+
+    <p class="mx-auto w-full max-w-7xl text-sm leading-5 text-brand-text-subtle lg:hidden">
+      {{ process.receiveNote }}
+    </p>
 
     <HowWorkTeaser />
   </Section>

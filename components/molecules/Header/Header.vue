@@ -33,6 +33,7 @@
   const isHeroTop = computed(() => route.path === '/' && !isScrolled.value)
 
   const isActive = (link: string) => {
+    if (route.path.replace(/\/$/, '') === '/como-trabajo') return link === '/#proceso'
     if (route.path !== '/') return !link.includes('#') && route.path === link
     if (link === '/') return activeSection.value === 'home'
     return link.includes('#') && activeSection.value === link.split('#')[1]
