@@ -2,7 +2,7 @@ export const PUBLIC_ROUTES = [
   { name: 'Inicio', link: '/' },
   { name: 'Servicios', link: '/#services' },
   { name: 'Portafolio', link: '/#portfolio' },
-  { name: 'Cómo trabajo', link: '/como-trabajo' },
+  { name: 'Cómo trabajo', link: '/#proceso' },
   { name: 'Sobre mí', link: '/#about' },
   { name: 'Hablemos', link: '/#contact' }
 ]
