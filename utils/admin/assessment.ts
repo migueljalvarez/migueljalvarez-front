@@ -55,10 +55,13 @@ export const MILESTONE_PRESETS = [
   }
 ]
 
+/** Ventana de ajustes: plazo fijo (texto de Lex); se guarda en `warrantyDays`, que solo la enciende. */
+export const ADJUSTMENT_WINDOW_DAYS = 10
+
 /** Condiciones que se proponen por defecto. Se guardan dentro de cada propuesta y se pueden ajustar. */
 export const DEFAULT_TERMS = {
   validityDays: 15,
-  warrantyDays: 30,
+  warrantyDays: ADJUSTMENT_WINDOW_DAYS,
   approvalDays: 5,
   finalDeliverables: [
     'Código fuente en un repositorio Git a nombre del cliente.',
@@ -362,7 +365,7 @@ export const buildPayload = (form: AssessmentForm) => {
     },
     terms: {
       validityDays: parseNumber(form.validityDays),
-      warrantyDays: parseNumber(form.warrantyDays),
+      warrantyDays: parseNumber(form.warrantyDays) ? ADJUSTMENT_WINDOW_DAYS : 0,
       approvalDays: parseNumber(form.approvalDays),
       finalDeliverables: linesFrom(form.finalDeliverables),
       vatNote: form.showVatNote ? VAT_NOTE : ''
@@ -546,7 +549,7 @@ export const formFromPayload = (
     ...(payload.terms
       ? {
           validityDays: optional(payload.terms.validityDays),
-          warrantyDays: optional(payload.terms.warrantyDays),
+          warrantyDays: payload.terms.warrantyDays ? String(ADJUSTMENT_WINDOW_DAYS) : '',
           approvalDays: optional(payload.terms.approvalDays),
           finalDeliverables: payload.terms.finalDeliverables.join('\n')
         }
