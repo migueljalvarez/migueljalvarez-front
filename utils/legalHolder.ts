@@ -104,6 +104,12 @@ export const legalContactSentence = (holder: LegalHolder) => {
   return parts.join(' ')
 }
 
+/** Dirección, teléfono y correo del titular, cada uno solo si está cargado; sin ninguno, cadena vacía. */
+export const legalIdentityContact = (holder: LegalHolder) =>
+  [legalContactSentence(holder), holder.email && `Correo: ${holder.email}.`]
+    .filter(Boolean)
+    .join(' ')
+
 /** Ciudad con el país al final, sin duplicarlo si la variable ya lo incluye ("Medellín, Colombia"). */
 export const cityWithCountry = (city: string) => {
   const value = city.trim()

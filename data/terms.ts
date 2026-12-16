@@ -7,6 +7,7 @@ import {
   contactChannel,
   legalContactSentence,
   legalHolderSentence,
+  legalIdentityContact,
   type LegalHolder
 } from '~/utils/legalHolder'
 
@@ -21,6 +22,7 @@ export const getTermsSections = (
   const channel = contactChannel(holder)
   const holderSentence = legalHolderSentence(holder)
   const contactDetails = legalContactSentence(holder)
+  const identityContact = legalIdentityContact(holder)
   const where = holder.city ? cityWithCountry(holder.city) : 'Colombia'
 
   return [
@@ -28,7 +30,9 @@ export const getTermsSections = (
       id: 'titular',
       title: 'Quién opera este sitio',
       paragraphs: [
-        ...(holderSentence ? [holderSentence] : []),
+        ...(holderSentence || identityContact
+          ? [[holderSentence, identityContact].filter(Boolean).join(' ')]
+          : []),
         `Estos términos regulan el uso de este sitio web (migueljalvarez.com) y la relación inicial con quien me contacta. Soy una persona natural que presta servicios de desarrollo de software de forma independiente, con base en ${where} y trabajo remoto.`,
         'Al navegar por el sitio o enviarme un mensaje aceptas estos términos. Si no estás de acuerdo con alguno, te pido que no uses el sitio.'
       ]
