@@ -9,6 +9,7 @@
     SectionHeader,
     StatList
   } from '~/components/molecules'
+  import { ABOUT_SECTORS, ABOUT_SECTORS_TITLE } from '~/constants/aboutSectors'
   import { HOME_COPY } from '~/constants/common'
   import type { AboutContent } from '~/types/about'
   import { splitIntroParagraphs } from '~/utils/aboutParagraphs'
@@ -16,8 +17,8 @@
 
   // "Sobre mí": encabezado con divisor y dos tarjetas lado a lado (texto 7/12 y foto 5/12 desde `@4xl`;
   // apiladas debajo). Texto: cargo → frase de presentación → cifras → cómo trabajo → principio clave.
-  // Foto: carrusel, nombre y ubicación, y "Fuera del trabajo" con
-  // etiquetas. Luego herramientas y cierre con disponibilidad y botón.
+  // Foto: carrusel, nombre y ubicación, herramientas y "Fuera del trabajo". Cierre con la disponibilidad
+  // (sin botón: el único botón va bajo la presentación, tras las etiquetas de sectores).
   // Sin fotos, el carrusel muestra el placeholder de marca (si hay cargo o nombre; si no, se omite la tarjeta).
   // Solo recibe datos (la home los carga con `useAbout`; el panel pasa los del formulario). Todo bloque
   // sin datos se omite. El diseño responde al ancho del contenedor (`@container`).
@@ -89,18 +90,26 @@
             <p
               v-for="(paragraph, index) in introParagraphs"
               :key="index"
-              class="max-w-[68ch] text-sm leading-6 md:text-base md:leading-7"
-              :class="[
-                content.tagline
-                  ? 'text-brand-muted'
-                  : 'font-display text-xl leading-8 font-semibold text-brand-ink',
-                index === 0 ? (content.tagline ? 'mt-3' : '') : 'mt-2.5'
-              ]"
+              class="max-w-[68ch]"
+              :class="
+                index === 0
+                  ? [
+                      'font-display text-lg leading-[1.55] font-medium text-brand-ink @2xl:text-xl',
+                      content.tagline ? 'mt-3.5' : ''
+                    ]
+                  : 'mt-2.5 text-sm leading-6 text-brand-muted @2xl:text-base @2xl:leading-7'
+              "
             >
               <RichText :text="paragraph" />
             </p>
+            <div class="mt-3.5">
+              <p class="mb-2 text-xs font-semibold tracking-[0.08em] text-brand-helper uppercase">
+                {{ ABOUT_SECTORS_TITLE }}
+              </p>
+              <ChipList :items="[...ABOUT_SECTORS]" :label="ABOUT_SECTORS_TITLE" />
+            </div>
           </div>
-          <AboutCta v-if="compact && cta" :cta="cta" />
+          <AboutCta v-if="cta" :cta="cta" class="self-start" />
           <StatList v-if="content.stats.length" :items="content.stats" />
           <InfoCard v-if="content.howIWork" :title="HOME_COPY.about.howIWorkTitle">
             <RichText :text="content.howIWork" />
@@ -132,6 +141,12 @@
               {{ place }}
             </p>
           </div>
+          <div v-if="content.tools.length" class="min-w-0">
+            <h3 class="mb-3 text-lg leading-tight font-semibold text-brand-ink">
+              {{ HOME_COPY.about.toolsTitle }}
+            </h3>
+            <ChipList :items="content.tools" :label="HOME_COPY.about.toolsTitle" />
+          </div>
           <div v-if="hasBeyondWork" class="flex flex-col gap-4 border-t border-brand-border pt-5">
             <InfoCard v-if="content.beyondWork" :title="HOME_COPY.about.beyondWorkTitle">
               {{ content.beyondWork }}
@@ -145,26 +160,20 @@
         </Card>
       </div>
 
-      <div v-if="content.tools.length">
+      <div v-if="content.tools.length && !showPhotoCard">
         <h3 class="mb-3 text-lg font-semibold leading-tight text-brand-ink">
           {{ HOME_COPY.about.toolsTitle }}
         </h3>
         <ChipList :items="content.tools" :label="HOME_COPY.about.toolsTitle" />
       </div>
 
-      <Card
-        v-if="cta || content.availability"
-        class="flex flex-col items-start gap-4 @2xl:flex-row @2xl:items-center @2xl:justify-between"
-        :class="compact ? 'p-4' : 'p-5 md:p-6'"
-      >
+      <Card v-if="content.availability" :class="compact ? 'p-4' : 'p-5 md:p-6'">
         <p
-          v-if="content.availability"
           class="flex min-w-0 items-center gap-2 text-sm leading-6 font-medium text-brand-ink md:text-base"
         >
           <span class="size-2.5 shrink-0 rounded-full bg-brand-whatsapp" aria-hidden="true" />
           {{ content.availability }}
         </p>
-        <AboutCta v-if="cta" :cta="cta" />
       </Card>
     </div>
   </section>
