@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import AboutImagesField from '~/components/admin/about/AboutImagesField.vue'
   import AboutPreview from '~/components/admin/about/AboutPreview.vue'
+  import AboutRichTextField from '~/components/admin/about/AboutRichTextField.vue'
   import AboutPublishPanel from '~/components/admin/about/AboutPublishPanel.vue'
   import AdminBadge from '~/components/admin/AdminBadge.vue'
   import AdminButton from '~/components/admin/AdminButton.vue'
@@ -245,14 +246,12 @@
               :error="errors.tagline"
             />
           </div>
-          <AdminInput
+          <AboutRichTextField
             id="about-intro"
             v-model="values.intro"
-            type="textarea"
             :rows="4"
             label="Presentación"
             required
-            counter
             :maxlength="ABOUT_LIMITS.intro"
             hint="Quién eres y a qué te dedicas, en primera persona y sin jerga. Escribe {años} y se calcula solo desde tu año de inicio (Ajustes del sitio)."
             :error="errors.intro"
@@ -265,7 +264,7 @@
             label="Cita (opcional)"
             counter
             :maxlength="ABOUT_LIMITS.quote"
-            hint="Una frase que resuma tu forma de ver el trabajo. Se muestra con un borde de acento."
+            hint="Una frase que resuma tu forma de ver el trabajo. Abre la tarjeta «Mi criterio», con un borde de acento."
             :error="errors.quote"
           />
         </div>
@@ -277,7 +276,7 @@
         :start-open="false"
         :force-open="hasSectionError('about-stats-section')"
         title="Cifras"
-        description="Hasta 4 cifras que puedas comprobar. Si no tienes ninguna, déjalo vacío: es mejor no mostrar nada que inventarla. Para los años de experiencia escribe {años}+ y se actualiza solo."
+        description="Hasta 4 cifras que puedas comprobar. Si no tienes ninguna, déjalo vacío: es mejor no mostrar nada que inventarla. Para los años de experiencia escribe {años}+ y se actualiza solo. Las etiquetas de sectores que se ven bajo la presentación son fijas (IoT, Salud, Identidad digital y LegalTech): cambiar una cifra no las modifica."
       >
         <PortfolioHighlightsField
           id="about-stats"
@@ -303,13 +302,11 @@
         title="Cómo pienso mi trabajo"
         description="Una tarjeta corta. Si la dejas vacía, no se muestra."
       >
-        <AdminInput
+        <AboutRichTextField
           id="about-how"
           v-model="values.howIWork"
-          type="textarea"
           :rows="5"
           label="Texto"
-          counter
           :maxlength="ABOUT_LIMITS.howIWork"
           :error="errors.howIWork"
         />
