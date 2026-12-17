@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import { Button, Card } from '~/components/atoms'
+  import { Card } from '~/components/atoms'
   import {
     ChipList,
     ImageCarousel,
@@ -10,6 +10,8 @@
   } from '~/components/molecules'
   import { HOME_COPY } from '~/constants/common'
   import type { AboutContent } from '~/types/about'
+  import { splitIntroParagraphs } from '~/utils/aboutParagraphs'
+  import AboutCta from './AboutCta.vue'
 
   // "Sobre mí": encabezado con divisor y dos tarjetas lado a lado (texto 7/12 y foto 5/12 desde `@4xl`;
   // apiladas debajo). Texto: cargo → frase de presentación → cifras → cómo trabajo → principio clave.
@@ -37,8 +39,8 @@
     () => !props.compact && (!!props.content.beyondWork || interests.value.length > 0)
   )
   const cta = computed(() => props.content.cta)
-  const isInternal = computed(() => !!cta.value && cta.value.href.startsWith('/'))
-  const isWhatsapp = computed(() => /wa\.me|wa\.link|whatsapp/i.test(cta.value?.href ?? ''))
+  // Texto plano: una línea en blanco en la presentación separa dos párrafos.
+  const introParagraphs = computed(() => splitIntroParagraphs(props.content.intro))
 </script>
 
 <template>
@@ -83,16 +85,20 @@
               {{ content.tagline }}
             </p>
             <p
-              class="text-sm leading-6 md:text-base md:leading-7"
-              :class="
+              v-for="(paragraph, index) in introParagraphs"
+              :key="index"
+              class="max-w-[68ch] text-sm leading-6 md:text-base md:leading-7"
+              :class="[
                 content.tagline
-                  ? 'mt-3 text-brand-muted'
-                  : 'font-display text-xl leading-8 font-semibold text-brand-ink'
-              "
+                  ? 'text-brand-muted'
+                  : 'font-display text-xl leading-8 font-semibold text-brand-ink',
+                index === 0 ? (content.tagline ? 'mt-3' : '') : 'mt-2.5'
+              ]"
             >
-              {{ content.intro }}
+              {{ paragraph }}
             </p>
           </div>
+          <AboutCta v-if="compact && cta" :cta="cta" />
           <StatList v-if="content.stats.length" :items="content.stats" />
           <InfoCard v-if="content.howIWork" :title="HOME_COPY.about.howIWorkTitle">
             {{ content.howIWork }}
@@ -156,20 +162,7 @@
           <span class="size-2.5 shrink-0 rounded-full bg-brand-whatsapp" aria-hidden="true" />
           {{ content.availability }}
         </p>
-        <Button
-          v-if="cta"
-          v-track="isWhatsapp ? 'wa_sobre_mi' : undefined"
-          :to="isInternal ? cta.href : undefined"
-          :href="isInternal ? undefined : cta.href"
-          :as="isInternal ? undefined : 'a'"
-          :target="isInternal ? undefined : '_blank'"
-          :rel="isInternal ? undefined : 'noopener noreferrer'"
-          :icon="isWhatsapp ? 'mdi:whatsapp' : undefined"
-          class="w-full whitespace-nowrap @2xl:w-auto"
-          :theme="isWhatsapp ? 'whatsapp' : 'primary'"
-        >
-          {{ cta.label }}
-        </Button>
+        <AboutCta v-if="cta" :cta="cta" />
       </Card>
     </div>
   </section>
