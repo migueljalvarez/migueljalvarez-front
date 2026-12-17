@@ -264,7 +264,7 @@
             label="Cita (opcional)"
             counter
             :maxlength="ABOUT_LIMITS.quote"
-            hint="Una frase que resuma tu forma de ver el trabajo. Se muestra con un borde de acento."
+            hint="Una frase que resuma tu forma de ver el trabajo. Abre la tarjeta «Mi criterio», con un borde de acento."
             :error="errors.quote"
           />
         </div>
