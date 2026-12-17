@@ -1,5 +1,6 @@
 <script lang="ts" setup>
   import { Card } from '~/components/atoms'
+  import RichText from '~/components/atoms/RichText/RichText'
   import {
     ChipList,
     ImageCarousel,
@@ -39,7 +40,8 @@
     () => !props.compact && (!!props.content.beyondWork || interests.value.length > 0)
   )
   const cta = computed(() => props.content.cta)
-  // Texto plano: una línea en blanco en la presentación separa dos párrafos.
+  // Texto plano con negrita `**así**` (RichText, sin HTML): una línea en blanco separa dos párrafos y
+  // la negrita se interpreta por párrafo, así que un `**` abierto no afecta al siguiente.
   const introParagraphs = computed(() => splitIntroParagraphs(props.content.intro))
 </script>
 
@@ -95,13 +97,13 @@
                 index === 0 ? (content.tagline ? 'mt-3' : '') : 'mt-2.5'
               ]"
             >
-              {{ paragraph }}
+              <RichText :text="paragraph" />
             </p>
           </div>
           <AboutCta v-if="compact && cta" :cta="cta" />
           <StatList v-if="content.stats.length" :items="content.stats" />
           <InfoCard v-if="content.howIWork" :title="HOME_COPY.about.howIWorkTitle">
-            {{ content.howIWork }}
+            <RichText :text="content.howIWork" />
           </InfoCard>
           <QuoteBlock v-if="content.quote && !compact" :label="HOME_COPY.about.principleLabel">
             {{ content.quote }}
