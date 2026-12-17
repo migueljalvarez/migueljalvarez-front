@@ -5,7 +5,6 @@
     ChipList,
     ImageCarousel,
     InfoCard,
-    QuoteBlock,
     SectionHeader,
     StatList
   } from '~/components/molecules'
@@ -13,16 +12,15 @@
   import { HOME_COPY } from '~/constants/common'
   import type { AboutContent } from '~/types/about'
   import { splitIntroParagraphs } from '~/utils/aboutParagraphs'
-  import AboutCta from './AboutCta.vue'
 
   // "Sobre mí": encabezado con divisor y dos tarjetas lado a lado (texto 7/12 y foto 5/12 desde `@4xl`;
-  // apiladas debajo). Texto: cargo → frase de presentación → cifras → cómo trabajo → principio clave.
+  // apiladas debajo). Texto: cargo → frase de presentación → cifras → cómo trabajo (con la cita encima).
   // Foto: carrusel, nombre y ubicación, herramientas y "Fuera del trabajo". Cierre con la disponibilidad
-  // (sin botón: el único botón va bajo la presentación, tras las etiquetas de sectores).
+  // (sin botón de WhatsApp en la sección). La cita (`quote`) abre la tarjeta «Mi criterio», sobre su texto.
   // Sin fotos, el carrusel muestra el placeholder de marca (si hay cargo o nombre; si no, se omite la tarjeta).
   // Solo recibe datos (la home los carga con `useAbout`; el panel pasa los del formulario). Todo bloque
   // sin datos se omite. El diseño responde al ancho del contenedor (`@container`).
-  // `compact` (la home): sin "Principio clave" ni "Fuera del trabajo" y con menos aire; el panel los conserva.
+  // `compact` (la home): sin "Fuera del trabajo" y con menos aire; el panel los conserva.
   const props = withDefaults(defineProps<{ content: AboutContent; compact?: boolean }>(), {
     compact: false
   })
@@ -40,7 +38,6 @@
   const hasBeyondWork = computed(
     () => !props.compact && (!!props.content.beyondWork || interests.value.length > 0)
   )
-  const cta = computed(() => props.content.cta)
   // Texto plano con negrita `**así**` (RichText, sin HTML): una línea en blanco separa dos párrafos y
   // la negrita se interpreta por párrafo, así que un `**` abierto no afecta al siguiente.
   const introParagraphs = computed(() => splitIntroParagraphs(props.content.intro))
@@ -109,14 +106,17 @@
               <ChipList :items="[...ABOUT_SECTORS]" :label="ABOUT_SECTORS_TITLE" />
             </div>
           </div>
-          <AboutCta v-if="cta" :cta="cta" class="self-start" />
           <StatList v-if="content.stats.length" :items="content.stats" />
           <InfoCard v-if="content.howIWork" :title="HOME_COPY.about.howIWorkTitle">
+            <template v-if="content.quote" #lead>
+              <blockquote
+                class="m-0 mb-2.5 border-l-[3px] border-brand-blue pl-3 font-display text-base leading-6 font-semibold tracking-[-0.01em] text-brand-accent-text"
+              >
+                “{{ content.quote }}”
+              </blockquote>
+            </template>
             <RichText :text="content.howIWork" />
           </InfoCard>
-          <QuoteBlock v-if="content.quote && !compact" :label="HOME_COPY.about.principleLabel">
-            {{ content.quote }}
-          </QuoteBlock>
         </Card>
 
         <Card v-if="showPhotoCard" class="flex min-w-0 flex-col gap-5 p-5 @4xl:col-span-5 md:p-6">
