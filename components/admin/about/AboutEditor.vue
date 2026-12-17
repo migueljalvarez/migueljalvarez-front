@@ -276,7 +276,7 @@
         :start-open="false"
         :force-open="hasSectionError('about-stats-section')"
         title="Cifras"
-        description="Hasta 4 cifras que puedas comprobar. Si no tienes ninguna, déjalo vacío: es mejor no mostrar nada que inventarla. Para los años de experiencia escribe {años}+ y se actualiza solo."
+        description="Hasta 4 cifras que puedas comprobar. Si no tienes ninguna, déjalo vacío: es mejor no mostrar nada que inventarla. Para los años de experiencia escribe {años}+ y se actualiza solo. Las etiquetas de sectores que se ven bajo la presentación son fijas (IoT, Salud, Identidad digital y LegalTech): cambiar una cifra no las modifica."
       >
         <PortfolioHighlightsField
           id="about-stats"
