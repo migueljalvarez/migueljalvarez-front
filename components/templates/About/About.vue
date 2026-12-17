@@ -87,15 +87,8 @@
             <p
               v-for="(paragraph, index) in introParagraphs"
               :key="index"
-              class="max-w-[68ch]"
-              :class="
-                index === 0
-                  ? [
-                      'font-display text-lg leading-[1.55] font-medium text-brand-ink @2xl:text-xl',
-                      content.tagline ? 'mt-3.5' : ''
-                    ]
-                  : 'mt-2.5 text-sm leading-6 text-brand-muted @2xl:text-base @2xl:leading-7'
-              "
+              class="max-w-[68ch] text-sm leading-6 text-brand-muted @2xl:text-base @2xl:leading-7"
+              :class="index === 0 ? (content.tagline ? 'mt-3.5' : '') : 'mt-2.5'"
             >
               <RichText :text="paragraph" />
             </p>
