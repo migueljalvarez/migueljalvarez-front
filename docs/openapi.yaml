@@ -818,8 +818,8 @@ components:
           type: string
         intro:
           type: string
-          maxLength: 600
-          description: Presentación en texto plano, hasta 600 caracteres; una línea en blanco la separa en dos párrafos
+          maxLength: 1000
+          description: Presentación en texto plano, hasta 1000 caracteres; una línea en blanco la separa en dos párrafos
         role:
           type: string
           description: Cargo (opcional; el bloque se omite si falta)
