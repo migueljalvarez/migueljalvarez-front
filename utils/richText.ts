@@ -63,3 +63,7 @@ export const toggleBold = (value: string, start: number, end: number): BoldEdit 
     end: from + MARK.length + selected.length
   }
 }
+
+/** ¿Cabe la edición en el límite? Desenvolver (que acorta) siempre se permite. */
+export const boldFits = (before: string, after: string, maxlength?: number): boolean =>
+  !maxlength || after.length <= before.length || after.length <= maxlength

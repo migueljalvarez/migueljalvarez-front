@@ -4,7 +4,7 @@ import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import RichText from '../components/atoms/RichText/RichText.ts'
 import { splitIntroParagraphs } from '../utils/aboutParagraphs.ts'
-import { parseBold, toggleBold } from '../utils/richText.ts'
+import { boldFits, parseBold, toggleBold } from '../utils/richText.ts'
 
 // Quita los marcadores de fragmento de Vue (`<!--[-->`) para comparar solo el contenido.
 const render = async text =>
@@ -30,7 +30,10 @@ test('parseBold: separa el texto normal y la negrita', () => {
 test('parseBold: asteriscos sin pareja, vacíos o con solo espacios se muestran tal cual', () => {
   for (const raw of ['**', '****', '**a', 'a**', '** **', '**a\nb**', 'un * suelto']) {
     const segments = parseBold(raw)
-    assert.ok(segments.every(s => !s.bold), raw)
+    assert.ok(
+      segments.every(s => !s.bold),
+      raw
+    )
     assert.equal(segments.map(s => s.text).join(''), raw)
   }
 })
@@ -85,4 +88,21 @@ test('toggleBold: desenvuelve si las marcas rodean la selección o el cursor', (
 test('toggleBold: aplicar dos veces vuelve al texto original', () => {
   const on = toggleBold('uno dos', 4, 7)
   assert.equal(toggleBold(on.value, on.start, on.end).value, 'uno dos')
+})
+
+test('parseBold: ***a*** fija el comportamiento actual (negrita «*a» y un «*» literal)', () => {
+  assert.deepEqual(parseBold('***a***'), [
+    { text: '*a', bold: true },
+    { text: '*', bold: false }
+  ])
+})
+
+test('boldFits: envolver respeta el límite y desenvolver siempre cabe', () => {
+  const full = 'a'.repeat(10)
+  assert.equal(boldFits(full, toggleBold(full, 0, 3).value, 14), true)
+  assert.equal(boldFits(full, toggleBold(full, 0, 3).value, 13), false)
+  assert.equal(boldFits(full, toggleBold(full, 3, 3).value, 13), false)
+  const wrapped = '**aaa**'
+  assert.equal(boldFits(wrapped, toggleBold(wrapped, 2, 5).value, 3), true)
+  assert.equal(boldFits(full, toggleBold(full, 0, 3).value, undefined), true)
 })

@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import AdminInput from '~/components/admin/AdminInput.vue'
-  import { toggleBold } from '~/utils/richText'
+  import { boldFits, toggleBold } from '~/utils/richText'
 
   // Área de texto con negrita `**así**`: botón «B» y Ctrl/Cmd+B sobre la selección. El valor guardado es
   // texto plano (con los asteriscos), así que el contador cuenta lo mismo que valida la API.
@@ -21,18 +21,35 @@
     [props.hint, 'Usa **así** para poner en negrita.'].filter(Boolean).join(' ')
   )
 
+  const notice = ref('')
+
   const applyBold = async () => {
-    const area = root.value?.querySelector<HTMLTextAreaElement>(`#${props.id}`)
+    const area = root.value?.querySelector<HTMLTextAreaElement>(`#${CSS.escape(props.id)}`)
     if (!area) return
     const edit = toggleBold(props.modelValue, area.selectionStart, area.selectionEnd)
+    if (!boldFits(props.modelValue, edit.value, props.maxlength)) {
+      notice.value = 'No cabe: la negrita añade 4 caracteres.'
+      return
+    }
+    notice.value = ''
     emit('update:modelValue', edit.value)
     await nextTick()
     area.focus()
     area.setSelectionRange(edit.start, edit.end)
   }
 
+  const onInput = (value: string) => {
+    notice.value = ''
+    emit('update:modelValue', value)
+  }
+
   const onKeydown = (event: KeyboardEvent) => {
-    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'b') {
+    if (
+      (event.ctrlKey || event.metaKey) &&
+      !event.altKey &&
+      !event.shiftKey &&
+      event.key.toLowerCase() === 'b'
+    ) {
       event.preventDefault()
       void applyBold()
     }
@@ -63,7 +80,8 @@
       :maxlength="maxlength"
       :hint="hintText"
       :error="error"
-      @update:model-value="emit('update:modelValue', String($event))"
+      @update:model-value="onInput(String($event))"
     />
+    <p role="status" class="min-h-4 text-xs text-brand-muted">{{ notice }}</p>
   </div>
 </template>
