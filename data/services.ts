@@ -42,7 +42,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
   },
   {
     id: 'decidir-antes-de-invertir',
-    situation: 'Necesito decidir bien antes de invertir',
+    situation: 'Debo decidir bien antes de invertir',
     title: 'Un camino definido antes de comprometer tiempo y presupuesto.',
     tags: ['Consultoría técnica'],
     audience:
