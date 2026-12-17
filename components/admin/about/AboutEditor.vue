@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import AboutImagesField from '~/components/admin/about/AboutImagesField.vue'
   import AboutPreview from '~/components/admin/about/AboutPreview.vue'
+  import AboutRichTextField from '~/components/admin/about/AboutRichTextField.vue'
   import AboutPublishPanel from '~/components/admin/about/AboutPublishPanel.vue'
   import AdminBadge from '~/components/admin/AdminBadge.vue'
   import AdminButton from '~/components/admin/AdminButton.vue'
@@ -245,14 +246,12 @@
               :error="errors.tagline"
             />
           </div>
-          <AdminInput
+          <AboutRichTextField
             id="about-intro"
             v-model="values.intro"
-            type="textarea"
             :rows="4"
             label="Presentación"
             required
-            counter
             :maxlength="ABOUT_LIMITS.intro"
             hint="Quién eres y a qué te dedicas, en primera persona y sin jerga. Escribe {años} y se calcula solo desde tu año de inicio (Ajustes del sitio)."
             :error="errors.intro"
@@ -303,13 +302,11 @@
         title="Cómo pienso mi trabajo"
         description="Una tarjeta corta. Si la dejas vacía, no se muestra."
       >
-        <AdminInput
+        <AboutRichTextField
           id="about-how"
           v-model="values.howIWork"
-          type="textarea"
           :rows="5"
           label="Texto"
-          counter
           :maxlength="ABOUT_LIMITS.howIWork"
           :error="errors.howIWork"
         />
