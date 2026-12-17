@@ -2,6 +2,7 @@
   import type { InfoCardProps } from '../molecule'
 
   // Bloque de texto con título y punto de color, sin contenedor propio: quien lo usa decide el marco.
+  // El hueco `lead` (opcional) va entre el título y el texto.
   withDefaults(defineProps<InfoCardProps>(), { level: 'h3' })
 </script>
 
@@ -14,6 +15,7 @@
       <span class="size-2 shrink-0 rounded-full bg-brand-blue" aria-hidden="true" />
       {{ title }}
     </component>
+    <slot name="lead" />
     <p class="text-sm leading-6 text-brand-muted md:text-base md:leading-7">
       <slot />
     </p>
